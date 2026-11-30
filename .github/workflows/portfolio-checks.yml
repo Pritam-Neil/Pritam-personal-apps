@@ -144,7 +144,7 @@ jobs:
             await page.locator('#import').click();
             await page.locator('#importFile').setInputFiles({ name: 'suite.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ cases: [{ name: 'Imported regression', category: 'Reliability', input: 'Retry safely', expected: 'Do not duplicate the action', criteria: 'Check idempotency', history: [] }] })) });
             await page.getByText('Imported regression').waitFor({ state: 'visible', timeout: 3000 });
-  if (await page.getByText('Imported regression').count() !== 1) throw new Error('AgentLab suite import did not work');
+            if (await page.getByText('Imported regression').count() !== 1) throw new Error('AgentLab suite import did not work');
             if (errors.length) throw new Error(errors.join('\n'));
             await browser.close();
             console.log('AgentLab browser smoke test passed at 390px viewport.');

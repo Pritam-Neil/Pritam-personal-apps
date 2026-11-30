@@ -91,7 +91,7 @@ jobs:
             try {
               const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
               const errors = [];
-              page.on('pageerror', error => errors.push(error.message));
+              page.on('pageerror', error => errors.push(page.url() + ': ' + error.message));
               const open = async file => page.goto('file://' + path.resolve(file));
               const checkMobile = async name => {
                 if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
@@ -159,7 +159,7 @@ jobs:
             const browser = await chromium.launch({ headless: true });
             const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
             const errors = [];
-            page.on('pageerror', error => errors.push(error.message));
+            page.on('pageerror', error => errors.push(page.url() + ': ' + error.message));
             await page.goto('file://' + path.resolve('site/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
             await page.goto('file://' + path.resolve('site/cv/index.html'));

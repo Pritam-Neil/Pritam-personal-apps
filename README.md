@@ -14,7 +14,7 @@ An anonymised overview of selected enterprise product work, platform scale, UX o
 - [Read the product case studies](./site/experience/index.html)
 
 ## Earlier-career project context
-The professional case-study page now includes public context for Sharent (a co-founded peer-to-peer rental marketplace supported through the Naropa Fellowship/IIT Mandi Catalyst ecosystem), StickMe Notes at Epiphany Labs, and the IRCTC/Skill India digital-platform work associated with the earlier QCI stint. It links to public sources and distinguishes documented product/company facts from individual responsibilities that still require confirmation.
+The professional case-study page now includes public context for Sharent (where Pritam was Founding Head of Product, owning the end-to-end product lifecycle and technology for a peer-to-peer rental marketplace built on WordPress and WooCommerce plugins, supported through the Naropa Fellowship/IIT Mandi Catalyst ecosystem), StickMe Notes at Epiphany Labs, and the IRCTC/Skill India digital-platform work associated with the earlier QCI stint. It links to public sources and distinguishes documented product/company facts from individual responsibilities that still require confirmation.
 
 ## Apps
 

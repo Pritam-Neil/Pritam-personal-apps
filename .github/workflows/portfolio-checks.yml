@@ -97,9 +97,17 @@ jobs:
                 if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
               };
               await open('games/pattern/index.html');
-              if (await page.locator('.choice').count() !== 4) throw new Error('Pattern choices missing');
-              await page.locator('.choice').first().click();
-              if (await page.locator('#next').isDisabled()) throw new Error('Pattern answer did not unlock next');
+              await page.addInitScript(() => { Math.random = () => 0; });
+              const patternAnswers = [10, 48, 25, 7, 1, 8, 34, 60];
+              for (let i = 0; i < patternAnswers.length; i++) {
+                const answer = patternAnswers[i];
+                if (await page.locator('.choice').count() !== 4) throw new Error('Pattern choices missing in round ' + (i + 1));
+                await page.locator('.choice[data-value="' + answer + '"]').click();
+                if (!(await page.locator('#feedback').innerText()).includes('Exactly')) throw new Error('Pattern answer did not score correctly in round ' + (i + 1));
+                if (page.locator('#next').isDisabled()) throw new Error('Pattern answer did not unlock next');
+                await page.locator('#next').click();
+              }
+              if (await page.locator('#result').evaluate(el => el.classList.contains('hidden'))) throw new Error('Pattern did not show the eight-round completion screen');
               await checkMobile('Pattern');
 
               await open('games/wordcraft/index.html');

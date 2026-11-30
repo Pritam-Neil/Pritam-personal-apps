@@ -118,12 +118,16 @@ jobs:
             await page.locator('[data-suspect="Idris"]').click();
             await page.locator('#solve').click();
             if (!(await page.locator('#feedback').innerText()).includes('Idris is the culprit')) throw new Error('Nightshift correct deduction failed');
+            await open('games/checkmate/index.html');
+            await page.locator('[data-sq="g6"]').click();
+            await page.locator('[data-sq="g7"]').click();
+            if (!(await page.locator('#feedback').innerText()).includes('Qxg7#')) throw new Error('Checkmate winning move failed');
             await open('games/index.html');
-            if (await page.locator('.game').count() !== 4) throw new Error('Playroom should list four games');
+            if (await page.locator('.game').count() !== 5) throw new Error('Playroom should list five games');
             if (await page.locator('body').evaluate(el => el.scrollWidth > innerWidth + 1)) throw new Error('Playroom mobile layout overflows');
             if (errors.length) throw new Error(errors.join('\\n'));
             await browser.close();
-            console.log('All four games passed browser smoke tests at 390px.');
+            console.log('All five games passed browser smoke tests at 390px.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 

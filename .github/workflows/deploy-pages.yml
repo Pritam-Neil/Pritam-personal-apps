@@ -30,13 +30,17 @@ jobs:
           npm run build
       - name: Assemble static portfolio
         run: |
-          mkdir -p site/careeros site/agentlab site/games/pattern site/wealthpilot site/ridepack site/jarvis
+          mkdir -p site/careeros site/agentlab site/games/pattern site/games/wordcraft site/games/last-signal site/games/nightshift site/wealthpilot site/ridepack site/jarvis
           cp -R careeros/dist/. site/careeros/
           cp -R agentlab/. site/agentlab/
           cp -R wealthpilot/. site/wealthpilot/
           cp -R ridepack/. site/ridepack/
           cp -R jarvis/. site/jarvis/
           cp games/pattern/index.html site/games/pattern/index.html
+          cp games/index.html site/games/index.html
+          cp games/wordcraft/index.html site/games/wordcraft/index.html
+          cp games/last-signal/index.html site/games/last-signal/index.html
+          cp games/nightshift/index.html site/games/nightshift/index.html
       - name: Install browser for real app previews
         run: |
           npm install --prefix /tmp/preview-tools playwright

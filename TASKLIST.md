@@ -12,13 +12,15 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Audit the screenshot pipeline: deployment captures real app screenshots for six featured builds, and the homepage references those image assets.
 - [x] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
 - [x] Add a polished, responsive, print-ready CV page with a Save as PDF action and links to selected live builds.
+- [x] Remove duplicated chronology from the case-studies page; replace it with a concise product thesis and evidence-led case-study navigation.
+- [x] Reframe the homepage career timeline as five differentiated product lenses with proof points and links into the relevant work.
 - [ ] Continue improving the visual distinction and UX of each app; avoid a shared-template look.
 - [x] Accessibility and import edge-case pass: add accessible names to AgentLab dialogs, use a single correct ARIA switch state in JARVIS, and handle UTF-8 BOMs in CareerOS CSV imports.
 - [x] Verify the accessibility and BOM fixes in the latest browser workflow; add regression coverage for CSV BOM handling.
 - [x] Add automated checks for CV destinations, screenshot references, mobile overflow and key journeys. Deployment capture script independently verifies all six generated screenshots.
 - [x] Re-run full browser QA across the portfolio, CareerOS, independent apps and all five games.
 
-## Quality gates
+## Hiring review — first-pass findings (30 Nov 2026)\n\n- The strongest differentiator is the breadth of operating lenses: economics/systems, public digital delivery, founder-level ownership, consumer growth and enterprise AI/platform leadership. Present these as capabilities, not a repeated employer timeline.\n- The homepage is the narrative and conversion layer; the experience page is the evidence layer. Avoid duplicating role chronology between them.\n- The CV has strong proof but was over-listing independent builds. Keep only the most role-relevant examples and label prototypes honestly.\n- Next review focus: validate two-page print output, sharpen role-specific positioning for AI Product / platform leadership, and test whether each case study makes ownership, decisions, trade-offs and attributable outcomes explicit.\n\n## Quality gates
 
 - No unverified claims, inflated ownership, invented metrics or fabricated product capabilities.
 - Clearly distinguish live integrations from local prototypes and simulations.

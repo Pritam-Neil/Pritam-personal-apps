@@ -103,21 +103,30 @@ jobs:
               await checkMobile('Pattern');
 
               await open('games/wordcraft/index.html');
-              const submitWord = async word => {
+              const submitWord = async (word, expectedMoves, expectedMessage = 'Good move') => {
                 await page.locator('#guess').fill(word);
-                await page.locator('#entry button').click();
-                await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 });
+                await page.locator('#entry button[type="submit"]').click();
+                await page.waitForFunction(({ moves, message }) =>
+                  document.querySelector('#moves').innerText === String(moves) &&
+                  document.querySelector('#message').innerText.includes(message),
+                  { moves: expectedMoves, message: expectedMessage },
+                  { timeout: 3000 }
+                ).catch(async error => {
+                  const state = await page.evaluate(() => ({
+                    moves: document.querySelector('#moves').innerText,
+                    message: document.querySelector('#message').innerText,
+                    slots: document.querySelector('#slots').innerText,
+                    input: document.querySelector('#guess').value
+                  }));
+                  throw new Error('Wordcraft failed on ' + word + ': ' + JSON.stringify(state) + ' | ' + error.message);
+                });
               };
               if (await page.locator('#hint').count() !== 1 || await page.locator('#reset').count() !== 1) throw new Error('Wordcraft controls missing');
               await page.locator('#reset').click();
-              for (const word of ['CORD', 'CARD', 'WARD']) {
-                await page.locator('#guess').fill(word);
-                await page.locator('#entry button').click();
-                await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 });
-              }
-              await page.locator('#guess').fill('WARM');
-              await page.locator('#guess').press('Enter');
-              await page.waitForFunction(() => document.querySelector('#message').innerText.includes('Beautifully done'), null, { timeout: 2500 });
+              await submitWord('CORD', 1);
+              await submitWord('CARD', 2);
+              await submitWord('WARD', 3);
+              await submitWord('WARM', 4, 'Beautifully done');
               if (!(await page.locator('#result').innerText()).includes('Solved in 4 moves')) throw new Error('Wordcraft completion summary is incorrect');
               await checkMobile('Wordcraft');
 

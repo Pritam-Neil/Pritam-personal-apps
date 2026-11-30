@@ -69,6 +69,61 @@ jobs:
             }
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
+  games-browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test all games in Chromium
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            const open = async file => page.goto('file://' + path.resolve(file));
+            await open('games/pattern/index.html');
+            if (await page.locator('.choice').count() !== 4) throw new Error('Pattern choices missing');
+            await page.locator('.choice').first().click();
+            if (await page.locator('#next').isDisabled()) throw new Error('Pattern answer did not unlock next');
+            await open('games/wordcraft/index.html');
+            await page.locator('#guess').fill('CORD');
+            await page.locator('#entry button').click();
+            if (!(await page.locator('#slots').innerText()).includes('CORD')) throw new Error('Wordcraft did not accept a valid ladder step');
+            await page.locator('#guess').fill('CARD');
+            await page.locator('#entry button').click();
+            await page.locator('#guess').fill('WARD');
+            await page.locator('#entry button').click();
+            await page.locator('#guess').fill('WARM');
+            await page.locator('#entry button').click();
+            if (!(await page.locator('#result').innerText()).includes('Solved')) throw new Error('Wordcraft solution path failed');
+            await open('games/last-signal/index.html');
+            await page.locator('#start').click();
+            await page.waitForTimeout(1800);
+            if (await page.locator('#round').innerText() !== '1') throw new Error('Last Signal did not start round one');
+            await open('games/nightshift/index.html');
+            await page.locator('[data-suspect="Idris"]').click();
+            await page.locator('#solve').click();
+            if (!(await page.locator('#feedback').innerText()).includes('Idris is the culprit')) throw new Error('Nightshift correct deduction failed');
+            await open('games/index.html');
+            if (await page.locator('.game').count() !== 4) throw new Error('Playroom should list four games');
+            if (await page.locator('body').evaluate(el => el.scrollWidth > innerWidth + 1)) throw new Error('Playroom mobile layout overflows');
+            if (errors.length) throw new Error(errors.join('\\n'));
+            await browser.close();
+            console.log('All four games passed browser smoke tests at 390px.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
   pattern-browser-test:
     runs-on: ubuntu-latest
     steps:

@@ -21,7 +21,7 @@ Create a production build with `npm run build`.
 - Open saved job-post links directly from the opportunity list (HTTP/HTTPS only).
 - Due and overdue follow-ups are visually flagged in the pipeline.
 - Follow-up queue highlights roles whose follow-up date is today or overdue.
-- CSV export for backup and analysis.
+- CSV import with required-field validation, safe stage/fit defaults and duplicate detection; CSV export for backup and analysis.
 - Local browser persistence using localStorage; no account or server required.
 
 ## Data and privacy

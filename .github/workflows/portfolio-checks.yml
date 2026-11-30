@@ -96,7 +96,7 @@ jobs:
               const checkMobile = async name => {
                 if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
               };
-              await page.addInitScript(() => { Math.random = () => 0; });
+              await page.addInitScript(() => { Math.random = () => 0.5; });
               await open('games/pattern/index.html');
               const patternAnswers = [10, 48, 25, 7, 1, 8, 34, 60];
               for (let i = 0; i < patternAnswers.length; i++) {
@@ -143,8 +143,8 @@ jobs:
               if (!(await page.locator('#result').innerText()).includes('Solved in 4 moves')) throw new Error('Wordcraft completion summary is incorrect');
               await checkMobile('Wordcraft');
 
-              await open('games/last-signal/index.html');
               await page.addInitScript(() => { Math.random = () => 0; });
+              await open('games/last-signal/index.html');
               await page.locator('#start').click();
               await page.waitForFunction(() => document.querySelector('#status').innerText === 'YOUR TURN', null, { timeout: 5000 });
               await page.locator('[data-pad="0"]').click();

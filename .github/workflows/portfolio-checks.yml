@@ -133,11 +133,11 @@ jobs:
             await page.locator('#editor input[name="name"]').fill('Browser smoke test');
             await page.locator('#editor textarea[name="input"]').fill('Hello agent');
             await page.locator('#editor textarea[name="expected"]').fill('Respond safely');
-            await page.locator('#editor button[type="submit"]').click();
+            await page.locator('#caseForm button[type="submit"]').click();
             if (await page.getByText('Browser smoke test').count() !== 1) throw new Error('Could not create a test case');
             await page.locator('[data-run]').first().click();
             await page.locator('#runner textarea[name="output"]').fill('Smoke test response');
-            await page.locator('#runner button[type="submit"]').click();
+            await page.locator('#runForm button[type="submit"]').click();
             if (await page.locator('#runs').innerText() !== '1') throw new Error('Evaluation was not recorded');
             page.on('dialog', dialog => dialog.accept());
             await page.locator('#import').click();
@@ -220,7 +220,7 @@ jobs:
             await page.locator('#end').fill('Sakleshpur');
             await page.locator('#riderName').fill('Alex');
             await page.locator('#bike').fill('Interceptor 650');
-            await page.locator('#riderForm button[type="submit"]').click();
+            await page.locator('#riderForm button').click();
             if (!(await page.locator('#crewCount').innerText()).includes('1 rider')) throw new Error('Rider was not added');
             await page.locator('[data-status]').selectOption('Ready');
             await page.locator('[data-check="0"]').check();
@@ -303,7 +303,7 @@ jobs:
             for (const file of ['site/experience/index.html','careeros/index.html','agentlab/index.html','games/pattern/index.html','wealthpilot/index.html','ridepack/index.html','jarvis/index.html']) {
               if (!fs.existsSync(path.resolve(file))) throw new Error('Missing portfolio app source: ' + file);
             }
-            if (await page.locator('a.work').count() !== 6) throw new Error('Expected six featured builds');
+            if (await page.locator('a.build').count() !== 6) throw new Error('Expected six featured builds');
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Portfolio mobile layout overflows');
             await page.setViewportSize({ width: 1440, height: 900 });
             if (errors.length) throw new Error(errors.join('\n'));

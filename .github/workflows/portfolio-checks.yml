@@ -105,7 +105,7 @@ jobs:
               await open('games/wordcraft/index.html');
               const submitWord = async word => {
                 await page.locator('#guess').fill(word);
-                await page.locator('#entry').evaluate(form => form.requestSubmit());
+                await page.locator('#entry button').click();
                 await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 }).catch(async () => {
                   const message = await page.locator('#message').innerText();
                   throw new Error('Wordcraft rejected ' + word + ': ' + message);
@@ -164,6 +164,13 @@ jobs:
             page.on('pageerror', error => errors.push(error.message));
             await page.goto('file://' + path.resolve('site/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
+            await page.goto('file://' + path.resolve('site/cv/index.html'));
+            if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('CV page title missing');
+            if (await page.locator('button[onclick="window.print()"]').count() !== 1) throw new Error('CV print-to-PDF action missing');
+            for (const target of ['../experience/','../agentlab/','../careeros/','../wealthpilot/','../ridepack/','../jarvis/','../games/']) {
+              if (await page.locator('a[href="' + target + '"]').count() !== 1) throw new Error('CV project link missing: ' + target);
+            }
+            if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('CV mobile layout overflows');
             for (const file of ['site/experience/index.html','careeros/index.html','agentlab/index.html','games/pattern/index.html','wealthpilot/index.html','ridepack/index.html','jarvis/index.html']) {
               if (!fs.existsSync(path.resolve(file))) throw new Error('Missing portfolio app source: ' + file);
             }

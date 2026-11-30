@@ -1,35 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0c100e">
-<meta name="description" content="A small collection of useful products, experiments and games.">
-<title>Pritam — Personal Apps</title>
-<style>
-:root{color-scheme:dark;--bg:#0c100e;--panel:#151b17;--line:#2b352d;--text:#edf2eb;--muted:#9ba79b;--lime:#d5f27a;--blue:#8fc9f6;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% -10%,#293723 0,transparent 36%),var(--bg);color:var(--text);min-height:100vh}
-.wrap{width:min(1050px,calc(100% - 40px));margin:auto;padding:34px 0 60px}
-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:90px}.brand{display:flex;align-items:center;gap:11px;font-weight:750;letter-spacing:-.04em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--lime);color:#172013;font-weight:900}.nav-note{font-size:11px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-.hero{max-width:760px;margin-bottom:56px}.eyebrow{color:var(--lime);font-size:11px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(48px,8vw,88px);letter-spacing:-.08em;line-height:.94;margin:18px 0}.hero p{font-size:16px;line-height:1.7;color:var(--muted);max-width:570px;margin:0}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin:42px 0 16px}.section-head h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;margin:0}.section-head span{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{min-height:230px;display:flex;flex-direction:column;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#19211b,#121713);text-decoration:none;color:var(--text);transition:transform .18s,border-color .18s}.card:hover{transform:translateY(-4px);border-color:#66784d}.card .icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#273321;color:var(--lime);font-size:19px;font-weight:800}.card.game .icon{background:#242c1d}.card h3{font-size:19px;letter-spacing:-.04em;margin:21px 0 7px}.card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}.card .meta{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.arrow{color:var(--lime);font-size:16px}
-footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:58px;padding-top:20px;color:#68746a;font-size:10px}
-@media(max-width:760px){.wrap{width:min(100% - 28px,560px);padding-top:22px}nav{margin-bottom:62px}.nav-note{display:none}.grid{grid-template-columns:1fr 1fr}.card{min-height:215px;padding:16px}.hero p{font-size:14px}}
-@media(max-width:480px){.grid{grid-template-columns:1fr}.card{min-height:185px}.section-head{align-items:start;flex-direction:column;gap:6px}footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="description" content="Pritam Bhattacharjee — AI-first product leader building thoughtful B2B SaaS, enterprise platforms and agentic products.">
+  <meta property="og:title" content="Pritam Bhattacharjee — Product Leader">
+  <meta property="og:description" content="AI-first product leadership, enterprise platforms and independent product builds.">
+  <title>Pritam Bhattacharjee — AI-first Product Leader</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0f14;--panel:#111820;--panel2:#151f28;--line:#26333d;--text:#edf3f2;--muted:#9aa9ad;--soft:#c3cecf;--lime:#c8ef83;--cyan:#82d7d1;--max:1120px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 72% -14%,#1c3935 0,transparent 38%),radial-gradient(ellipse at 0 48%,#182632 0,transparent 34%),var(--bg);color:var(--text);min-height:100vh}a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.top{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:750;letter-spacing:-.04em}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:12px;background:var(--lime);color:#111910;font-weight:900}.top nav{display:flex;gap:28px}.top nav a{font-size:12px;color:var(--muted);text-decoration:none}.top nav a:hover{color:var(--lime)}.top .github{border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--text)}
+    .hero{padding:112px 0 90px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:70px;align-items:end}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.eyebrow:before{content:"";width:22px;height:1px;background:var(--lime)}h1{font-size:clamp(52px,8vw,92px);line-height:.94;letter-spacing:-.085em;margin:22px 0 23px;font-weight:720;max-width:780px}h1 em{font-style:normal;color:var(--lime)}.intro{font-size:17px;line-height:1.75;color:var(--muted);max-width:680px;margin:0}.hero-aside{border-left:1px solid var(--line);padding:5px 0 5px 24px}.hero-aside .label{color:#71848a;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}.hero-aside p{font-size:13px;line-height:1.7;color:var(--soft);margin:0 0 18px}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{font-size:10px;color:#c1d0ce;border:1px solid #ffffff1c;border-radius:30px;padding:7px 10px;background:#ffffff06}
+    .actions{display:flex;align-items:center;gap:11px;margin-top:29px}.button{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:8px;padding:12px 15px;font-size:12px;font-weight:700}.button.primary{background:var(--lime);color:#111910}.button.secondary{border:1px solid var(--line);color:var(--soft)}.button:hover{transform:translateY(-2px)}
+    .section{padding:34px 0 78px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}.kicker{font-size:10px;color:var(--lime);font-weight:750;letter-spacing:.17em;text-transform:uppercase}.section-head h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.06em;margin:9px 0 0}.section-head p{font-size:12px;line-height:1.6;color:var(--muted);max-width:400px;margin:0}
+    .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.work{min-height:270px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#17232a,#10171d);padding:21px;display:flex;flex-direction:column;text-decoration:none;transition:transform .2s,border-color .2s}.work:hover{transform:translateY(-4px);border-color:#6a8d70}.work-top{display:flex;justify-content:space-between;align-items:center}.work-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;background:#283b32;color:var(--lime);font-weight:800;font-size:15px}.work-type{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#8ba09d}.work h3{font-size:20px;letter-spacing:-.045em;margin:25px 0 8px}.work p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}.work-foot{margin-top:auto;padding-top:22px;display:flex;justify-content:space-between;align-items:center;color:#b9c9c5;font-size:10px}.arrow{color:var(--lime);font-size:17px}
+    .approach{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.approach article{padding:20px 0;border-top:1px solid var(--line)}.approach small{font-size:10px;color:var(--lime);letter-spacing:.15em}.approach h3{font-size:16px;letter-spacing:-.03em;margin:13px 0 8px}.approach p{font-size:12px;line-height:1.7;color:var(--muted);margin:0;max-width:310px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:70px;padding:34px 0 90px;border-top:1px solid var(--line)}.about h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.065em;line-height:1.08;margin:10px 0}.about p{font-size:13px;line-height:1.85;color:var(--muted);margin:0 0 13px}.about strong{color:var(--soft);font-weight:600}
+    .contact{border:1px solid #42544b;border-radius:18px;padding:28px;background:linear-gradient(120deg,#17251f,#111a1d);display:flex;justify-content:space-between;align-items:center;gap:25px;margin-bottom:70px}.contact h2{font-size:clamp(23px,4vw,34px);letter-spacing:-.06em;margin:8px 0}.contact p{font-size:12px;color:var(--muted);margin:0}.contact .button{white-space:nowrap}
+    footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;justify-content:space-between;gap:16px;color:#70817f;font-size:10px}
+    :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:32px;padding:82px 0 65px}.hero-aside{max-width:560px}.work-grid{grid-template-columns:1fr 1fr}.about{gap:35px}}
+    @media(max-width:600px){.wrap{width:calc(100% - 30px)}.top{height:68px}.top nav{gap:13px}.top nav a{font-size:10px}.top nav a:nth-child(2){display:none}.top .github{padding:8px}.hero{padding:68px 0 54px}h1{font-size:clamp(49px,14vw,70px)}.intro{font-size:15px}.section{padding:24px 0 58px}.section-head{align-items:flex-start;flex-direction:column}.work-grid,.approach,.about{grid-template-columns:1fr}.work{min-height:220px}.about{gap:15px;padding:25px 0 55px}.contact{align-items:flex-start;flex-direction:column;padding:22px;margin-bottom:48px}footer{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
 </head>
-<body><div class="wrap">
-<nav><div class="brand"><span class="mark">P.</span> personal apps</div><span class="nav-note">Independent builds · Useful by design</span></nav>
-<header class="hero"><div class="eyebrow">A product playground</div><h1>Small ideas.<br>Thoughtfully built.</h1><p>A growing collection of tools and games shaped around real workflows, clear interfaces and the details that make software feel good to use.</p></header>
-<div class="section-head"><h2>Tools & experiments</h2><span>Built to solve something real</span></div>
-<section class="grid">
-<a class="card" href="./careeros/"><span class="icon">C</span><h3>CareerOS</h3><p>A focused command centre for your job search, applications, next actions and follow-ups.</p><span class="meta"><span>Career management</span><span class="arrow">↗</span></span></a>
-<a class="card" href="./agentlab/"><span class="icon">A</span><h3>AgentLab</h3><p>A local-first workbench for evaluating AI agent behavior with repeatable tests and human review.</p><span class="meta"><span>AI evaluation</span><span class="arrow">↗</span></span></a>
-</section>
-<div class="section-head"><h2>Games</h2><span>Play, explore, repeat</span></div>
-<section class="grid">
-<a class="card game" href="./games/pattern/"><span class="icon">✳</span><h3>Pattern</h3><p>Spot the logic, complete the sequence and keep your streak alive in this quick puzzle challenge.</p><span class="meta"><span>Logic · 8 rounds</span><span class="arrow">↗</span></span></a>
-</section>
-<footer><span>Made with curiosity and care.</span><span>More experiments in progress.</span></footer>
-</div></body></html>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#home"><span class="mark">PB.</span><span>Pritam Bhattacharjee</span></a>
+      <nav aria-label="Main navigation"><a href="#work">Selected work</a><a href="#approach">Approach</a><a href="#about">About</a><a class="github" href="https://github.com/Pritam-Neil" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Product leader · AI-first builder</div>
+          <h1>I turn complex problems into <em>useful products.</em></h1>
+          <p class="intro">I’m a product leader working at the intersection of AI, B2B SaaS and enterprise platforms. I enjoy taking ambiguous, operationally complex problems and turning them into clear product strategy, thoughtful experiences and software that works in the real world.</p>
+          <div class="actions"><a class="button primary" href="#work">Explore selected work <span>↘</span></a><a class="button secondary" href="https://github.com/Pritam-Neil/Pritam-personal-apps" target="_blank" rel="noopener noreferrer">View GitHub ↗</a></div>
+        </div>
+        <aside class="hero-aside">
+          <div class="label">Areas I work across</div>
+          <p>From product direction and team leadership to hands-on prototyping and AI-enabled workflows.</p>
+          <div class="chips"><span class="chip">AI products</span><span class="chip">Agentic workflows</span><span class="chip">B2B SaaS</span><span class="chip">Enterprise platforms</span><span class="chip">Product strategy</span><span class="chip">UX systems</span></div>
+        </aside>
+      </section>
+
+      <section class="section" id="work">
+        <div class="section-head"><div><div class="kicker">Selected builds</div><h2>Ideas, made tangible.</h2></div><p>A few independent products and experiments. Each is designed around a real workflow, with usability and clear limitations treated as first-class decisions.</p></div>
+        <div class="work-grid">
+          <a class="work" href="./careeros/"><div class="work-top"><span class="work-icon">C</span><span class="work-type">Productivity · MVP</span></div><h3>CareerOS</h3><p>A personal command centre for managing a multi-market job search, application pipeline, role fit and follow-up actions.</p><div class="work-foot"><span>Career management</span><span class="arrow">↗</span></div></a>
+          <a class="work" href="./agentlab/"><div class="work-top"><span class="work-icon">A</span><span class="work-type">AI tooling · MVP</span></div><h3>AgentLab</h3><p>A provider-neutral workbench for defining repeatable AI-agent tests, reviewing outputs and tracking evaluation history.</p><div class="work-foot"><span>AI evaluation</span><span class="arrow">↗</span></div></a>
+          <a class="work" href="./games/pattern/"><div class="work-top"><span class="work-icon">✳</span><span class="work-type">Game · Playable</span></div><h3>Pattern</h3><p>A compact logic game built around number sequences, progressive challenge, instant feedback and personal-best tracking.</p><div class="work-foot"><span>Logic & interaction</span><span class="arrow">↗</span></div></a>
+        </div>
+      </section>
+
+      <section class="section" id="approach">
+        <div class="section-head"><div><div class="kicker">How I work</div><h2>Strategy, craft, execution.</h2></div><p>Strong product work connects the why, the what and the details of how something gets used.</p></div>
+        <div class="approach">
+          <article><small>01 / DISCOVER</small><h3>Find the real problem</h3><p>Understand users, workflows, constraints and business context before jumping to a feature or technology.</p></article>
+          <article><small>02 / DEFINE</small><h3>Make complexity clear</h3><p>Set direction, align teams around outcomes, and turn ambiguity into a coherent roadmap and measurable decisions.</p></article>
+          <article><small>03 / DELIVER</small><h3>Build, learn, improve</h3><p>Stay close to design and engineering, prototype when useful, and iterate against real feedback and evidence.</p></article>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div><div class="kicker">A little about me</div><h2>Product thinking with a builder’s mindset.</h2></div>
+        <div><p>I bring <strong>10+ years of product experience</strong> across enterprise software, supply chain and logistics workflows, and AI-enabled products. My work spans product discovery, platform thinking, UX improvement, go-to-market collaboration and leading multidisciplinary teams.</p><p>I’m especially interested in products where AI can do more than generate text: systems that can reason over context, coordinate workflows, help people make better decisions and earn trust through reliable execution.</p><p>This site is a working portfolio. Independent builds are labelled as such; professional experience is described at a high level and does not expose employer-confidential information.</p></div>
+      </section>
+
+      <section class="contact">
+        <div><div class="kicker">Let’s connect</div><h2>Have a thoughtful problem to solve?</h2><p>Explore the work, or find me on GitHub.</p></div>
+        <a class="button primary" href="https://github.com/Pritam-Neil" target="_blank" rel="noopener noreferrer">Connect on GitHub ↗</a>
+      </section>
+    </main>
+    <footer><span>© 2026 Pritam Bhattacharjee</span><span>Built with curiosity, clarity and care.</span></footer>
+  </div>
+</body>
+</html>

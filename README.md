@@ -4,13 +4,16 @@ A collection of independent, practical applications built to solve real workflow
 
 ## Projects
 
-- **CareerOS** — a personal career command centre for tracking roles, applications, interviews, follow-ups, and compensation.
+### CareerOS — MVP uploaded
+A career command centre for managing roles, applications, stages, follow-ups, role-fit assessments and next actions. Runs locally in your browser and supports CSV export.
+- [Open CareerOS source](./careeros)
+- [Setup and usage guide](./careeros/README.md)
+
+### In development
 - **AgentLab** — a workspace for testing and evaluating AI agent workflows.
 - **WealthPilot** — a personal portfolio and investment tracker.
 - **Ridepack Companion** — tools for planning and coordinating group motorcycle rides.
 - **JARVIS Control Centre** — a dashboard for a personal, room-aware home assistant.
-
-Each project will live in its own directory and include setup instructions, tests where appropriate, and clear documentation.
 
 ## Principles
 

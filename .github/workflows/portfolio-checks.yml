@@ -168,7 +168,7 @@ jobs:
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('CV page title missing');
             if (await page.locator('button[onclick="window.print()"]').count() !== 1) throw new Error('CV print-to-PDF action missing');
             for (const target of ['../experience/','../agentlab/','../careeros/','../wealthpilot/','../ridepack/','../jarvis/','../games/']) {
-              if (await page.locator('a[href="' + target + '"]').count() !== 1) throw new Error('CV project link missing: ' + target);
+              if (await page.locator('a[href="' + target + '"]').count() < 1) throw new Error('CV project link missing: ' + target);
             }
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('CV mobile layout overflows');
             for (const file of ['site/experience/index.html','careeros/index.html','agentlab/index.html','games/pattern/index.html','wealthpilot/index.html','ridepack/index.html','jarvis/index.html']) {

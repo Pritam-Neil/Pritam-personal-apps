@@ -7,7 +7,8 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Define the improvement programme and keep this file as the source of truth.
 - [x] Stabilise CI and confirm all browser jobs pass on the latest commit.
 - [x] Confirm the latest GitHub Pages deployment completed successfully.
-- [ ] Inspect the deployed CV, homepage and app pages in a live browser, including visual polish and cross-page navigation. GitHub Pages deployment is green; direct page inspection through the available web preview is currently inaccessible, so this remains open.
+- [ ] Inspect the deployed CV, homepage and app pages in a live browser, including visual polish, responsive behaviour and cross-page navigation. GitHub Pages deployment is green; direct page inspection through the available web preview is currently inaccessible, so this remains open.
+- [ ] **Hiring-manager and HR review (India + Europe):** assess the portfolio and CV independently from both perspectives. Test the first 10–30 seconds, clarity of positioning, credibility, seniority signals, relevance to Senior/Staff/Principal/Group PM and AI/Agentic Product roles, evidence and outcomes, career narrative, differentiation, readability and length. Ask explicitly: “Would I want to speak with this person, and why?” Identify friction, doubts, missing proof and reasons to reject; prioritise changes by impact. Check Indian-market expectations as well as European hiring norms, English-first roles, international readability and relocation/sponsorship context without making unsupported assumptions. Deliver a blunt findings report and then implement the highest-value improvements.
 - [x] Audit the screenshot pipeline: deployment captures real app screenshots for six featured builds, and the homepage references those image assets.
 - [x] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
 - [x] Add a polished, responsive, print-ready CV page with a Save as PDF action and links to selected live builds.
@@ -27,14 +28,12 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 
 ## Latest QA findings (30 Nov 2026)
 
-- Latest browser workflow `46478436333` passed all four jobs: portfolio/responsive pages, CareerOS, independent apps and games.
-- Latest Pages deployment `46478436386` completed successfully for commit `d2700fac`.
-- Games suite now tests Pattern's complete eight-round run; Wordcraft's four-move solution plus hint, undo and reset; Last Signal's sequence, correct input, next round, failure and restart; Nightshift's incorrect and correct deductions; and Checkmate's mate-in-one.
-- Fixed Nightshift's suspect mapping: Idris no longer triggers the reveal naming Mara as the culprit.
-- Fixed Wordcraft's mismatch between its five-move rule and its path display by supporting four intermediate slots. The shortest solution remains COLD → CORD → CARD → WARD → WARM.
-- CareerOS, AgentLab, Ridepack, JARVIS and WealthPilot core workflows and mobile overflow checks all pass.
-- Live Pages deployment action was verified successful for `d2700fac`; subsequent UI fixes are being re-tested and redeployed.
-- Latest audit fixes are in `careeros/src/App.tsx`, `jarvis/index.html` and `agentlab/index.html`; the latest successful workflow verifies a real UTF-8 BOM import. Added explicit browser assertions for AgentLab dialog accessible names and JARVIS switch semantics; these new assertions are awaiting CI.
+- Browser workflow `46483217948` passed all four suites on commit `a19a1f13`: portfolio, CareerOS, independent apps and games.
+- Matching GitHub Pages deployment `46483217896` completed successfully for the same commit.
+- Wordcraft's JavaScript initialisation issue was corrected, and the five-move-limit test now expects the app's explicit fifth-move message. All four suites pass on the same commit.
+- Earlier verified coverage includes Pattern's complete eight-round run; Wordcraft's solution, hint, undo, reset and move-limit handling; Last Signal's sequence, correct input, next round, failure and restart; Nightshift's incorrect and correct deductions; and Checkmate's mate-in-one.
+- CareerOS, AgentLab, Ridepack, JARVIS and WealthPilot core workflows and mobile overflow checks have passed in prior full-suite runs.
+- Continue to distinguish CI verification from a direct live visual inspection; the latter remains open until an accessible browser preview is available.
 
 ## Notes
 

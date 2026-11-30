@@ -53,7 +53,7 @@ jobs:
               if (await row.count() !== 1) throw new Error('Could not create an opportunity');
               if (await row.getByRole('link', { name: 'Open job post' }).count() !== 1) throw new Error('External job link was not rendered');
               await page.getByRole('button', { name: 'Import CSV' }).click();
-              await page.locator('input[type="file"]').setInputFiles({ name: 'import.csv', mimeType: 'text/csv', buffer: Buffer.from('company,role,location,url,stage,salary,workMode,fit,nextStep,followUp,appliedAt,notes\nImported QA Co,Platform PM,Remote,https://example.com/import,Applied,120k,Remote,88,Follow up,,,Imported from smoke test') });
+              await page.locator('input[type="file"]').setInputFiles({ name: 'import.csv', mimeType: 'text/csv', buffer: Buffer.from('\\uFEFFcompany,role,location,url,stage,salary,workMode,fit,nextStep,followUp,appliedAt,notes\nImported QA Co,Platform PM,Remote,https://example.com/import,Applied,120k,Remote,88,Follow up,,,Imported from smoke test') });
               const imported = page.locator('tbody tr').filter({ hasText: 'Imported QA Co' });
               await imported.waitFor({ state: 'visible', timeout: 5000 });
               if (await imported.count() !== 1) throw new Error('CSV import did not create an opportunity');

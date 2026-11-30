@@ -13,6 +13,9 @@ A responsive product-leadership portfolio and GitHub Pages deployment workflow a
 An anonymised overview of selected enterprise product work, platform scale, UX outcomes, AI initiatives and team leadership.
 - [Read the product case studies](./site/experience/index.html)
 
+## Earlier-career project context
+The professional case-study page also documents the public evolution of the IRCTC e-ticketing revamp and Skill India portal ecosystem during 2016–2019, associated with the earlier QCI stint. It links to government and public sources and deliberately avoids inventing individual responsibilities or outcomes that have not been confirmed.
+
 ## Apps
 
 ### CareerOS — MVP

@@ -274,3 +274,42 @@ jobs:
             console.log('JARVIS Control Centre browser smoke test passed.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
+
+  portfolio-browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test portfolio pages and responsive layout
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          const fs = require('node:fs');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto('file://' + path.resolve('site/index.html'));
+            if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
+            for (const route of ['experience/index.html','careeros/index.html','agentlab/index.html','games/pattern/index.html','wealthpilot/index.html','ridepack/index.html','jarvis/index.html']) {
+              if (!fs.existsSync(path.resolve('site', route)) && !fs.existsSync(path.resolve(route.replace('careeros/index.html','careeros/index.html').replace('agentlab/index.html','agentlab/index.html').replace('games/pattern/index.html','games/pattern/index.html').replace('wealthpilot/index.html','wealthpilot/index.html').replace('ridepack/index.html','ridepack/index.html').replace('jarvis/index.html','jarvis/index.html')))) {
+                if (route.startsWith('experience/')) throw new Error('Missing experience page');
+              }
+            }
+            if (await page.locator('a.work').count() !== 6) throw new Error('Expected six featured builds');
+            if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Portfolio mobile layout overflows');
+            await page.setViewportSize({ width: 1440, height: 900 });
+            if (errors.length) throw new Error(errors.join('\n'));
+            await browser.close();
+            console.log('Portfolio landing page smoke test passed.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE

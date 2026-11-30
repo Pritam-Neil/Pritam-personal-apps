@@ -14,7 +14,8 @@ Open `index.html` in a modern browser. No build step, account, server or API key
 - Assign a 1–5 score and capture evaluator notes.
 - Review run history with readable local date/time and see aggregate pass rate and average score.
 - Responsive layouts, keyboard-visible focus states and reduced-motion support.
-- Import an exported test suite from JSON, keeping existing cases intact.\n- Export the test suite or evaluation report as JSON.
+- Import an exported test suite from JSON, keeping existing cases intact.
+- Export the test suite or evaluation report as JSON.
 - Persist work in browser localStorage.
 
 ## Important limitations

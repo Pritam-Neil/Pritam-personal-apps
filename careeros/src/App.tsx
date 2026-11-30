@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { Activity, ArrowUpRight, BriefcaseBusiness, CalendarClock, Check, ChevronDown, CirclePlus, Download, Filter, Search, Target, Trash2, X } from 'lucide-react';
 
 type Stage = 'Saved' | 'Applied' | 'Recruiter screen' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn';
@@ -15,6 +15,26 @@ const seed: Job[] = [
 ];
 const empty: Omit<Job, 'id'> = { company: '', role: '', location: '', url: '', stage: 'Saved', salary: '', workMode: 'Remote', fit: 70, nextStep: '', followUp: '', appliedAt: '', notes: '' };
 const money = (value: string) => value.trim() || 'Not specified';
+const jobKey = (job: Pick<Job, 'company' | 'role' | 'appliedAt'>) => [job.company, job.role, job.appliedAt].map(v => v.trim().toLowerCase()).join('|');
+function parseCsv(source: string): string[][] {
+  const rows: string[][] = []; let row: string[] = []; let cell = ''; let quoted = false;
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (quoted) {
+      if (char === '"' && source[i + 1] === '"') { cell += '"'; i++; }
+      else if (char === '"') quoted = false;
+      else cell += char;
+    } else if (char === '"' && cell.length === 0) quoted = true;
+    else if (char === ',') { row.push(cell); cell = ''; }
+    else if (char === '\n' || char === '\r') {
+      if (char === '\r' && source[i + 1] === '\n') i++;
+      row.push(cell); if (row.some(value => value.trim())) rows.push(row);
+      row = []; cell = '';
+    } else cell += char;
+  }
+  row.push(cell); if (row.some(value => value.trim())) rows.push(row);
+  return rows;
+}
 
 function App() {
   const [jobs, setJobs] = useState<Job[]>(() => {
@@ -28,6 +48,7 @@ function App() {
   const [draft, setDraft] = useState<Omit<Job, 'id'>>(empty);
   const [active, setActive] = useState('Overview');
   const [notice, setNotice] = useState('');
+  const fileInput = useRef<HTMLInputElement>(null);
   useEffect(() => { localStorage.setItem('careeros-jobs', JSON.stringify(jobs)); }, [jobs]);
 
   const visible = useMemo(() => jobs.filter(j => {
@@ -51,6 +72,46 @@ function App() {
     window.setTimeout(() => setNotice(''), 2600);
   }
   function remove(id: string) { if (confirm('Delete this role from CareerOS?')) setJobs(old => old.filter(j => j.id !== id)); }
+
+  async function importCsv(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]; if (!file) return;
+    try {
+      const rows = parseCsv((await file.text()).replace(/^\\uFEFF/, ''));
+      if (rows.length < 2) throw new Error('The CSV has no opportunity rows.');
+      const headers = rows[0].map(value => value.trim().toLowerCase());
+      if (!headers.includes('company') || !headers.includes('role')) throw new Error('CSV must include Company and Role columns.');
+      const value = (row: string[], key: string) => row[headers.indexOf(key)]?.trim() || '';
+      const imported: Job[] = rows.slice(1).map(row => {
+        const stageValue = value(row, 'stage') as Stage;
+        const fitValue = Number(value(row, 'fit'));
+        return {
+          id: crypto.randomUUID(), company: value(row, 'company'), role: value(row, 'role'),
+          location: value(row, 'location'), url: value(row, 'url'),
+          stage: stages.includes(stageValue) ? stageValue : 'Saved',
+          salary: value(row, 'salary'), workMode: value(row, 'workmode') || 'Remote',
+          fit: Number.isFinite(fitValue) ? Math.max(0, Math.min(100, fitValue)) : 70,
+          nextStep: value(row, 'nextstep'), followUp: value(row, 'followup'),
+          appliedAt: value(row, 'appliedat'), notes: value(row, 'notes')
+        };
+      }).filter(job => job.company && job.role);
+      if (!imported.length) throw new Error('No valid rows found. Each row needs a company and role.');
+      const existing = new Set(jobs.map(jobKey));
+      const unique = imported.filter(job => {
+        const key = jobKey(job); if (existing.has(key)) return false;
+        existing.add(key); return true;
+      });
+      if (!unique.length) setNotice('No new roles imported — all rows already exist.');
+      else {
+        setJobs(old => [...unique, ...old]);
+        setNotice('Imported ' + unique.length + ' role(s)' + (imported.length > unique.length ? '; skipped ' + (imported.length - unique.length) + ' duplicate(s).' : '.'));
+      }
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not import this CSV file.');
+    } finally {
+      e.target.value = '';
+      window.setTimeout(() => setNotice(''), 4200);
+    }
+  }
   function exportCsv() {
     const cols: (keyof Job)[] = ['company','role','location','url','stage','salary','workMode','fit','nextStep','followUp','appliedAt','notes'];
     const csv = [cols.join(','), ...jobs.map(j => cols.map(c => '"' + String(j[c] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n');
@@ -75,7 +136,7 @@ function App() {
       </section>
       <section className="stage-strip" aria-label="Filter by pipeline stage">{stages.slice(0, 5).map((s, i) => <div className="stage-cell" key={s}><button type="button" className={'stage-filter ' + (filter === s ? 'is-active' : '')} aria-pressed={filter === s} onClick={() => { setActive('Pipeline'); setFilter(filter === s ? 'All stages' : s); }}><span className="stage-number">{String(count(s)).padStart(2, '0')}</span><span className="stage-name">{s}</span></button>{i < 4 && <span className="stage-arrow" aria-hidden="true">›</span>}</div>)}</section>
       <section className="panel">
-        <div className="panel-head"><div><h2>{active === 'Follow-ups' ? 'Needs your attention' : 'Your opportunities'}</h2><p>{active === 'Follow-ups' ? 'Roles with a follow-up date today or earlier.' : 'Keep every application and next step in one place.'}</p></div><button className="ghost" onClick={exportCsv}><Download size={15}/> Export CSV</button></div>
+        <div className="panel-head"><div><h2>{active === 'Follow-ups' ? 'Needs your attention' : 'Your opportunities'}</h2><p>{active === 'Follow-ups' ? 'Roles with a follow-up date today or earlier.' : 'Keep every application and next step in one place.'}</p></div><div className="data-actions"><input ref={fileInput} className="file-input" type="file" accept=".csv,text/csv" aria-label="Import CareerOS CSV" onChange={importCsv}/><button className="ghost" onClick={() => fileInput.current?.click()}>Import CSV</button><button className="ghost" onClick={exportCsv}><Download size={15}/> Export CSV</button></div></div>
         <div className="toolbar"><div className="search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search company, role or location…"/></div><div className="filter-wrap"><Filter size={15}/><select value={filter} onChange={e => setFilter(e.target.value)}><option>All stages</option>{stages.map(s => <option key={s}>{s}</option>)}</select><ChevronDown size={14}/></div></div>
         <div className="table-wrap"><table><thead><tr><th>COMPANY / ROLE</th><th>STAGE</th><th>ROLE FIT</th><th>NEXT ACTION</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody>
           {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).map(job => <tr key={job.id}>

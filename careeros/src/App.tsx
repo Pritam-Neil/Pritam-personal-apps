@@ -8,11 +8,6 @@ type Job = {
   followUp: string; appliedAt: string; notes: string;
 };
 const stages: Stage[] = ['Saved', 'Applied', 'Recruiter screen', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
-const seed: Job[] = [
-  { id: 'demo-1', company: 'Photoroom', role: 'Staff Product Manager, Agentic & AI Platform', location: 'Paris / Remote EU', url: 'https://www.photoroom.com/', stage: 'Saved', salary: '€100k–€130k', workMode: 'Remote / Hybrid', fit: 91, nextStep: 'Tailor CV to agent platform scope', followUp: '', appliedAt: '', notes: 'Assess platform strategy, agent evaluation and developer experience.' },
-  { id: 'demo-2', company: 'Wayve', role: 'Product Manager, AI Driver', location: 'London, UK', url: 'https://wayve.ai/', stage: 'Applied', salary: 'Not listed', workMode: 'Hybrid', fit: 84, nextStep: 'Prepare product case study', followUp: '', appliedAt: new Date().toISOString().slice(0, 10), notes: 'Connect enterprise AI product experience to safety-critical systems.' },
-  { id: 'demo-3', company: 'Zalando', role: 'Senior Product Manager', location: 'Berlin, Germany', url: 'https://jobs.zalando.com/', stage: 'Recruiter screen', salary: 'Market range', workMode: 'Hybrid', fit: 79, nextStep: 'Clarify team scope and relocation support', followUp: '', appliedAt: new Date().toISOString().slice(0, 10), notes: 'Validate sponsorship and role level.' }
-];
 const empty: Omit<Job, 'id'> = { company: '', role: '', location: '', url: '', stage: 'Saved', salary: '', workMode: 'Remote', fit: 70, nextStep: '', followUp: '', appliedAt: '', notes: '' };
 const money = (value: string) => value.trim() || 'Not specified';
 const jobKey = (job: Pick<Job, 'company' | 'role' | 'appliedAt'>) => [job.company, job.role, job.appliedAt].map(v => v.trim().toLowerCase()).join('|');
@@ -38,8 +33,15 @@ function parseCsv(source: string): string[][] {
 
 function App() {
   const [jobs, setJobs] = useState<Job[]>(() => {
-    try { const raw = localStorage.getItem('careeros-jobs'); return raw ? JSON.parse(raw) as Job[] : seed; }
-    catch { return seed; }
+    try {
+      const raw = localStorage.getItem('careeros-jobs');
+      if (!raw) return [];
+      const stored = JSON.parse(raw) as unknown;
+      if (!Array.isArray(stored)) return [];
+      // Remove the original demo opportunities so sample application states
+      // can never be mistaken for the user's real job-search history.
+      return stored.filter((job): job is Job => !!job && typeof job.id === 'string' && !job.id.startsWith('demo-') && typeof job.company === 'string' && typeof job.role === 'string');
+    } catch { return []; }
   });
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');

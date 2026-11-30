@@ -9,7 +9,7 @@ A responsive product-leadership portfolio and GitHub Pages deployment workflow a
 - [Portfolio landing page source](./site/index.html)
 - [Deployment workflow](./.github/workflows/deploy-pages.yml)
 
-## Apps
+## Professional case studies\nAn anonymised overview of selected enterprise product work, platform scale, UX outcomes, AI initiatives and team leadership.\n- [Read the product case studies](./site/experience/index.html)\n\n## Apps
 
 ### CareerOS — MVP
 A career command centre for managing roles, applications, stages, follow-ups, role-fit assessments and next actions. Runs locally in your browser and supports CSV export.

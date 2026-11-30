@@ -53,7 +53,7 @@ jobs:
               if (await row.count() !== 1) throw new Error('Could not create an opportunity');
               if (await row.getByRole('link', { name: 'Open job post' }).count() !== 1) throw new Error('External job link was not rendered');
               await page.getByRole('button', { name: 'Import CSV' }).click();
-              await page.locator('input[type="file"]').setInputFiles({ name: 'import.csv', mimeType: 'text/csv', buffer: Buffer.from('company,role,location,url,stage,salary,workMode,fit,nextStep,followUp,appliedAt,notes\\nImported QA Co,Platform PM,Remote,https://example.com/import,Applied,120k,Remote,88,Follow up,,,Imported from smoke test') });
+              await page.locator('input[type="file"]').setInputFiles({ name: 'import.csv', mimeType: 'text/csv', buffer: Buffer.from('company,role,location,url,stage,salary,workMode,fit,nextStep,followUp,appliedAt,notes\nImported QA Co,Platform PM,Remote,https://example.com/import,Applied,120k,Remote,88,Follow up,,,Imported from smoke test') });
               const imported = page.locator('tbody tr').filter({ hasText: 'Imported QA Co' });
               if (await imported.count() !== 1) throw new Error('CSV import did not create an opportunity');
               await page.getByRole('button', { name: /Saved/ }).click();
@@ -139,8 +139,98 @@ jobs:
             await page.locator('#runner textarea[name="output"]').fill('Smoke test response');
             await page.locator('#runner button[type="submit"]').click();
             if (await page.locator('#runs').innerText() !== '1') throw new Error('Evaluation was not recorded');
+            page.on('dialog', dialog => dialog.accept());
+            await page.locator('#import').click();
+            await page.locator('#importFile').setInputFiles({ name: 'suite.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ cases: [{ name: 'Imported regression', category: 'Reliability', input: 'Retry safely', expected: 'Do not duplicate the action', criteria: 'Check idempotency', history: [] }] })) });
+            if (await page.getByText('Imported regression').count() !== 1) throw new Error('AgentLab suite import did not work');
             if (errors.length) throw new Error(errors.join('\n'));
             await browser.close();
             console.log('AgentLab browser smoke test passed at 390px viewport.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+  wealthpilot-browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test WealthPilot in Chromium
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto('file://' + path.resolve('wealthpilot/index.html'));
+            if (!(await page.title()).includes('WealthPilot')) throw new Error('Unexpected WealthPilot title');
+            await page.locator('#add').click();
+            await page.locator('#form input[name="name"]').fill('QA Equity Fund');
+            await page.locator('#form select[name="asset"]').selectOption('Equity');
+            await page.locator('#form input[name="invested"]').fill('10000');
+            await page.locator('#form input[name="current"]').fill('12000');
+            await page.locator('#form input[name="monthly"]').fill('1500');
+            await page.locator('#form button[type="submit"]').click();
+            if (!(await page.locator('#value').innerText()).includes('12,000')) throw new Error('Portfolio value did not update');
+            if (await page.locator('#holdings tr').count() !== 1) throw new Error('Holding was not added');
+            const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#csv').click()]);
+            if (download.suggestedFilename() !== 'wealthpilot-investments.csv') throw new Error('CSV export failed');
+            if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('WealthPilot mobile layout overflows');
+            if (errors.length) throw new Error(errors.join('\n'));
+            await browser.close();
+            console.log('WealthPilot browser smoke test passed.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+  ridepack-browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test Ridepack in Chromium
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto('file://' + path.resolve('ridepack/index.html'));
+            if (!(await page.title()).includes('Ridepack')) throw new Error('Unexpected Ridepack title');
+            await page.locator('#rideName').fill('Sunday Ghats Loop');
+            await page.locator('#meet').fill('NICE Road');
+            await page.locator('#lunch').fill('Channapatna');
+            await page.locator('#end').fill('Sakleshpur');
+            await page.locator('#riderName').fill('Alex');
+            await page.locator('#bike').fill('Interceptor 650');
+            await page.locator('#riderForm button[type="submit"]').click();
+            if (!(await page.locator('#crewCount').innerText()).includes('1 rider')) throw new Error('Rider was not added');
+            await page.locator('[data-status]').selectOption('Ready');
+            await page.locator('[data-check="0"]').check();
+            if (!(await page.locator('#checkCount').innerText()).includes('1 of 6')) throw new Error('Checklist did not update');
+            await page.locator('[data-protocol="All-stop"]').click();
+            await page.locator('#logProtocol').click();
+            if (!(await page.locator('#feed').innerText()).includes('All-stop')) throw new Error('Protocol note was not recorded');
+            if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Ridepack mobile layout overflows');
+            if (errors.length) throw new Error(errors.join('\n'));
+            await browser.close();
+            console.log('Ridepack browser smoke test passed.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE

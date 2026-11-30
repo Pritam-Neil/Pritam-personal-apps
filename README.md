@@ -4,7 +4,7 @@ A collection of independent, practical applications and playful experiments buil
 
 ## Portfolio
 
-A responsive product-leadership portfolio and GitHub Pages deployment workflow are included. The site introduces the product leadership focus, links to anonymised professional case studies, and showcases CareerOS, AgentLab, WealthPilot, Ridepack, JARVIS and Pattern. To publish, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow builds CareerOS and publishes all six projects plus the experience page.
+A responsive product-leadership portfolio and GitHub Pages deployment workflow are included. The site introduces the product leadership focus, links to anonymised professional case studies, and showcases CareerOS, AgentLab, WealthPilot, Ridepack, JARVIS and the five-game Playroom. To publish, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow builds CareerOS and publishes all six projects plus the experience page.
 
 - [Portfolio landing page source](./site/index.html)
 - [Deployment workflow](./.github/workflows/deploy-pages.yml)
@@ -45,17 +45,17 @@ A provider-neutral AI evaluation workbench for defining repeatable test cases, m
 
 ## Games
 
-### Pattern — playable
-A calm, mobile-friendly number-sequence puzzle. Eight rounds, four choices per round, instant explanations, streak scoring and a saved personal best.
-- [Game source](./games/pattern/index.html)
-- [Game notes](./games/pattern/README.md)
+### Playroom — five playable games
+A local-first collection covering number-sequence logic, word ladders, audio-visual memory, detective deduction and chess tactics.
+- [Open the Playroom hub](./games/index.html)
+- [Pattern](./games/pattern/index.html) · [Wordcraft](./games/wordcraft/index.html) · [Last Signal](./games/last-signal/index.html) · [Nightshift](./games/nightshift/index.html) · [Checkmate](./games/checkmate/index.html)
 
 ## Roadmap
 
 - **Ridepack real-time coordination** — backend-backed live location, push-to-talk, SOS delivery and all-stop acknowledgements.
 - **JARVIS integrations** — authenticated home-server APIs, device adapters, room voice endpoints and automation safety.
 - **WealthPilot data connections** — optional, user-controlled statement imports and market data, with clear provenance and no automated advice.
-- **More games** — Checkmate (chess), Nightshift (arcade racer), Last Signal (space survival), Wordcraft (word strategy).
+- **More games** — new original puzzle and strategy experiences, with clear rules and tested win paths.
 
 ## Principles
 
@@ -66,7 +66,7 @@ A calm, mobile-friendly number-sequence puzzle. Eight rounds, four choices per r
 
 ## Playroom games
 
-The Playroom is a collection of four standalone, local-first games:
+The Playroom is a collection of five standalone, local-first games:
 - **Pattern** — number-sequence logic.
 - **Wordcraft** — one-letter word ladder.
 - **Last Signal** — audio-visual sequence memory.

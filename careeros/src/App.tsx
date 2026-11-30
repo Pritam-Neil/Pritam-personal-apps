@@ -83,7 +83,7 @@ function App() {
       const value = (row: string[], key: string) => row[headers.indexOf(key)]?.trim() || '';
       const imported: Job[] = rows.slice(1).map(row => {
         const stageValue = value(row, 'stage') as Stage;
-        const fitValue = Number(value(row, 'fit'));
+        const fitRaw = value(row, 'fit');\n        const fitValue = fitRaw ? Number(fitRaw) : 70;
         return {
           id: crypto.randomUUID(), company: value(row, 'company'), role: value(row, 'role'),
           location: value(row, 'location'), url: value(row, 'url'),

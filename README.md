@@ -49,9 +49,9 @@ A calm, mobile-friendly number-sequence puzzle. Eight rounds, four choices per r
 
 ## Roadmap
 
-- **WealthPilot** — a personal portfolio and investment tracker.
-- **Ridepack Companion** — tools for planning and coordinating group motorcycle rides.
-- **JARVIS Control Centre** — a dashboard for a personal, room-aware home assistant.
+- **Ridepack real-time coordination** — backend-backed live location, push-to-talk, SOS delivery and all-stop acknowledgements.
+- **JARVIS integrations** — authenticated home-server APIs, device adapters, room voice endpoints and automation safety.
+- **WealthPilot data connections** — optional, user-controlled statement imports and market data, with clear provenance and no automated advice.
 - **More games** — Checkmate (chess), Nightshift (arcade racer), Last Signal (space survival), Wordcraft (word strategy).
 
 ## Principles

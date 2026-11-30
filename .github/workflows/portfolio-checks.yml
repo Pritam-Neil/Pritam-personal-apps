@@ -88,44 +88,54 @@ jobs:
           const path = require('node:path');
           (async () => {
             const browser = await chromium.launch({ headless: true });
-            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-            const errors = [];
-            page.on('pageerror', error => errors.push(error.message));
-            const open = async file => page.goto('file://' + path.resolve(file));
-            await open('games/pattern/index.html');
-            if (await page.locator('.choice').count() !== 4) throw new Error('Pattern choices missing');
-            await page.locator('.choice').first().click();
-            if (await page.locator('#next').isDisabled()) throw new Error('Pattern answer did not unlock next');
-            await open('games/wordcraft/index.html');
-            await page.locator('#guess').fill('CORD');
-            const submitWord = async word => {
-              await page.locator('#guess').fill(word);
-              await page.locator('#entry').evaluate(form => form.requestSubmit());
-              await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2000 }).catch(async () => {
-              const message = await page.locator('#message').innerText();
-              throw new Error('Wordcraft rejected '+word+': '+message);
-            });;
-            await new Promise(resolve => server.listen(4173, '127.0.0.1', resolve));
-            const browser = await chromium.launch({ headless: true });
-            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-            const errors = [];
-            page.on('pageerror', error => errors.push(error.message));
-            await page.goto('http://127.0.0.1:4173');
-            if (!(await page.title()).includes('JARVIS')) throw new Error('Unexpected JARVIS title');
-            const lamp = page.locator('[data-device="lamp"]');
-            await lamp.click();
-            if (await lamp.getAttribute('aria-pressed') !== 'false') throw new Error('Device switch did not update');
-            await page.locator('[data-scene="Relax"]').click();
-            if (!(await page.locator('[data-scene="Relax"]').getAttribute('class')).includes('active')) throw new Error('Scene selection did not update');
-            await page.locator('#wake').click();
-            if (!(await page.locator('#assistantState').innerText()).includes('Awake')) throw new Error('Assistant state did not update');
-            await page.reload();
-            if (await page.locator('[data-device="lamp"]').getAttribute('aria-pressed') !== 'false') throw new Error('Device state did not persist');
-            if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('JARVIS mobile layout overflows');
-            if (errors.length) throw new Error(errors.join('\n'));
-            await browser.close();
-            await new Promise(resolve => server.close(resolve));
-            console.log('JARVIS Control Centre browser smoke test passed.');
+            try {
+              const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              const open = async file => page.goto('file://' + path.resolve(file));
+              const checkMobile = async name => {
+                if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
+              };
+              await open('games/pattern/index.html');
+              if (await page.locator('.choice').count() !== 4) throw new Error('Pattern choices missing');
+              await page.locator('.choice').first().click();
+              if (await page.locator('#next').isDisabled()) throw new Error('Pattern answer did not unlock next');
+              await checkMobile('Pattern');
+
+              await open('games/wordcraft/index.html');
+              const submitWord = async word => {
+                await page.locator('#guess').fill(word);
+                await page.locator('#entry').evaluate(form => form.requestSubmit());
+                await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 }).catch(async () => {
+                  const message = await page.locator('#message').innerText();
+                  throw new Error('Wordcraft rejected ' + word + ': ' + message);
+                });
+              };
+              for (const word of ['CORD', 'CARD', 'WARD', 'WARM']) await submitWord(word);
+              await checkMobile('Wordcraft');
+
+              await open('games/last-signal/index.html');
+              const startSignal = page.locator('button').filter({ hasText: /start|begin|play/i }).first();
+              if (await startSignal.count()) await startSignal.click();
+              await checkMobile('Last Signal');
+
+              await open('games/nightshift/index.html');
+              if (!(await page.title()).includes('Nightshift')) throw new Error('Nightshift title missing');
+              await checkMobile('Nightshift');
+
+              await open('games/checkmate/index.html');
+              if (!(await page.title()).includes('Checkmate')) throw new Error('Checkmate title missing');
+              if (await page.locator('.square').count() !== 64) throw new Error('Checkmate board should contain 64 squares');
+              await checkMobile('Checkmate');
+
+              await open('games/index.html');
+              if (await page.locator('.game').count() !== 5) throw new Error('Playroom should list five games');
+              await checkMobile('Playroom');
+              if (errors.length) throw new Error(errors.join('\\n'));
+              console.log('All five games and Playroom browser smoke tests passed.');
+            } finally {
+              await browser.close();
+            }
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 

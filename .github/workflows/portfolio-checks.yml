@@ -61,18 +61,7 @@ jobs:
               if (await row.count() !== 1) throw new Error('Stage filter did not retain matching opportunity');
               await page.setViewportSize({ width: 390, height: 844 });
               if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Mobile layout overflows horizontally');
-              await page.setViewportSize({ width: 692, height: 900 });
-            const mobileCase = await page.locator('#sharent').evaluate(el => {
-              const section = el.getBoundingClientRect();
-              const visual = el.querySelector('.case-visual').getBoundingClientRect();
-              const meta = el.querySelector('.meta').getBoundingClientRect();
-              const story = el.querySelector('.story').getBoundingClientRect();
-              return { sectionWidth: section.width, visualWidth: visual.width, metaX: meta.x, storyX: story.x, storyWidth: story.width };
-            });
-            if (mobileCase.visualWidth < mobileCase.sectionWidth * 0.95) throw new Error('Mobile case illustration is not full width');
-            if (Math.abs(mobileCase.storyX - mobileCase.metaX) > 3) throw new Error('Mobile case narrative is not stacked under metadata');
-            if (mobileCase.storyWidth < mobileCase.sectionWidth * 0.9) throw new Error('Mobile case narrative remains constrained to a narrow column');
-            if (errors.length) throw new Error(errors.join('\n'));
+              if (errors.length) throw new Error(errors.join('\\n'));
               console.log('CareerOS build and browser smoke tests passed.');
             } finally {
               await browser.close();
@@ -340,7 +329,18 @@ jobs:
             if (caseLayout.visual.width < caseLayout.section * 0.95) throw new Error('Case-study illustration does not span the full row');
             if (caseLayout.story.x <= caseLayout.meta.x + 100) throw new Error('Case-study metadata and narrative are not in separate columns');
             if (Math.abs(caseLayout.story.y - caseLayout.meta.y) > 5) throw new Error('Case-study metadata and narrative are vertically misaligned');
-            if (errors.length) throw new Error(errors.join('\n'));
+            await page.setViewportSize({ width: 692, height: 900 });
+            const mobileCase = await page.locator('#sharent').evaluate(el => {
+              const section = el.getBoundingClientRect();
+              const visual = el.querySelector('.case-visual').getBoundingClientRect();
+              const meta = el.querySelector('.meta').getBoundingClientRect();
+              const story = el.querySelector('.story').getBoundingClientRect();
+              return { sectionWidth: section.width, visualWidth: visual.width, metaX: meta.x, storyX: story.x, storyWidth: story.width };
+            });
+            if (mobileCase.visualWidth < mobileCase.sectionWidth * 0.95) throw new Error('Mobile case illustration is not full width');
+            if (Math.abs(mobileCase.storyX - mobileCase.metaX) > 3) throw new Error('Mobile case narrative is not stacked under metadata');
+            if (mobileCase.storyWidth < mobileCase.sectionWidth * 0.9) throw new Error('Mobile case narrative remains constrained to a narrow column');
+            if (errors.length) throw new Error(errors.join('\\n'));
             await browser.close();
             console.log('Portfolio landing page smoke test passed.');
           })().catch(error => { console.error(error); process.exit(1); });

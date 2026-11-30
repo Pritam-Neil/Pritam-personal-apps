@@ -37,6 +37,12 @@ jobs:
           cp -R ridepack/. site/ridepack/
           cp -R jarvis/. site/jarvis/
           cp games/pattern/index.html site/games/pattern/index.html
+      - name: Install browser for real app previews
+        run: |
+          npm install --prefix /tmp/preview-tools playwright
+          npx --yes playwright@1.55.0 install --with-deps chromium
+      - name: Capture real application screenshots
+        run: node scripts/capture-previews.cjs
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

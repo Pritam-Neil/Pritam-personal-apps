@@ -18,3 +18,6 @@
 label input:focus-visible,label textarea:focus-visible,label select:focus-visible{border-color:#79c9ff}
 @media(max-width:620px){.side{padding:15px}.brand{margin-bottom:13px}.nav{font-size:11px}.stats article{padding:13px}.toolbar{align-items:stretch}.actions{width:100%;flex-wrap:wrap}.actions input{width:auto;flex:1;min-width:140px}.case{padding:15px}.casefoot{align-items:flex-start;flex-direction:column}.casebuttons{width:100%;flex-wrap:wrap}.casebuttons button{flex:1}.dialogactions{position:sticky;bottom:-22px;background:#17263a;padding:13px 0 3px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+#importFile{display:none}
+#search:focus-visible,#import:focus-visible,#export:focus-visible{outline:2px solid #79c9ff;outline-offset:3px}

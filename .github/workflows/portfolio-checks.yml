@@ -1,0 +1,20 @@
+name: Portfolio smoke checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-game-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Pattern game assets
+        run: |
+          test -s games/pattern/index.html
+          test -s games/pattern/README.md
+          grep -q 'id="choices"' games/pattern/index.html
+          grep -q 'localStorage' games/pattern/index.html
+          grep -q 'prefers-reduced-motion' games/pattern/index.html

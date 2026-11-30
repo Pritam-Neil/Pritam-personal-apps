@@ -71,6 +71,7 @@ The Playroom is a collection of four standalone, local-first games:
 - **Wordcraft** — one-letter word ladder.
 - **Last Signal** — audio-visual sequence memory.
 - **Nightshift** — clue-based detective deduction.
+- **Checkmate** — chess tactics and mate-in-one puzzles.
 
 Games hub: `games/index.html`. The deployment workflow publishes all game routes under `site/games/`; browser QA exercises the core win paths at a mobile viewport.
 

@@ -16,3 +16,36 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 
 .data-actions{display:flex;align-items:center;gap:8px}.file-input{display:none}
 @media(max-width:680px){.panel-head{align-items:flex-start;gap:12px;flex-direction:column}.data-actions{width:100%;flex-wrap:wrap}.data-actions .ghost{flex:1;justify-content:center}}
+
+/* CareerOS: a calm, light editorial workspace — distinct from the dark AI tools. */
+:root{color-scheme:light;background:#f5f3fb;color:#24213a}
+body{background:radial-gradient(ellipse at 85% -20%,#e7e0ff 0,transparent 42%),#f5f3fb;color:#24213a}
+.sidebar{background:#24213a;border-color:#393450}
+.brand-mark{background:linear-gradient(135deg,#a99cff,#7868df);color:#fff}
+.workspace-label,.eyebrow{color:#8e83bd}
+.nav-item{color:#c2bdd6}.nav-item.selected{background:#393451;color:#fff}
+.nav-dot{background:#706a88}.selected .nav-dot{background:#c0b5ff;box-shadow:0 0 10px #c0b5ff}
+.main{color:#28243d}
+.subhead{color:#77738b}
+.primary{background:#6656d9;border-color:#6656d9;box-shadow:0 6px 18px #6656d92b}
+.primary:hover{background:#7869e8}
+.metric,.stage-strip,.panel{background:#fff;border-color:#e4e0ef;box-shadow:0 8px 28px #39305c08}
+.metric-label,.metric-detail,.stage-name,.panel-head p,.main footer{color:#817c96}
+.metric-icon{color:#7565df}.metric-value{color:#29243f}
+.stage-number{color:#3b3556}.stage-arrow{color:#b1acc4}
+.panel-head h2{color:#29243f}
+.ghost{color:#625c78;border-color:#e2deed}.ghost:hover{background:#f3f0fb}
+.search,.filter-wrap{background:#faf9fd;border-color:#e5e1ef;color:#8a84a0}
+.search input,.filter-wrap select{color:#38334f}.search input::placeholder{color:#a09bb0}
+th{color:#8a84a0;border-color:#ece9f3}td{color:#514c66;border-color:#eeebf4}
+.role-link{color:#29243f}.role-link small,.location{color:#88839a}
+.stage-select{background:#f2f0fb;color:#5d548c;border-color:#dcd6f2}
+.stage-applied{background:#edf4ff;color:#38669d;border-color:#d2e4fb}
+.stage-recruiter-screen,.stage-interview{background:#f0edff;color:#6956bd;border-color:#ded6ff}
+.stage-offer{background:#eaf7ef;color:#27734b;border-color:#ccebd7}
+.stage-rejected,.stage-withdrawn{background:#fff0f0;color:#a44e5b;border-color:#f3d4d8}
+.fit-track{background:#ece9f5}.fit-track i{background:#8676eb}
+.next-action,.date-cell{color:#77728a}.icon-button{color:#8b86a0}
+.panel-foot{color:#8a849c;border-color:#eeeaf4}
+.empty{color:#89839b}.empty b{color:#35304b}.empty-icon{background:#f0edfa;color:#7869d9}
+.sidebar-bottom p{color:#aaa4bf}.privacy{color:#d0cbe0}

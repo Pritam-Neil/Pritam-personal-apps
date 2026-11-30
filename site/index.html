@@ -76,6 +76,22 @@
 @media(max-width:850px){.lens-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lens-card-feature{grid-column:span 2}}
 @media(max-width:600px){.lens-grid{grid-template-columns:1fr;gap:10px}.lens-card,.lens-card-feature{grid-column:auto;min-height:0;padding:19px}.lens-card h3{margin-top:12px}}
 
+
+/* Selected work: visual case-study cards with distinct product narratives. */
+.work-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.work-story{min-width:0;display:flex;flex-direction:column;text-decoration:none;background:#fffefa;border:1px solid #d8d9d0;overflow:hidden;transition:transform .24s,border-color .24s,box-shadow .24s}
+.work-story:hover{transform:translateY(-6px);border-color:#9eae91;box-shadow:0 18px 38px #17231f12}
+.story-top{min-height:43px;padding:14px 16px 11px;display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #e5e5dc;font:8px 'DM Mono',monospace;letter-spacing:.08em;color:#758078}
+.story-visual{height:190px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.yms-visual{background:#172820;color:#e9f1e6}.yms-visual:before{content:'';position:absolute;width:270px;height:270px;border:1px solid #c8f16935;border-radius:50%;right:-110px;top:-160px;box-shadow:0 0 0 28px #c8f16909,0 0 0 58px #c8f16906}
+.flow-track{position:relative;z-index:1;width:90%;display:flex;align-items:center;justify-content:center;gap:5px}.flow-node{flex:1;min-width:0;padding:12px 5px 10px;text-align:center;background:#20372b;border:1px solid #718a6e;color:#d8f49a;font:9px 'DM Mono',monospace}.flow-node small{display:block;margin-top:7px;color:#aab8a9;font-size:7px}.flow-track>i{width:8px;height:1px;background:#c8f169;flex:0 0 8px}.visual-code{position:absolute;left:15px;bottom:12px;font:7px 'DM Mono',monospace;letter-spacing:.12em;color:#9eae9d}
+.wms-visual{background:#e5e9e5;gap:22px}.device-frame{position:relative;width:104px;height:157px;padding:13px 10px;background:#f9fbf8;border:4px solid #263b34;border-radius:13px;box-shadow:12px 14px 0 #17231f12;transform:rotate(-5deg)}.device-bar{display:flex;gap:4px;margin-bottom:13px}.device-bar b{width:5px;height:5px;border-radius:50%;background:#9eae9d}.device-line{height:5px;width:80%;background:#d9e1d9;border-radius:3px;margin:7px 0}.device-line.strong{height:8px;width:90%;background:#829b84}.device-line.short{width:55%}.device-task{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding:7px 5px;background:#edf2e9;font:6px 'DM Mono',monospace;color:#435448}.device-task b{font-size:5px;color:#4b7448}.wms-side{display:flex;flex-direction:column;gap:12px;max-width:155px}.wms-side span,.wms-side i{font:7px 'DM Mono',monospace;letter-spacing:.1em;color:#66776c}.wms-side strong{font:700 19px/1.12 'Manrope',sans-serif;letter-spacing:-.05em;color:#1b2c24}.wms-side i{font-style:normal}
+.ai-visual{background:#17222a}.ai-visual:before{content:'';position:absolute;width:240px;height:240px;border:1px solid #c8f16924;border-radius:50%;right:-65px;top:-115px;box-shadow:0 0 0 30px #c8f16908,0 0 0 60px #c8f16905}.ai-window{position:relative;z-index:1;width:83%;padding:12px;background:#202f34;border:1px solid #5b6c63;box-shadow:0 16px 35px #0003}.ai-window-head{display:flex;align-items:center;gap:7px;font:7px 'DM Mono',monospace;letter-spacing:.08em;color:#b6c5b9}.ai-window-head span{width:5px;height:5px;border-radius:50%;background:#c8f169}.ai-window-head b{margin-left:auto;color:#c8f169;font-size:6px}.ai-message{margin:17px 0 9px;padding:9px;background:#2c3c40;color:#e6eee6;font-size:9px}.ai-response{display:flex;gap:8px;align-items:center;padding:9px;color:#c4d2c5;font-size:8px;line-height:1.5}.ai-response i{width:16px;height:16px;flex:0 0 16px;border-radius:50%;background:#c8f169}.ai-prompt{display:flex;justify-content:space-between;margin-top:9px;padding:8px;border:1px solid #53665a;color:#91a39a;font:7px 'DM Mono',monospace}.ai-prompt b{color:#c8f169}.ai-orbit{position:absolute;border:1px solid #c8f16922;border-radius:50%;width:280px;height:280px}.orbit-a{right:-90px;bottom:-210px}.orbit-b{right:-50px;bottom:-180px}
+.story-body{padding:20px 18px 17px;display:flex;flex:1;flex-direction:column}.story-title{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}.story-title h3{font:700 21px/1.13 'Manrope',sans-serif;letter-spacing:-.055em;margin:0;max-width:300px}.story-arrow{color:#73816f;font-size:18px;transition:transform .2s}.work-story:hover .story-arrow{transform:translate(3px,-3px)}.story-body>p{font-size:11px;line-height:1.75;color:#657168;margin:13px 0 22px}.story-bottom{margin-top:auto;padding-top:13px;border-top:1px solid #e3e5dc;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}.story-metric{font:800 26px/1 'Manrope',sans-serif;letter-spacing:-.07em;color:#1b2a22;white-space:nowrap}.story-metric small{display:block;margin-top:5px;font:8px 'DM Mono',monospace;letter-spacing:.02em;color:#758078}.story-link{font:7px 'DM Mono',monospace;letter-spacing:.06em;color:#61745a;text-align:right;line-height:1.5}
+@media(max-width:900px){.work-stories{grid-template-columns:1fr 1fr}.work-story:last-child{grid-column:1/-1}.work-story:last-child .story-visual{height:170px}}
+@media(max-width:600px){.work-stories{grid-template-columns:1fr;gap:12px}.work-story:last-child{grid-column:auto}.story-visual{height:175px}.story-body{padding:18px}.story-title h3{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.work-story,.story-arrow{transition:none}}
+
 </style>
 </head>
 <body>
@@ -137,15 +153,36 @@
 
     <section class="shell section" id="work">
       <div class="section-head"><div><div class="section-kicker">01 / Selected professional impact</div><h2>Not just products shipped.<br>Problems moved forward.</h2></div><p class="section-intro">A few chapters from enterprise product work: taking a platform from zero to scale, improving frontline experiences, and bringing AI into real operational workflows.</p></div>
-      <div class="case-list">
-        <a class="case-row" href="./experience/#yms">
-          <div class="index">01</div><div class="case-main"><div class="case-type">0→1 PLATFORM · ENTERPRISE LOGISTICS</div><h3>Building a yard-management product from the ground up.</h3><p>Defined and scaled a product around complex, real-world yard operations — shaping core workflows and making the platform repeatable across varied enterprise sites.</p></div><div class="case-result"><strong>100+ sites</strong><span>Live deployments</span><span class="case-arrow">↗</span></div>
+      <div class="work-stories">
+        <a class="work-story work-story-yms" href="./experience/#yms">
+          <div class="story-top"><span>01 / 0→1 PLATFORM</span><span>ENTERPRISE LOGISTICS ↗</span></div>
+          <div class="story-visual yms-visual" aria-hidden="true">
+            <div class="flow-track"><span class="flow-node">GATE<small>Check-in</small></span><i></i><span class="flow-node">YARD<small>Orchestrate</small></span><i></i><span class="flow-node">DOCK<small>Assign</small></span><i></i><span class="flow-node">EXIT<small>Dispatch</small></span></div>
+            <div class="visual-orbit"></div><span class="visual-code">YMS / CORE WORKFLOW</span>
+          </div>
+          <div class="story-body"><div class="story-title"><h3>From an empty page to a platform running across 100+ sites.</h3><span class="story-arrow">↗</span></div><p>Built the yard-management product from inception: translating fragmented, site-specific operations into a coherent workflow model that could scale without flattening real-world differences.</p>
+            <div class="story-bottom"><span class="story-metric">100+ <small>live sites</small></span><span class="story-link">EXPLORE THE PRODUCT STORY</span></div>
+          </div>
         </a>
-        <a class="case-row" href="./experience/#wms">
-          <div class="index">02</div><div class="case-main"><div class="case-type">UX TRANSFORMATION · WAREHOUSE MANAGEMENT</div><h3>Redesigning warehouse execution at scale.</h3><p>As one of three lead PMs, helped drive a portal and mobile UX overhaul on a warehouse-management platform serving 200+ sites; the redesign contributed to 15%+ worker productivity improvement.</p></div><div class="case-result"><strong>200+ sites</strong><span>WMS platform scale</span><span class="case-arrow">↗</span></div>
+        <a class="work-story work-story-wms" href="./experience/#wms">
+          <div class="story-top"><span>02 / UX TRANSFORMATION</span><span>WAREHOUSE MANAGEMENT ↗</span></div>
+          <div class="story-visual wms-visual" aria-hidden="true">
+            <div class="device-frame"><div class="device-bar"><b></b><b></b><b></b></div><div class="device-line strong"></div><div class="device-line"></div><div class="device-line short"></div><div class="device-task"><span>Pick task</span><b>READY</b></div><div class="device-task"><span>Putaway</span><b>ACTIVE</b></div></div>
+            <div class="wms-side"><span>FRONTLINE UX</span><strong>Less friction.<br>Clearer action.</strong><i>PORTAL + MOBILE</i></div>
+          </div>
+          <div class="story-body"><div class="story-title"><h3>Make the critical work easier for the people doing it.</h3><span class="story-arrow">↗</span></div><p>As one of three lead PMs, helped drive a portal and mobile UX overhaul on a WMS platform serving 200+ sites. The redesign contributed to a reported 15%+ worker productivity improvement.</p>
+            <div class="story-bottom"><span class="story-metric">15%+ <small>productivity impact</small></span><span class="story-link">EXPLORE THE PRODUCT STORY</span></div>
+          </div>
         </a>
-        <a class="case-row" href="./experience/#ai-warehouse">
-          <div class="index">03</div><div class="case-main"><div class="case-type">AI IN PRODUCTION · ENTERPRISE SYSTEMS</div><h3>Putting useful intelligence inside operational workflows.</h3><p>Worked on Prism, a production AI-powered warehouse assistant, and Sentinel, an access-management capability. Alongside product delivery, built AI-assisted engineering workflows for ticket-to-merge automation, test generation, code-grounded UX audits and production debugging.</p></div><div class="case-result"><strong>AI</strong><span>In production workflows</span><span class="case-arrow">↗</span></div>
+        <a class="work-story work-story-ai" href="./experience/#ai-warehouse">
+          <div class="story-top"><span>03 / AI IN PRODUCTION</span><span>INTELLIGENT WORKFLOWS ↗</span></div>
+          <div class="story-visual ai-visual" aria-hidden="true">
+            <div class="ai-window"><div class="ai-window-head"><span></span><span>PRISM / ASSISTANT</span><b>● LIVE</b></div><div class="ai-message">What needs attention in this shift?</div><div class="ai-response"><i></i><span>Operational context connected to a useful next step.</span></div><div class="ai-prompt">Ask about warehouse operations… <b>↗</b></div></div>
+            <span class="ai-orbit orbit-a"></span><span class="ai-orbit orbit-b"></span>
+          </div>
+          <div class="story-body"><div class="story-title"><h3>Put intelligence inside the workflow—not beside it.</h3><span class="story-arrow">↗</span></div><p>Worked on Prism, a production AI-powered warehouse assistant, and Sentinel access management. Separately, built AI-assisted engineering workflows for ticket-to-merge automation, testing, UX audits and debugging.</p>
+            <div class="story-bottom"><span class="story-metric">AI <small>in production</small></span><span class="story-link">EXPLORE THE PRODUCT STORY</span></div>
+          </div>
         </a>
       </div>
       <div class="earlier-work" style="margin-top:42px;padding:25px 28px;background:#e9e8df;border-left:3px solid var(--orange);display:grid;grid-template-columns:.7fr 1.3fr;gap:24px;align-items:start">

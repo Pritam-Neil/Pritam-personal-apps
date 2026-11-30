@@ -34,7 +34,6 @@ jobs:
           cp -R careeros/dist/. site/careeros/
           cp -R agentlab/. site/agentlab/
           cp games/pattern/index.html site/games/pattern/index.html
-          cp site/index.html site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

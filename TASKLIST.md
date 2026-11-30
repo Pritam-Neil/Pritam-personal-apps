@@ -5,11 +5,11 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 ## Current priorities
 
 - [x] Define the improvement programme and keep this file as the source of truth.
-- [ ] Stabilise CI: resolve the Wordcraft browser-test failure and confirm all browser jobs pass.
-- [ ] Confirm the latest GitHub Pages deployment and inspect the live pages.
-- [ ] Audit the screenshot pipeline: verify genuine app screenshots are generated, published and used by portfolio cards.
-- [ ] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
-- [ ] Add a polished, responsive CV page and downloadable CV artifact to the portfolio.
+- [ ] Stabilise CI: Wordcraft browser-test error handling fixed; confirm all browser jobs pass on the latest commit.
+- [ ] Confirm the latest GitHub Pages deployment and inspect the live CV, homepage and app pages.
+- [x] Audit the screenshot pipeline: deployment captures real app screenshots for six featured builds, and the homepage references those image assets.
+- [x] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
+- [x] Add a polished, responsive, print-ready CV page with a Save as PDF action and links to selected live builds.
 - [ ] Improve the visual distinction and UX of each app; avoid a shared-template look.
 - [ ] Add automated checks for internal links, preview images, mobile overflow and core journeys.
 - [ ] Re-run full QA, verify deployment and update this checklist.

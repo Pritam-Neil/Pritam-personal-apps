@@ -9,14 +9,33 @@ A responsive product-leadership portfolio and GitHub Pages deployment workflow a
 - [Portfolio landing page source](./site/index.html)
 - [Deployment workflow](./.github/workflows/deploy-pages.yml)
 
-## Professional case studies\nAn anonymised overview of selected enterprise product work, platform scale, UX outcomes, AI initiatives and team leadership.\n- [Read the product case studies](./site/experience/index.html)\n\n## Apps
+## Professional case studies
+An anonymised overview of selected enterprise product work, platform scale, UX outcomes, AI initiatives and team leadership.
+- [Read the product case studies](./site/experience/index.html)
+
+## Apps
 
 ### CareerOS — MVP
 A career command centre for managing roles, applications, stages, follow-ups, role-fit assessments and next actions. Runs locally in your browser and supports CSV export.
 - [Open CareerOS source](./careeros)
 - [Setup and usage guide](./careeros/README.md)
 
-### WealthPilot — MVP\nA private, local-first investment tracker for holdings, asset allocation, monthly contributions, and JSON/CSV backups. Values are entered manually; it does not fetch live prices or provide investment advice.\n- [Open WealthPilot source](./wealthpilot)\n- [Setup and usage guide](./wealthpilot/README.md)\n\n### Ridepack — planning prototype\nA local-first group ride planner for shared route details, rider roster, readiness checklist and ride brief sharing. Live GPS, push-to-talk and remote emergency alerts are explicitly not connected in this prototype.\n- [Open Ridepack source](./ridepack)\n- [Ridepack notes](./ridepack/README.md)\n\n### JARVIS Control Centre — interface prototype\nA room-oriented home dashboard with interactive local device states, scenes and activity. No smart-home devices, microphone or AI backend are connected yet.\n- [Open JARVIS source](./jarvis)\n- [Setup and integration notes](./jarvis/README.md)\n\n### AgentLab — MVP
+### WealthPilot — MVP
+A private, local-first investment tracker for holdings, asset allocation, monthly contributions, and JSON/CSV backups. Values are entered manually; it does not fetch live prices or provide investment advice.
+- [Open WealthPilot source](./wealthpilot)
+- [Setup and usage guide](./wealthpilot/README.md)
+
+### Ridepack — planning prototype
+A local-first group ride planner for shared route details, rider roster, readiness checklist and ride brief sharing. Live GPS, push-to-talk and remote emergency alerts are explicitly not connected in this prototype.
+- [Open Ridepack source](./ridepack)
+- [Ridepack notes](./ridepack/README.md)
+
+### JARVIS Control Centre — interface prototype
+A room-oriented home dashboard with interactive local device states, scenes and activity. No smart-home devices, microphone or AI backend are connected yet.
+- [Open JARVIS source](./jarvis)
+- [Setup and integration notes](./jarvis/README.md)
+
+### AgentLab — MVP
 A provider-neutral AI evaluation workbench for defining repeatable test cases, manually scoring agent outputs, recording failure notes and exporting evaluation history.
 - [Open AgentLab source](./agentlab)
 - [Setup and usage guide](./agentlab/README.md)

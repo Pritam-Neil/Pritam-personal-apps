@@ -124,6 +124,11 @@ jobs:
               if (await page.locator('#hint').count() !== 1 || await page.locator('#reset').count() !== 1) throw new Error('Wordcraft controls missing');
               await page.locator('#reset').click();
               await submitWord('CORD', 1);
+              await page.locator('#undo').click();
+              if (await page.locator('#moves').innerText() !== '0') throw new Error('Wordcraft undo did not restore the previous step');
+              await page.locator('#hint').click();
+              if (!(await page.locator('#message').innerText()).includes('CORD')) throw new Error('Wordcraft hint did not respond');
+              await submitWord('CORD', 1);
               await submitWord('CARD', 2);
               await submitWord('WARD', 3);
               await submitWord('WARM', 4, 'Beautifully done');
@@ -131,8 +136,15 @@ jobs:
               await checkMobile('Wordcraft');
 
               await open('games/last-signal/index.html');
-              const startSignal = page.locator('button').filter({ hasText: /start|begin|play/i }).first();
-              if (await startSignal.count()) await startSignal.click();
+              await page.addInitScript(() => { Math.random = () => 0; });
+              await page.locator('#start').click();
+              await page.waitForFunction(() => document.querySelector('#status').innerText === 'YOUR TURN', null, { timeout: 5000 });
+              await page.locator('[data-pad="0"]').click();
+              await page.waitForFunction(() => document.querySelector('#round').innerText === '2' && document.querySelector('#status').innerText === 'YOUR TURN', null, { timeout: 7000 });
+              await page.locator('[data-pad="1"]').click();
+              await page.waitForFunction(() => document.querySelector('#status').innerText === 'SIGNAL LOST', null, { timeout: 3000 });
+              await page.locator('#start').click();
+              await page.waitForFunction(() => document.querySelector('#round').innerText === '1' && document.querySelector('#status').innerText === 'YOUR TURN', null, { timeout: 7000 });
               await checkMobile('Last Signal');
 
               await open('games/nightshift/index.html');

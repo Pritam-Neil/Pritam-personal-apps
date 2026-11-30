@@ -315,7 +315,20 @@ jobs:
             }
             if (await page.locator('a.build').count() !== 6) throw new Error('Expected six featured builds');
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Portfolio mobile layout overflows');
+            const portrait = page.locator('.profile-portrait');
+            if (!(await portrait.evaluate(img => img.complete && img.naturalWidth > 0))) throw new Error('Portfolio portrait did not load');
             await page.setViewportSize({ width: 1440, height: 900 });
+            await page.goto('file://' + path.resolve('site/experience/index.html'));
+            const caseLayout = await page.locator('#yms').evaluate(el => {
+              const rect = selector => {
+                const r = el.querySelector(selector).getBoundingClientRect();
+                return { x: r.x, y: r.y, width: r.width };
+              };
+              return { section: el.getBoundingClientRect().width, visual: rect('.case-visual'), meta: rect('.meta'), story: rect('.story') };
+            });
+            if (caseLayout.visual.width < caseLayout.section * 0.95) throw new Error('Case-study illustration does not span the full row');
+            if (caseLayout.story.x <= caseLayout.meta.x + 100) throw new Error('Case-study metadata and narrative are not in separate columns');
+            if (Math.abs(caseLayout.story.y - caseLayout.meta.y) > 5) throw new Error('Case-study metadata and narrative are vertically misaligned');
             if (errors.length) throw new Error(errors.join('\n'));
             await browser.close();
             console.log('Portfolio landing page smoke test passed.');

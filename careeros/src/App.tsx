@@ -78,7 +78,7 @@ function App() {
   async function importCsv(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
     try {
-      const rows = parseCsv((await file.text()).replace(/^\\uFEFF/, ''));
+      const rows = parseCsv((await file.text()).replace(/^\uFEFF/, ''));
       if (rows.length < 2) throw new Error('The CSV has no opportunity rows.');
       const headers = rows[0].map(value => value.trim().toLowerCase());
       if (!headers.includes('company') || !headers.includes('role')) throw new Error('CSV must include Company and Role columns.');

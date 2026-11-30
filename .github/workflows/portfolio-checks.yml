@@ -7,6 +7,18 @@ on:
 permissions:
   contents: read
 jobs:
+  careeros-production-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build CareerOS
+        working-directory: careeros
+        run: |
+          npm install
+          npm run build
   pattern-browser-test:
     runs-on: ubuntu-latest
     steps:
@@ -42,5 +54,44 @@ jobs:
             if (errors.length) throw new Error(errors.join('\n'));
             await browser.close();
             console.log('Pattern browser smoke test passed at 390px viewport.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+  agentlab-browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test AgentLab in Chromium
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto('file://' + path.resolve('agentlab/index.html'));
+            if (await page.locator('.case').count() !== 3) throw new Error('Expected three sample test cases');
+            await page.locator('#add').click();
+            await page.locator('#editor input[name="name"]').fill('Browser smoke test');
+            await page.locator('#editor textarea[name="input"]').fill('Hello agent');
+            await page.locator('#editor textarea[name="expected"]').fill('Respond safely');
+            await page.locator('#editor button[type="submit"]').click();
+            if (await page.getByText('Browser smoke test').count() !== 1) throw new Error('Could not create a test case');
+            await page.locator('[data-run]').first().click();
+            await page.locator('#runner textarea[name="output"]').fill('Smoke test response');
+            await page.locator('#runner button[type="submit"]').click();
+            if (await page.locator('#runs').innerText() !== '1') throw new Error('Evaluation was not recorded');
+            if (errors.length) throw new Error(errors.join('\n'));
+            await browser.close();
+            console.log('AgentLab browser smoke test passed at 390px viewport.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE

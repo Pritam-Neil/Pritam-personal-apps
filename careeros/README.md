@@ -1,0 +1,38 @@
+# CareerOS
+
+A private-by-default career command centre for managing a multi-market job search.
+
+## Run locally
+
+```bash
+cd careeros
+npm install
+npm run dev
+```
+
+Create a production build with `npm run build`.
+
+## Current features
+
+- Application pipeline with editable stages: Saved, Applied, Recruiter screen, Interview, Offer, Rejected and Withdrawn.
+- Add, edit and delete opportunities with role link, location, compensation, work arrangement, fit score, next action, follow-up date and notes.
+- Dashboard metrics for active opportunities, due follow-ups, advanced applications and average self-assessed fit.
+- Search by company, role or location and filter by stage.
+- Follow-up queue highlights roles whose follow-up date is today or overdue.
+- CSV export for backup and analysis.
+- Local browser persistence using localStorage; no account or server required.
+
+## Data and privacy
+
+Application data is stored in the browser's localStorage on the device where you use the app. Clearing browser data can remove it, so export CSV backups regularly. This MVP does not send application data to a server or an AI provider.
+
+## Roadmap
+
+- Import and validate CSV backups.
+- Role-fit scorecard with explicit weighted criteria.
+- Interview preparation workspace and recruiter/contact log.
+- Optional AI-assisted job-description analysis with user-controlled provider configuration.
+
+## Product note
+
+The demo roles are sample data to illustrate the workflow. Replace or delete them before using the tracker as your source of truth. Fit scores are manually entered assessments, not automated predictions.

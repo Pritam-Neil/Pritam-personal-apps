@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p site/careeros site/agentlab site/games/pattern
           cp -R careeros/dist/. site/careeros/
-          cp -R agentlab/. site/agentlab/\n          cp -R wealthpilot/. site/wealthpilot/\n          cp -R ridepack/. site/ridepack/
+          cp -R agentlab/. site/agentlab/\n          cp -R wealthpilot/. site/wealthpilot/\n          cp -R ridepack/. site/ridepack/\n          cp -R jarvis/. site/jarvis/
           cp games/pattern/index.html site/games/pattern/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

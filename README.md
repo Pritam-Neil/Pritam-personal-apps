@@ -4,7 +4,7 @@ A collection of independent, practical applications and playful experiments buil
 
 ## Portfolio
 
-A responsive landing page and GitHub Pages deployment workflow are included. To publish the portfolio, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow then builds CareerOS and publishes it alongside AgentLab and Pattern.
+A responsive product-leadership portfolio and GitHub Pages deployment workflow are included. The site introduces the product leadership focus, explains the working approach, and links to the independent builds. To publish, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow builds CareerOS and publishes it alongside AgentLab and Pattern.
 
 - [Portfolio landing page source](./site/index.html)
 - [Deployment workflow](./.github/workflows/deploy-pages.yml)

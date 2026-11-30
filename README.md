@@ -63,3 +63,14 @@ A calm, mobile-friendly number-sequence puzzle. Eight rounds, four choices per r
 - Treat UX, accessibility, responsiveness and interaction quality as core product requirements.
 - Keep personal projects separate from employer repositories and code.
 - Document assumptions, limitations, and setup steps.
+
+## Playroom games
+
+The Playroom is a collection of four standalone, local-first games:
+- **Pattern** — number-sequence logic.
+- **Wordcraft** — one-letter word ladder.
+- **Last Signal** — audio-visual sequence memory.
+- **Nightshift** — clue-based detective deduction.
+
+Games hub: `games/index.html`. The deployment workflow publishes all game routes under `site/games/`; browser QA exercises the core win paths at a mobile viewport.
+

@@ -7,18 +7,63 @@ on:
 permissions:
   contents: read
 jobs:
-  careeros-production-build:
+  careeros-browser-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Build CareerOS
+      - name: Install dependencies and Chromium
         working-directory: careeros
         run: |
           npm install
-          npm run build
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Build CareerOS
+        working-directory: careeros
+        run: npm run build
+      - name: Test CareerOS workflows
+        working-directory: careeros
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const { spawn } = require('node:child_process');
+          const path = require('node:path');
+          (async () => {
+            const server = spawn('npm', ['run', 'preview', '--', '--host', '127.0.0.1', '--port', '4173'], { stdio: 'ignore' });
+            const browser = await chromium.launch({ headless: true });
+            try {
+              const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+              const errors = [];
+              page.on('pageerror', error => errors.push(error.message));
+              let ready = false;
+              for (let i = 0; i < 30; i++) {
+                try { await page.goto('http://127.0.0.1:4173'); ready = true; break; }
+                catch { await new Promise(resolve => setTimeout(resolve, 500)); }
+              }
+              if (!ready) throw new Error('CareerOS preview server did not start');
+              if (!(await page.title()).includes('CareerOS')) throw new Error('Unexpected page title');
+              await page.getByRole('button', { name: /Add opportunity/ }).first().click();
+              await page.getByLabel('Company *').fill('Browser QA Co');
+              await page.getByLabel('Role title *').fill('Product Manager');
+              await page.getByLabel('Job link').fill('https://example.com/jobs/1');
+              await page.locator('.modal button[type="submit"]').click();
+              const row = page.locator('tbody tr').filter({ hasText: 'Browser QA Co' });
+              if (await row.count() !== 1) throw new Error('Could not create an opportunity');
+              if (await row.getByRole('link', { name: 'Open job post' }).count() !== 1) throw new Error('External job link was not rendered');
+              await page.getByRole('button', { name: /Saved/ }).click();
+              if (await row.count() !== 1) throw new Error('Stage filter did not retain matching opportunity');
+              await page.setViewportSize({ width: 390, height: 844 });
+              if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Mobile layout overflows horizontally');
+              if (errors.length) throw new Error(errors.join('\n'));
+              console.log('CareerOS build and browser smoke tests passed.');
+            } finally {
+              await browser.close();
+              server.kill();
+            }
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
   pattern-browser-test:
     runs-on: ubuntu-latest
     steps:

@@ -37,4 +37,4 @@ Application data is stored in the browser's localStorage on the device where you
 
 ## Product note
 
-The demo roles are sample data to illustrate the workflow. Replace or delete them before using the tracker as your source of truth. Fit scores are manually entered assessments, not automated predictions.
+CareerOS starts with an empty pipeline so no fictional application can be mistaken for your real job-search history. Add your own opportunities or import a CSV backup. Fit scores are manually entered assessments, not automated predictions.

@@ -4,7 +4,7 @@ A collection of independent, practical applications and playful experiments buil
 
 ## Portfolio
 
-A responsive product-leadership portfolio and GitHub Pages deployment workflow are included. The site introduces the product leadership focus, explains the working approach, and links to the independent builds. To publish, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow builds CareerOS and publishes it alongside AgentLab and Pattern.
+A responsive product-leadership portfolio and GitHub Pages deployment workflow are included. The site introduces the product leadership focus, links to anonymised professional case studies, and showcases CareerOS, AgentLab, WealthPilot, Ridepack, JARVIS and Pattern. To publish, set **Settings → Pages → Build and deployment → Source → GitHub Actions**. The deployment workflow builds CareerOS and publishes all six projects plus the experience page.
 
 - [Portfolio landing page source](./site/index.html)
 - [Deployment workflow](./.github/workflows/deploy-pages.yml)
@@ -16,7 +16,7 @@ An anonymised overview of selected enterprise product work, platform scale, UX o
 ## Apps
 
 ### CareerOS — MVP
-A career command centre for managing roles, applications, stages, follow-ups, role-fit assessments and next actions. Runs locally in your browser and supports CSV export.
+A career command centre for managing roles, applications, stages, follow-ups, role-fit assessments and next actions. Runs locally in your browser and supports CSV import/export.
 - [Open CareerOS source](./careeros)
 - [Setup and usage guide](./careeros/README.md)
 

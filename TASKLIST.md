@@ -12,6 +12,8 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
 - [x] Add a polished, responsive, print-ready CV page with a Save as PDF action and links to selected live builds.
 - [ ] Continue improving the visual distinction and UX of each app; avoid a shared-template look.
+- [x] Accessibility and import edge-case pass: add accessible names to AgentLab dialogs, use a single correct ARIA switch state in JARVIS, and handle UTF-8 BOMs in CareerOS CSV imports.
+- [ ] Verify the accessibility and BOM fixes in the latest browser workflow; add regression coverage for CSV BOM handling.
 - [x] Add automated checks for CV destinations, screenshot references, mobile overflow and key journeys. Deployment capture script independently verifies all six generated screenshots.
 - [x] Re-run full browser QA across the portfolio, CareerOS, independent apps and all five games.
 
@@ -31,7 +33,8 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - Fixed Nightshift's suspect mapping: Idris no longer triggers the reveal naming Mara as the culprit.
 - Fixed Wordcraft's mismatch between its five-move rule and its path display by supporting four intermediate slots. The shortest solution remains COLD → CORD → CARD → WARD → WARM.
 - CareerOS, AgentLab, Ridepack, JARVIS and WealthPilot core workflows and mobile overflow checks all pass.
-- Live Pages deployment action is verified successful. A direct live-page inspection through the available web preview was inaccessible, so the final visual review of the deployed site remains open.
+- Live Pages deployment action was verified successful for `d2700fac`; subsequent UI fixes are being re-tested and redeployed.
+- Latest audit fixes are in `careeros/src/App.tsx`, `jarvis/index.html` and `agentlab/index.html`; regression coverage now imports a CSV with an actual UTF-8 BOM.
 
 ## Notes
 

@@ -55,6 +55,7 @@ jobs:
               await page.getByRole('button', { name: 'Import CSV' }).click();
               await page.locator('input[type="file"]').setInputFiles({ name: 'import.csv', mimeType: 'text/csv', buffer: Buffer.from('company,role,location,url,stage,salary,workMode,fit,nextStep,followUp,appliedAt,notes\nImported QA Co,Platform PM,Remote,https://example.com/import,Applied,120k,Remote,88,Follow up,,,Imported from smoke test') });
               const imported = page.locator('tbody tr').filter({ hasText: 'Imported QA Co' });
+              await imported.waitFor({ state: 'visible', timeout: 5000 });
               if (await imported.count() !== 1) throw new Error('CSV import did not create an opportunity');
               await page.getByRole('button', { name: /Saved/ }).click();
               if (await row.count() !== 1) throw new Error('Stage filter did not retain matching opportunity');
@@ -133,11 +134,11 @@ jobs:
             await page.locator('#editor input[name="name"]').fill('Browser smoke test');
             await page.locator('#editor textarea[name="input"]').fill('Hello agent');
             await page.locator('#editor textarea[name="expected"]').fill('Respond safely');
-            await page.locator('#caseForm button[type="submit"]').click();
+            await page.locator('#caseForm button.primary').click();
             if (await page.getByText('Browser smoke test').count() !== 1) throw new Error('Could not create a test case');
             await page.locator('[data-run]').first().click();
             await page.locator('#runner textarea[name="output"]').fill('Smoke test response');
-            await page.locator('#runForm button[type="submit"]').click();
+            await page.locator('#runForm button.primary').click();
             if (await page.locator('#runs').innerText() !== '1') throw new Error('Evaluation was not recorded');
             page.on('dialog', dialog => dialog.accept());
             await page.locator('#import').click();

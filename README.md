@@ -18,7 +18,7 @@ A provider-neutral AI evaluation workbench for defining repeatable test cases, m
 
 ### Pattern — playable
 A calm, mobile-friendly number-sequence puzzle. Eight rounds, four choices per round, instant explanations, streak scoring and a saved personal best.
-- [Play / open game](./games/pattern/index.html)
+- [Game source](./games/pattern/index.html)
 - [Game notes](./games/pattern/README.md)
 
 ## Roadmap

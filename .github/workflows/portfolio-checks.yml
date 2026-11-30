@@ -176,6 +176,8 @@ jobs:
               if (!fs.existsSync(path.resolve(file))) throw new Error('Missing portfolio app source: ' + file);
             }
             if (await page.locator('a.build').count() !== 6) throw new Error('Expected six featured builds');
+            const previews = await page.locator('a.build img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')));
+            if (previews.length !== 6 || previews.some(src => !src || !fs.existsSync(path.resolve('site', src)))) throw new Error('A featured app screenshot is missing');
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Portfolio mobile layout overflows');
             const portrait = page.locator('.profile-portrait');
             if (!(await portrait.evaluate(img => img.complete && img.naturalWidth > 0))) throw new Error('Portfolio portrait did not load');

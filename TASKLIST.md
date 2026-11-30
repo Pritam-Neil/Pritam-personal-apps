@@ -5,14 +5,15 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 ## Current priorities
 
 - [x] Define the improvement programme and keep this file as the source of truth.
-- [ ] Stabilise CI: fix Nightshift's incorrect suspect mapping; expand meaningful gameplay tests for all five games; confirm all browser jobs pass on the latest commit.
-- [ ] Confirm the latest GitHub Pages deployment and inspect the live CV, homepage and app pages.
+- [x] Stabilise CI and confirm all browser jobs pass on the latest commit.
+- [x] Confirm the latest GitHub Pages deployment completed successfully.
+- [ ] Inspect the deployed CV, homepage and app pages in a live browser, including visual polish and cross-page navigation.
 - [x] Audit the screenshot pipeline: deployment captures real app screenshots for six featured builds, and the homepage references those image assets.
 - [x] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
 - [x] Add a polished, responsive, print-ready CV page with a Save as PDF action and links to selected live builds.
-- [ ] Improve the visual distinction and UX of each app; avoid a shared-template look.
+- [ ] Continue improving the visual distinction and UX of each app; avoid a shared-template look.
 - [x] Add automated checks for CV destinations, screenshot references, mobile overflow and key journeys. Deployment capture script independently verifies all six generated screenshots.
-- [ ] Re-run full QA, verify deployment and update this checklist.
+- [x] Re-run full browser QA across the portfolio, CareerOS, independent apps and all five games.
 
 ## Quality gates
 
@@ -24,12 +25,13 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 
 ## Latest QA findings (30 Nov 2026)
 
-- CareerOS browser suite passes.
-- Portfolio page and responsive-layout suite passes.
-- AgentLab, Ridepack, JARVIS and WealthPilot core workflow checks pass.
-- Wordcraft's complete COLD → CORD → CARD → WARD → WARM path passed in the latest browser run; the suite then advanced to Nightshift.
-- Nightshift had a real logic defect: selecting Idris incorrectly triggered the reveal that named Mara as the culprit. Fixed the suspect mapping in commit `f1793e1`; the full suite is rerunning.
-- Latest successful Pages deployment before the Nightshift fix: `5492b32`. The Nightshift fix is committed but its new deployment and QA are pending.
+- Latest browser workflow `46478436333` passed all four jobs: portfolio/responsive pages, CareerOS, independent apps and games.
+- Latest Pages deployment `46478436386` completed successfully for commit `d2700fac`.
+- Games suite now tests Pattern's complete eight-round run; Wordcraft's four-move solution plus hint, undo and reset; Last Signal's sequence, correct input, next round, failure and restart; Nightshift's incorrect and correct deductions; and Checkmate's mate-in-one.
+- Fixed Nightshift's suspect mapping: Idris no longer triggers the reveal naming Mara as the culprit.
+- Fixed Wordcraft's mismatch between its five-move rule and its path display by supporting four intermediate slots. The shortest solution remains COLD → CORD → CARD → WARD → WARM.
+- CareerOS, AgentLab, Ridepack, JARVIS and WealthPilot core workflows and mobile overflow checks all pass.
+- Live Pages deployment action is verified successful. A direct live-page inspection through the available web preview was inaccessible, so the final visual review of the deployed site remains open.
 
 ## Notes
 

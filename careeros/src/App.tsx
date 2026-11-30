@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react';
 import { Activity, ArrowUpRight, BriefcaseBusiness, CalendarClock, Check, ChevronDown, CirclePlus, Download, Filter, Search, Target, Trash2, X } from 'lucide-react';
 
 type Stage = 'Saved' | 'Applied' | 'Recruiter screen' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn';
@@ -42,7 +42,7 @@ function App() {
 
   function openNew() { setEditing(null); setDraft(empty); setShowForm(true); }
   function openEdit(job: Job) { setEditing(job); const { id, ...rest } = job; setDraft(rest); setShowForm(true); }
-  function save(e: React.FormEvent) {
+  function save(e: FormEvent) {
     e.preventDefault();
     if (!draft.company.trim() || !draft.role.trim()) return;
     if (editing) setJobs(old => old.map(j => j.id === editing.id ? { ...draft, id: editing.id } : j));
@@ -112,7 +112,7 @@ function App() {
     </form></div>}
   </div>;
 }
-function Metric({ icon, label, value, detail, accent = false }: { icon: React.ReactNode; label: string; value: string; detail: string; accent?: boolean }) {
+function Metric({ icon, label, value, detail, accent = false }: { icon: ReactNode; label: string; value: string; detail: string; accent?: boolean }) {
   return <div className="metric"><div className="metric-top"><span className="metric-icon">{icon}</span><span className="metric-label">{label}</span></div><div className={'metric-value ' + (accent ? 'warning' : '')}>{value}</div><div className="metric-detail">{detail}</div></div>;
 }
 function Field({ label, children, wide = false }: { label: string; children: React.ReactNode; wide?: boolean }) { return <label className={'field ' + (wide ? 'wide' : '')}><span>{label}</span>{children}</label>; }

@@ -1,4 +1,4 @@
-name: Portfolio smoke checks
+name: Portfolio browser checks
 on:
   push:
     branches: [main]
@@ -7,14 +7,40 @@ on:
 permissions:
   contents: read
 jobs:
-  static-game-check:
+  pattern-browser-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check Pattern game assets
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
         run: |
-          test -s games/pattern/index.html
-          test -s games/pattern/README.md
-          grep -q 'id="choices"' games/pattern/index.html
-          grep -q 'localStorage' games/pattern/index.html
-          grep -q 'prefers-reduced-motion' games/pattern/index.html
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test Pattern in Chromium
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            await page.goto('file://' + path.resolve('games/pattern/index.html'));
+            if ((await page.title()) !== 'Pattern — Find the rule') throw new Error('Unexpected page title');
+            if (await page.locator('.choice').count() !== 4) throw new Error('Expected four answer choices');
+            await page.locator('.choice').first().click();
+            if (await page.locator('#next').isDisabled()) throw new Error('Answer did not unlock next round');
+            if ((await page.locator('#feedback').innerText()).includes('Choose the missing number')) throw new Error('Feedback did not update');
+            await page.locator('#next').click();
+            if (!(await page.locator('#round').innerText()).includes('02')) throw new Error('Next round did not load');
+            await page.reload();
+            if (await page.locator('.choice').count() !== 4) throw new Error('Game did not reset after reload');
+            if (errors.length) throw new Error(errors.join('\n'));
+            await browser.close();
+            console.log('Pattern browser smoke test passed at 390px viewport.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE

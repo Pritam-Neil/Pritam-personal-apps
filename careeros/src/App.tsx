@@ -123,7 +123,7 @@ function App() {
   const nav = ['Overview', 'Pipeline', 'Follow-ups'];
   return <div className="shell">
     <aside className="sidebar">
-      <div className="brand"><div className="brand-mark">C</div><div><b>CareerOS</b><small>CAREER COMMAND CENTRE</small></div></div>
+      <a className="brand" href="../" aria-label="Back to portfolio"><div className="brand-mark">C</div><div><b>CareerOS</b><small>CAREER COMMAND CENTRE</small></div></a>
       <div className="workspace-label">WORKSPACE</div>
       {nav.map(item => <button key={item} className={'nav-item ' + (active === item ? 'selected' : '')} onClick={() => { setActive(item); setFilter(item === 'Follow-ups' ? 'All stages' : 'All stages'); }}><span className="nav-dot" />{item}{item === 'Follow-ups' && followUps.length > 0 && <em>{followUps.length}</em>}</button>)}
       <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PRIVATE WORKSPACE</div><p>Your data stays in this browser. Export a CSV backup whenever you need.</p></div>

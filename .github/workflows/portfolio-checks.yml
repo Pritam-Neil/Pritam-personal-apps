@@ -212,6 +212,9 @@ jobs:
               if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
             };
             await open('agentlab/index.html');
+            const editorDialog = page.locator('#editor');
+            const runnerDialog = page.locator('#runner');
+            if (await editorDialog.getAttribute('aria-labelledby') !== 'dialogTitle' || await runnerDialog.getAttribute('aria-labelledby') !== 'runTitle') throw new Error('AgentLab dialogs are missing accessible names');
             await page.locator('#add').click();
             await page.locator('#caseForm [name="name"]').fill('Browser QA evaluation');
             await page.locator('#caseForm [name="input"]').fill('Test input');
@@ -239,6 +242,7 @@ jobs:
 
             await open('jarvis/index.html');
             const lamp = page.locator('[data-device="lamp"]');
+            if (await lamp.getAttribute('role') !== 'switch' || await lamp.getAttribute('aria-pressed') !== null) throw new Error('JARVIS toggle must expose switch semantics without duplicate button state');
             await lamp.click();
             if (await lamp.getAttribute('aria-checked') !== 'false') throw new Error('JARVIS device toggle did not update');
             await page.locator('[data-scene="Focus"]').click();

@@ -52,6 +52,7 @@ $('#importFile').onchange=async e=>{
   cases=[...valid,...cases];persist();render();alert('Imported '+valid.length+' test cases.');
  }catch(err){alert(err.message||'Could not import this file.')}finally{e.target.value=''}
 };
-\n$('#search').oninput=render;
+
+$('#search').oninput=render;
 $('#export').onclick=()=>{const payload=tab==='suite'?{exportedAt:new Date().toISOString(),cases}:{exportedAt:new Date().toISOString(),evaluations:allHistory()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=tab==='suite'?'agentlab-test-suite.json':'agentlab-evaluation-report.json';a.click();URL.revokeObjectURL(a.href)};
 render();

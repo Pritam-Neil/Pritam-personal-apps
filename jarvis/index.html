@@ -24,7 +24,7 @@
 <footer class="foot"><span>JARVIS · A CALMER, MORE CONNECTED HOME.</span><span>Prototype only · No device or AI integration</span></footer>
 </div>
 <script>
-const KEY='jarvis-control-v1',rooms=[{id:'living',name:'Living room',icon:'◈',devices:[{id:'lamp',name:'Ambient lighting',on:true},{id:'fan',name:'Ceiling fan',on:true}]},{id:'bedroom',name:'Bedroom',icon:'⌂',devices:[{id:'bedlamp',name:'Bedside lights',on:false},{id:'climate',name:'Climate control',on:false}]},{id:'workspace',name:'Workspace',icon:'▤',devices:[{id:'desk',name:'Desk lighting',on:true},{id:'speaker',name:'Room speaker',on:false}]}];
+const $=s=>document.querySelector(s);const KEY='jarvis-control-v1',rooms=[{id:'living',name:'Living room',icon:'◈',devices:[{id:'lamp',name:'Ambient lighting',on:true},{id:'fan',name:'Ceiling fan',on:true}]},{id:'bedroom',name:'Bedroom',icon:'⌂',devices:[{id:'bedlamp',name:'Bedside lights',on:false},{id:'climate',name:'Climate control',on:false}]},{id:'workspace',name:'Workspace',icon:'▤',devices:[{id:'desk',name:'Desk lighting',on:true},{id:'speaker',name:'Room speaker',on:false}]}];
 let state=load(),logs=state.logs||[{text:'Control centre initialised in local demo mode.',time:stamp()}],scene=state.scene||'Welcome',wake=false;
 function stamp(){return new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');if(s&&typeof s==='object'){if(Array.isArray(s.rooms))rooms.forEach(r=>r.devices.forEach(d=>{const old=s.rooms.find(x=>x.id===r.id)?.devices?.find(x=>x.id===d.id);if(old&&typeof old.on==='boolean')d.on=old.on}));return s}}catch{}return{}}

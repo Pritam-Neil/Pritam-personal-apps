@@ -17,7 +17,9 @@ Create a production build with `npm run build`.
 - Application pipeline with editable stages: Saved, Applied, Recruiter screen, Interview, Offer, Rejected and Withdrawn.
 - Add, edit and delete opportunities with role link, location, compensation, work arrangement, fit score, next action, follow-up date and notes.
 - Dashboard metrics for active opportunities, due follow-ups, advanced applications and average self-assessed fit.
-- Search by company, role or location and filter by stage.
+- Search by company, role or location and filter by stage; the pipeline stage counts are interactive filters.
+- Open saved job-post links directly from the opportunity list (HTTP/HTTPS only).
+- Due and overdue follow-ups are visually flagged in the pipeline.
 - Follow-up queue highlights roles whose follow-up date is today or overdue.
 - CSV export for backup and analysis.
 - Local browser persistence using localStorage; no account or server required.

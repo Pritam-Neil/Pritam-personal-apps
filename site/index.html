@@ -31,7 +31,24 @@
     @media(max-width:850px){.shell{width:min(var(--max),calc(100% - 42px))}.hero{grid-template-columns:1fr .85fr;gap:25px;padding:75px 0}.hero-art{min-height:360px;padding:19px}.case-row{grid-template-columns:45px 1fr 160px;gap:15px}.leadership-grid{gap:40px}.build-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:620px){.shell{width:calc(100% - 34px)}.nav{height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:18px 22px 22px;flex-direction:column;align-items:flex-start;gap:20px}.nav-links.open{display:flex}.nav-links a{font-size:11px}.hero{grid-template-columns:1fr;padding:62px 0 45px;gap:38px;min-height:unset}h1{font-size:clamp(52px,13vw,75px)}.hero-copy{font-size:15px}.hero-art{min-height:340px}.proof-grid{grid-template-columns:repeat(2,1fr);gap:22px 0}.metric{padding:0 14px}.metric:nth-child(odd){border-left:0;padding-left:0}.metric-value{font-size:37px}.section{padding:72px 0}.section-head{display:block;margin-bottom:28px}.section-intro{margin-top:17px}.section-head h2{font-size:39px}.case-row{grid-template-columns:30px 1fr;gap:12px;padding:25px 0}.case-result{grid-column:2;border-left:0;border-top:1px solid var(--line);padding:12px 0 0;display:flex;align-items:baseline;gap:10px}.case-result strong{font-size:22px}.case-result span{margin:0}.case-arrow{margin:0 0 0 auto}.leadership{padding:58px 0}.leadership-grid{grid-template-columns:1fr;gap:18px}.leadership h2{font-size:40px}.leadership-facts{gap:8px}.fact strong{font-size:22px}.build-grid{grid-template-columns:1fr}.build{min-height:260px}.principles{grid-template-columns:1fr;gap:22px}.about{grid-template-columns:1fr;gap:15px;padding-bottom:70px}.about h2{font-size:39px}.contact{padding:42px 0}.contact-inner{align-items:flex-start;flex-direction:column}.contact h2{font-size:40px}.footer{flex-direction:column}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-  @media(max-width:700px){.earlier-work{grid-template-columns:1fr!important;gap:12px!important}}\n    </style>
+  @media(max-width:700px){.earlier-work{grid-template-columns:1fr!important;gap:12px!important}}\n    
+/* Career timeline */
+.career-arc{padding:82px 0 88px;background:#e9e8df;border-top:1px solid #d8d9d0;border-bottom:1px solid #d8d9d0}
+.career-arc .section-head{margin-bottom:34px}
+.career-arc .section-head h2{max-width:650px}
+.arc-intro{max-width:610px;color:#626e66;font-size:13px;line-height:1.8}
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:44px}
+.timeline:before{content:'';position:absolute;top:13px;left:5%;right:5%;height:1px;background:#aeb7aa}
+.timeline-step{position:relative;padding:38px 18px 0 0}
+.timeline-step:before{content:'';position:absolute;top:7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--orange);border:3px solid #e9e8df;box-shadow:0 0 0 1px var(--orange)}
+.timeline-step .phase{font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a665b}
+.timeline-step h3{font:700 19px/1.08 'Manrope',sans-serif;letter-spacing:-.05em;margin:11px 0 9px}
+.timeline-step p{font-size:11px;line-height:1.75;color:#647068;margin:0;max-width:205px}
+.timeline-step .proof{display:inline-block;margin-top:13px;padding:6px 8px;border:1px solid #c4c9bd;border-radius:3px;font:9px 'DM Mono',monospace;color:#35433b}
+.timeline-close{margin-top:34px;padding-top:20px;border-top:1px solid #c8cdc2;font:11px/1.8 'DM Sans',sans-serif;color:#59665d}
+.timeline-close strong{color:#17211d}
+@media(max-width:800px){.timeline{grid-template-columns:1fr;gap:0;margin-top:25px;padding-left:19px}.timeline:before{top:7px;bottom:10px;left:5px;right:auto;width:1px;height:auto}.timeline-step{padding:0 0 25px 22px}.timeline-step:before{top:2px;left:-20px}.timeline-step p{max-width:520px}.career-arc{padding:58px 0}.timeline-step h3{font-size:20px}}
+</style>
 </head>
 <body>
   <div class="nav-wrap"><div class="shell nav">
@@ -61,6 +78,23 @@
         <div class="metric"><div class="metric-value">200+</div><div class="metric-label">Sites served by the<br>warehouse platform</div></div>
         <div class="metric"><div class="metric-value">15%+</div><div class="metric-label">Warehouse productivity<br>improvement</div></div>
         <div class="metric"><div class="metric-value">17</div><div class="metric-label">People across product<br>& quality teams</div></div>
+      </div>
+    </section>
+
+    <section class="career-arc" id="journey">
+      <div class="shell section">
+        <div class="section-head">
+          <div><div class="section-kicker">THE CAREER ARC · ECONOMICS TO TECHNOLOGY</div><h2>An unconventional route.<br>A deliberate product mindset.</h2></div>
+          <p class="arc-intro">I didn't take a straight line into technology. I moved from understanding how economies and markets work, to building a venture, to owning digital products—and eventually leading enterprise platforms and AI-enabled systems. Each chapter added a different lens to how I solve product problems.</p>
+        </div>
+        <div class="timeline" aria-label="Career timeline">
+          <article class="timeline-step"><div class="phase">The foundation</div><h3>Economics</h3><p>Started with the forces behind markets, incentives, behaviour and resource allocation. That foundation still shapes how I think about customer value, business models and product trade-offs.</p><span class="proof">MARKET & SYSTEMS THINKING</span></article>
+          <article class="timeline-step"><div class="phase">Public digital</div><h3>QCI · IRCTC · Skill India</h3><p>Moved into large-scale digital transformation, with work associated with the IRCTC e-ticketing revamp and the Skill India portal ecosystem during the 2016–2019 programme period.</p><span class="proof">CIVIC-SCALE PLATFORMS</span></article>
+          <article class="timeline-step"><div class="phase">Entrepreneurship</div><h3>Sharent</h3><p>Took the Founding Head of Product seat at a peer-to-peer rental venture. Owned the end-to-end product lifecycle and technology, and developed its marketplace platform on WordPress with WooCommerce plugins.</p><span class="proof">0→1 · FOUNDER'S MINDSET</span></article>
+          <article class="timeline-step"><div class="phase">Consumer product</div><h3>Epiphany Labs</h3><p>As Product Manager for StickMe Notes, drove the work to get a consumer productivity product built—turning quick capture, organisation and reminders into a cohesive app experience.</p><span class="proof">END-TO-END PRODUCT OWNERSHIP</span></article>
+          <article class="timeline-step"><div class="phase">Enterprise technology · Nov 2022–now</div><h3>Stackbox</h3><p>Scaled into enterprise SaaS product leadership across yard and warehouse platforms, UX transformation, production AI capabilities and a 17-person product-and-quality organisation.</p><span class="proof">100+ YMS · 200+ WMS SITES</span></article>
+        </div>
+        <p class="timeline-close"><strong>The through-line:</strong> economics taught me to understand systems; entrepreneurship taught me to own outcomes end to end; technology taught me how to turn those insights into products that work at scale.</p>
       </div>
     </section>
 

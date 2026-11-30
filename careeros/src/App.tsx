@@ -53,7 +53,7 @@ function App() {
   function remove(id: string) { if (confirm('Delete this role from CareerOS?')) setJobs(old => old.filter(j => j.id !== id)); }
   function exportCsv() {
     const cols: (keyof Job)[] = ['company','role','location','url','stage','salary','workMode','fit','nextStep','followUp','appliedAt','notes'];
-    const csv = [cols.join(','), ...jobs.map(j => cols.map(c => '"' + String(j[c] ?? '').replaceAll('"', '""') + '"').join(','))].join('\n');
+    const csv = [cols.join(','), ...jobs.map(j => cols.map(c => '"' + String(j[c] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n');
     const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); link.download = 'careeros-applications.csv'; link.click(); URL.revokeObjectURL(link.href);
   }
   const nav = ['Overview', 'Pipeline', 'Follow-ups'];
@@ -80,7 +80,7 @@ function App() {
         <div className="table-wrap"><table><thead><tr><th>COMPANY / ROLE</th><th>STAGE</th><th>ROLE FIT</th><th>NEXT ACTION</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody>
           {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).map(job => <tr key={job.id}>
             <td><button className="role-link" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><span className="location">{job.location || 'Location not set'}</span></td>
-            <td><select className={'stage-select stage-' + job.stage.toLowerCase().replaceAll(' ', '-')} value={job.stage} onChange={e => setJobs(old => old.map(j => j.id === job.id ? { ...j, stage: e.target.value as Stage } : j))}>{stages.map(s => <option key={s}>{s}</option>)}</select></td>
+            <td><select className={'stage-select stage-' + job.stage.toLowerCase().replace(/ /g, '-')} value={job.stage} onChange={e => setJobs(old => old.map(j => j.id === job.id ? { ...j, stage: e.target.value as Stage } : j))}>{stages.map(s => <option key={s}>{s}</option>)}</select></td>
             <td><div className="fit"><span className="fit-track"><i style={{ width: job.fit + '%' }}/></span><b>{job.fit}%</b></div></td>
             <td className="next-action">{job.nextStep || 'Add a next action'}</td>
             <td className="date-cell">{job.followUp || '—'}</td>

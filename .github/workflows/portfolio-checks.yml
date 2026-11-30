@@ -110,12 +110,15 @@ jobs:
               };
               if (await page.locator('#hint').count() !== 1 || await page.locator('#reset').count() !== 1) throw new Error('Wordcraft controls missing');
               await page.locator('#reset').click();
-              for (const word of ['CORD', 'CARD', 'WARD', 'WARM']) {
+              for (const word of ['CORD', 'CARD', 'WARD']) {
                 await page.locator('#guess').fill(word);
                 await page.locator('#guess').press('Enter');
                 await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 });
               }
-              if (!(await page.locator('#message').innerText()).includes('Beautifully done')) throw new Error('Wordcraft did not accept the valid ladder');
+              await page.locator('#guess').fill('WARM');
+              await page.locator('#guess').press('Enter');
+              await page.waitForFunction(() => document.querySelector('#message').innerText.includes('Beautifully done'), null, { timeout: 2500 });
+              if (!(await page.locator('#result').innerText()).includes('Solved in 4 moves')) throw new Error('Wordcraft completion summary is incorrect');
               await checkMobile('Wordcraft');
 
               await open('games/last-signal/index.html');

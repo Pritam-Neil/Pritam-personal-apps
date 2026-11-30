@@ -30,7 +30,7 @@ jobs:
           npm run build
       - name: Assemble static portfolio
         run: |
-          mkdir -p site/careeros site/agentlab site/games/pattern
+          mkdir -p site/careeros site/agentlab site/games/pattern site/wealthpilot site/ridepack site/jarvis
           cp -R careeros/dist/. site/careeros/
           cp -R agentlab/. site/agentlab/\n          cp -R wealthpilot/. site/wealthpilot/\n          cp -R ridepack/. site/ridepack/\n          cp -R jarvis/. site/jarvis/
           cp games/pattern/index.html site/games/pattern/index.html

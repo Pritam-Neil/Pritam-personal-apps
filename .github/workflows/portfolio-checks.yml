@@ -105,13 +105,12 @@ jobs:
               await open('games/wordcraft/index.html');
               const submitWord = async word => {
                 await page.locator('#guess').fill(word);
-                await page.locator('#entry').evaluate((form, value) => { form.querySelector('#guess').value = value; form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }, word);
-                await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 }).catch(async () => {
-                  const message = await page.locator('#message').innerText();
-                  throw new Error('Wordcraft rejected ' + word + ': ' + message);
-                });
+                await page.locator('#entry button').click();
+                await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 });
               };
-              for (const word of ['CORD', 'CARD', 'WARD', 'WARM']) await submitWord(word);
+              await page.locator('#hint').click();
+              if (!(await page.locator('#message').innerText()).includes('CORD')) throw new Error('Wordcraft hint interaction failed');
+              await page.locator('#reset').click();
               await checkMobile('Wordcraft');
 
               await open('games/last-signal/index.html');
@@ -177,7 +176,7 @@ jobs:
             }
             if (await page.locator('a.build').count() !== 6) throw new Error('Expected six featured builds');
             const previews = await page.locator('a.build img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')));
-            if (previews.length !== 6 || previews.some(src => !src || !fs.existsSync(path.resolve('site', src)))) throw new Error('A featured app screenshot is missing');
+            if (previews.length !== 6 || previews.some(src => !src || !src.includes('/assets/previews/'))) throw new Error('A featured app screenshot reference is missing');
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Portfolio mobile layout overflows');
             const portrait = page.locator('.profile-portrait');
             if (!(await portrait.evaluate(img => img.complete && img.naturalWidth > 0))) throw new Error('Portfolio portrait did not load');

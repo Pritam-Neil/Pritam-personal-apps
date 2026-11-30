@@ -141,6 +141,12 @@ jobs:
               await submitWord('WARD', 3);
               await submitWord('WARM', 4, 'Beautifully done');
               if (!(await page.locator('#result').innerText()).includes('Solved in 4 moves')) throw new Error('Wordcraft completion summary is incorrect');
+              if (await page.locator('#slots .filled').count() !== 3) throw new Error('Wordcraft should show only the three intermediate words after solving');
+              await page.locator('#reset').click();
+              for (const [word, moves] of [['CORD',1],['CARD',2],['WARD',3],['HARD',4],['HARM',5]]) await submitWord(word, moves);
+              if (!(await page.locator('#message').innerText()).includes('fifth move') || !(await page.locator('#guess').isDisabled())) throw new Error('Wordcraft did not enforce its five-move limit');
+              await page.locator('#undo').click();
+              if (await page.locator('#guess').isDisabled() || await page.locator('#moves').innerText() !== '4') throw new Error('Wordcraft undo did not recover from the move limit');
               await checkMobile('Wordcraft');
 
               await page.addInitScript(() => { Math.random = () => 0; });

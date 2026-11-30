@@ -1,0 +1,44 @@
+name: Deploy personal apps to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build CareerOS
+        working-directory: careeros
+        run: |
+          npm install
+          npm run build
+      - name: Assemble static portfolio
+        run: |
+          mkdir -p site/careeros site/agentlab site/games/pattern
+          cp -R careeros/dist/. site/careeros/
+          cp -R agentlab/. site/agentlab/
+          cp games/pattern/index.html site/games/pattern/index.html
+          cp site/index.html site/index.html
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

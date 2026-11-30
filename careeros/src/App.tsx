@@ -1,0 +1,119 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Activity, ArrowUpRight, BriefcaseBusiness, CalendarClock, Check, ChevronDown, CirclePlus, Download, Filter, Search, Target, Trash2, X } from 'lucide-react';
+
+type Stage = 'Saved' | 'Applied' | 'Recruiter screen' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn';
+type Job = {
+  id: string; company: string; role: string; location: string; url: string;
+  stage: Stage; salary: string; workMode: string; fit: number; nextStep: string;
+  followUp: string; appliedAt: string; notes: string;
+};
+const stages: Stage[] = ['Saved', 'Applied', 'Recruiter screen', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
+const seed: Job[] = [
+  { id: 'demo-1', company: 'Photoroom', role: 'Staff Product Manager, Agentic & AI Platform', location: 'Paris / Remote EU', url: 'https://www.photoroom.com/', stage: 'Saved', salary: '€100k–€130k', workMode: 'Remote / Hybrid', fit: 91, nextStep: 'Tailor CV to agent platform scope', followUp: '', appliedAt: '', notes: 'Assess platform strategy, agent evaluation and developer experience.' },
+  { id: 'demo-2', company: 'Wayve', role: 'Product Manager, AI Driver', location: 'London, UK', url: 'https://wayve.ai/', stage: 'Applied', salary: 'Not listed', workMode: 'Hybrid', fit: 84, nextStep: 'Prepare product case study', followUp: '', appliedAt: new Date().toISOString().slice(0, 10), notes: 'Connect enterprise AI product experience to safety-critical systems.' },
+  { id: 'demo-3', company: 'Zalando', role: 'Senior Product Manager', location: 'Berlin, Germany', url: 'https://jobs.zalando.com/', stage: 'Recruiter screen', salary: 'Market range', workMode: 'Hybrid', fit: 79, nextStep: 'Clarify team scope and relocation support', followUp: '', appliedAt: new Date().toISOString().slice(0, 10), notes: 'Validate sponsorship and role level.' }
+];
+const empty: Omit<Job, 'id'> = { company: '', role: '', location: '', url: '', stage: 'Saved', salary: '', workMode: 'Remote', fit: 70, nextStep: '', followUp: '', appliedAt: '', notes: '' };
+const money = (value: string) => value.trim() || 'Not specified';
+
+function App() {
+  const [jobs, setJobs] = useState<Job[]>(() => {
+    try { const raw = localStorage.getItem('careeros-jobs'); return raw ? JSON.parse(raw) as Job[] : seed; }
+    catch { return seed; }
+  });
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState('All stages');
+  const [showForm, setShowForm] = useState(false);
+  const [editing, setEditing] = useState<Job | null>(null);
+  const [draft, setDraft] = useState<Omit<Job, 'id'>>(empty);
+  const [active, setActive] = useState('Overview');
+  const [notice, setNotice] = useState('');
+  useEffect(() => { localStorage.setItem('careeros-jobs', JSON.stringify(jobs)); }, [jobs]);
+
+  const visible = useMemo(() => jobs.filter(j => {
+    const matches = [j.company, j.role, j.location].join(' ').toLowerCase().includes(query.toLowerCase());
+    return matches && (filter === 'All stages' || j.stage === filter);
+  }).sort((a, b) => (b.appliedAt || '').localeCompare(a.appliedAt || '')), [jobs, query, filter]);
+  const count = (s: Stage) => jobs.filter(j => j.stage === s).length;
+  const activeJobs = jobs.filter(j => !['Rejected', 'Withdrawn'].includes(j.stage));
+  const followUps = jobs.filter(j => j.followUp && j.followUp <= new Date().toISOString().slice(0, 10) && !['Rejected', 'Withdrawn', 'Offer'].includes(j.stage));
+  const conversion = jobs.filter(j => ['Recruiter screen', 'Interview', 'Offer'].includes(j.stage)).length;
+  const averageFit = jobs.length ? Math.round(jobs.reduce((n, j) => n + j.fit, 0) / jobs.length) : 0;
+
+  function openNew() { setEditing(null); setDraft(empty); setShowForm(true); }
+  function openEdit(job: Job) { setEditing(job); const { id, ...rest } = job; setDraft(rest); setShowForm(true); }
+  function save(e: React.FormEvent) {
+    e.preventDefault();
+    if (!draft.company.trim() || !draft.role.trim()) return;
+    if (editing) setJobs(old => old.map(j => j.id === editing.id ? { ...draft, id: editing.id } : j));
+    else setJobs(old => [{ ...draft, id: crypto.randomUUID() }, ...old]);
+    setShowForm(false); setNotice(editing ? 'Application updated' : 'Role added to your pipeline');
+    window.setTimeout(() => setNotice(''), 2600);
+  }
+  function remove(id: string) { if (confirm('Delete this role from CareerOS?')) setJobs(old => old.filter(j => j.id !== id)); }
+  function exportCsv() {
+    const cols: (keyof Job)[] = ['company','role','location','url','stage','salary','workMode','fit','nextStep','followUp','appliedAt','notes'];
+    const csv = [cols.join(','), ...jobs.map(j => cols.map(c => '"' + String(j[c] ?? '').replaceAll('"', '""') + '"').join(','))].join('\n');
+    const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); link.download = 'careeros-applications.csv'; link.click(); URL.revokeObjectURL(link.href);
+  }
+  const nav = ['Overview', 'Pipeline', 'Follow-ups'];
+  return <div className="shell">
+    <aside className="sidebar">
+      <div className="brand"><div className="brand-mark">C</div><div><b>CareerOS</b><small>CAREER COMMAND CENTRE</small></div></div>
+      <div className="workspace-label">WORKSPACE</div>
+      {nav.map(item => <button key={item} className={'nav-item ' + (active === item ? 'selected' : '')} onClick={() => { setActive(item); setFilter(item === 'Follow-ups' ? 'All stages' : 'All stages'); }}><span className="nav-dot" />{item}{item === 'Follow-ups' && followUps.length > 0 && <em>{followUps.length}</em>}</button>)}
+      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PRIVATE WORKSPACE</div><p>Your data stays in this browser. Export a CSV backup whenever you need.</p></div>
+    </aside>
+    <main className="main">
+      <header className="topbar"><div><span className="eyebrow">PERSONAL WORKSPACE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></header>
+      {notice && <div className="toast"><Check size={16}/>{notice}</div>}
+      <section className="metrics">
+        <Metric icon={<BriefcaseBusiness/>} label="Active opportunities" value={String(activeJobs.length)} detail="Excludes closed roles"/>
+        <Metric icon={<CalendarClock/>} label="Follow-ups due" value={String(followUps.length)} detail="Needs your attention" accent={followUps.length > 0}/>
+        <Metric icon={<Activity/>} label="Advanced to interview+" value={String(conversion)} detail="Recruiter screen or later"/>
+        <Metric icon={<Target/>} label="Average role fit" value={jobs.length ? averageFit + '%' : '—'} detail="Your own assessment"/>
+      </section>
+      <section className="stage-strip">{stages.slice(0, 5).map((s, i) => <div className="stage-cell" key={s}><span className="stage-number">{String(count(s)).padStart(2, '0')}</span><span className="stage-name">{s}</span>{i < 4 && <span className="stage-arrow">›</span>}</div>)}</section>
+      <section className="panel">
+        <div className="panel-head"><div><h2>{active === 'Follow-ups' ? 'Needs your attention' : 'Your opportunities'}</h2><p>{active === 'Follow-ups' ? 'Roles with a follow-up date today or earlier.' : 'Keep every application and next step in one place.'}</p></div><button className="ghost" onClick={exportCsv}><Download size={15}/> Export CSV</button></div>
+        <div className="toolbar"><div className="search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search company, role or location…"/></div><div className="filter-wrap"><Filter size={15}/><select value={filter} onChange={e => setFilter(e.target.value)}><option>All stages</option>{stages.map(s => <option key={s}>{s}</option>)}</select><ChevronDown size={14}/></div></div>
+        <div className="table-wrap"><table><thead><tr><th>COMPANY / ROLE</th><th>STAGE</th><th>ROLE FIT</th><th>NEXT ACTION</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody>
+          {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).map(job => <tr key={job.id}>
+            <td><button className="role-link" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><span className="location">{job.location || 'Location not set'}</span></td>
+            <td><select className={'stage-select stage-' + job.stage.toLowerCase().replaceAll(' ', '-')} value={job.stage} onChange={e => setJobs(old => old.map(j => j.id === job.id ? { ...j, stage: e.target.value as Stage } : j))}>{stages.map(s => <option key={s}>{s}</option>)}</select></td>
+            <td><div className="fit"><span className="fit-track"><i style={{ width: job.fit + '%' }}/></span><b>{job.fit}%</b></div></td>
+            <td className="next-action">{job.nextStep || 'Add a next action'}</td>
+            <td className="date-cell">{job.followUp || '—'}</td>
+            <td><button className="icon-button" title="Delete role" onClick={() => remove(job.id)}><Trash2 size={15}/></button></td>
+          </tr>)}
+          {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length === 0 && <tr><td colSpan={6}><div className="empty"><div className="empty-icon"><BriefcaseBusiness/></div><b>No opportunities found</b><span>Add a role or adjust your search and filters.</span><button className="primary small" onClick={openNew}>Add your first role</button></div></td></tr>}
+        </tbody></table></div>
+        <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Autosaved locally</span></div>
+      </section>
+      <footer>CAREEROS <span>·</span> BUILD YOUR NEXT CHAPTER WITH INTENTION</footer>
+    </main>
+    {showForm && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setShowForm(false); }}><form className="modal" onSubmit={save}>
+      <div className="modal-head"><div><span className="eyebrow">OPPORTUNITY DETAILS</span><h2>{editing ? 'Edit opportunity' : 'Add an opportunity'}</h2></div><button type="button" className="icon-button" onClick={() => setShowForm(false)}><X/></button></div>
+      <div className="form-grid">
+        <Field label="Company *"><input required value={draft.company} onChange={e => setDraft({ ...draft, company: e.target.value })} placeholder="e.g. Acme AI"/></Field>
+        <Field label="Role title *"><input required value={draft.role} onChange={e => setDraft({ ...draft, role: e.target.value })} placeholder="e.g. Senior Product Manager"/></Field>
+        <Field label="Location"><input value={draft.location} onChange={e => setDraft({ ...draft, location: e.target.value })} placeholder="City, country or remote"/></Field>
+        <Field label="Job link"><input type="url" value={draft.url} onChange={e => setDraft({ ...draft, url: e.target.value })} placeholder="https://…"/></Field>
+        <Field label="Pipeline stage"><select value={draft.stage} onChange={e => setDraft({ ...draft, stage: e.target.value as Stage })}>{stages.map(s => <option key={s}>{s}</option>)}</select></Field>
+        <Field label="Compensation"><input value={draft.salary} onChange={e => setDraft({ ...draft, salary: e.target.value })} placeholder="e.g. €110k base"/></Field>
+        <Field label="Work arrangement"><select value={draft.workMode} onChange={e => setDraft({ ...draft, workMode: e.target.value })}><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Flexible</option></select></Field>
+        <Field label="Applied date"><input type="date" value={draft.appliedAt} onChange={e => setDraft({ ...draft, appliedAt: e.target.value })}/></Field>
+        <Field label="Follow-up date"><input type="date" value={draft.followUp} onChange={e => setDraft({ ...draft, followUp: e.target.value })}/></Field>
+        <Field label={'Role fit · ' + draft.fit + '%'}><input type="range" min="0" max="100" value={draft.fit} onChange={e => setDraft({ ...draft, fit: Number(e.target.value) })}/></Field>
+        <Field label="Next action" wide><input value={draft.nextStep} onChange={e => setDraft({ ...draft, nextStep: e.target.value })} placeholder="What is the very next thing to do?"/></Field>
+        <Field label="Notes" wide><textarea rows={3} value={draft.notes} onChange={e => setDraft({ ...draft, notes: e.target.value })} placeholder="Recruiter details, interview notes, sponsorship questions…"/></Field>
+      </div>
+      <div className="modal-actions"><button type="button" className="ghost" onClick={() => setShowForm(false)}>Cancel</button><button className="primary" type="submit">{editing ? 'Save changes' : 'Add opportunity'} <ArrowUpRight size={16}/></button></div>
+    </form></div>}
+  </div>;
+}
+function Metric({ icon, label, value, detail, accent = false }: { icon: React.ReactNode; label: string; value: string; detail: string; accent?: boolean }) {
+  return <div className="metric"><div className="metric-top"><span className="metric-icon">{icon}</span><span className="metric-label">{label}</span></div><div className={'metric-value ' + (accent ? 'warning' : '')}>{value}</div><div className="metric-detail">{detail}</div></div>;
+}
+function Field({ label, children, wide = false }: { label: string; children: React.ReactNode; wide?: boolean }) { return <label className={'field ' + (wide ? 'wide' : '')}><span>{label}</span>{children}</label>; }
+export default App;

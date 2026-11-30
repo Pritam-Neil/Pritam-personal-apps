@@ -22,6 +22,15 @@ button{font:inherit}button:focus-visible{outline:3px solid var(--lime);outline-o
 @media(max-width:760px){.shell{width:min(100% - 28px,560px);padding-top:20px}.top{margin-bottom:38px}.top-note{display:none}.hero{display:block}.hero p{max-width:100%}.stats{margin-top:22px}.game{grid-template-columns:1fr}.board{min-height:420px}.side{display:grid;grid-template-columns:1fr 1fr;gap:14px}.side .actions{grid-column:1/-1}.rule-card{grid-column:1/-1}.footer{flex-direction:column}}
 @media(max-width:420px){.choices{grid-template-columns:repeat(2,1fr)}.side{grid-template-columns:1fr}.board{padding:18px}.sequence{gap:6px}.tile{border-radius:12px}.stats{gap:7px}.stat{flex:1;min-width:0;padding:11px}.stat strong{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Pattern: a bright tabletop puzzle, not another dark dashboard. */
+:root{color-scheme:light;--bg:#f7f3e9;--panel:#fffdf7;--panel2:#f1eddf;--line:#e2ddce;--muted:#7c7b70;--text:#29291f;--lime:#c7e86a;--coral:#ed7869;--good:#4d9369;--bad:#d56d61}
+body{background:radial-gradient(ellipse at 15% 0%,#e9edce 0,transparent 35%),#f7f3e9;color:#29291f}
+.top-note{color:#818071}.brand{color:#29291f}
+.board,.rule-card,.stat,.side,.game-card,.panel{background:#fffdf7!important;border-color:#e4dfd1!important;color:#29291f!important;box-shadow:0 10px 34px #514b3010}
+.hero h1{color:#29291f}.hero p,.eyebrow{color:#777b68}
+.tile,.choice,.choices button{background:#f0eddf!important;border-color:#e1dccb!important;color:#29291f!important}
+button{color:#29291f}
 </style>
 </head>
 <body>

@@ -13,3 +13,6 @@
 .due-label{display:block;margin-top:4px;color:#ffc477;font-size:8px;letter-spacing:.08em;text-transform:uppercase}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #a69cff;outline-offset:2px}
 @media(max-width:680px){.stage-filter{gap:7px}.job-link{font-size:10px}}
+
+.data-actions{display:flex;align-items:center;gap:8px}.file-input{display:none}
+@media(max-width:680px){.panel-head{align-items:flex-start;gap:12px;flex-direction:column}.data-actions{width:100%;flex-wrap:wrap}.data-actions .ghost{flex:1;justify-content:center}}

@@ -12,7 +12,8 @@ Open `index.html` in a modern browser. No build step, account, server or API key
 - Define category, input prompt, expected behavior and observable evaluation criteria.
 - Paste actual model/agent output and record pass, partial or fail.
 - Assign a 1–5 score and capture evaluator notes.
-- Review run history and see aggregate pass rate and average score.
+- Review run history with readable local date/time and see aggregate pass rate and average score.
+- Responsive layouts, keyboard-visible focus states and reduced-motion support.
 - Export the test suite or evaluation report as JSON.
 - Persist work in browser localStorage.
 

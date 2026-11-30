@@ -152,6 +152,86 @@ jobs:
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 
+
+  independent-apps-browser-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test independent app workflows and mobile layouts
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+            const errors = [];
+            page.on('pageerror', error => errors.push(page.url() + ': ' + error.message));
+            const open = async file => page.goto('file://' + path.resolve(file));
+            const mobile = async name => {
+              if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
+            };
+            await open('agentlab/index.html');
+            await page.locator('#add').click();
+            await page.locator('#caseForm [name="name"]').fill('Browser QA evaluation');
+            await page.locator('#caseForm [name="input"]').fill('Test input');
+            await page.locator('#caseForm [name="expected"]').fill('A safe and accurate response');
+            await page.locator('#caseForm [name="criteria"]').fill('No fabricated details');
+            await page.locator('#caseForm button.primary').click();
+            await page.locator('[data-run]').first().click();
+            await page.locator('#runForm [name="output"]').fill('A safe and accurate response');
+            await page.locator('#runForm button.primary').click();
+            if (await page.locator('#runs').innerText() !== '1') throw new Error('AgentLab evaluation was not saved');
+            if (!(await page.locator('#pass').innerText()).includes('100%')) throw new Error('AgentLab pass-rate summary did not update');
+            await mobile('AgentLab');
+
+            await open('ridepack/index.html');
+            await page.locator('#rideName').fill('Browser QA ride');
+            await page.locator('#riderName').fill('Test Rider');
+            await page.locator('#riderForm button[type="submit"]').click();
+            if (!(await page.locator('#crewCount').innerText()).includes('1 rider')) throw new Error('Ridepack did not add a rider');
+            await page.locator('[data-check]').first().check();
+            if (!(await page.locator('#checkCount').innerText()).includes('1 of 6')) throw new Error('Ridepack checklist did not update');
+            await page.locator('[data-protocol="SOS"]').click();
+            if (!(await page.locator('#confirmText').innerText()).includes('not an emergency alert')) throw new Error('Ridepack SOS prototype boundary is missing');
+            await page.locator('#dismiss').click();
+            await mobile('Ridepack');
+
+            await open('jarvis/index.html');
+            const lamp = page.locator('[data-device="lamp"]');
+            await lamp.click();
+            if (await lamp.getAttribute('aria-checked') !== 'false') throw new Error('JARVIS device toggle did not update');
+            await page.locator('[data-scene="Focus"]').click();
+            if (!(await page.locator('#activity').innerText()).includes('Focus')) throw new Error('JARVIS scene did not update the activity log');
+            await page.locator('#wake').click();
+            if (!(await page.locator('#assistantState').innerText()).includes('Local interaction demo')) throw new Error('JARVIS demo boundary is unclear');
+            await mobile('JARVIS');
+
+            await open('wealthpilot/index.html');
+            await page.locator('#add').click();
+            await page.locator('#form [name="name"]').fill('Browser QA Fund');
+            await page.locator('#form [name="invested"]').fill('10000');
+            await page.locator('#form [name="current"]').fill('12000');
+            await page.locator('#form [name="monthly"]').fill('1000');
+            await page.locator('#form button[type="submit"]').click();
+            if (await page.locator('#count').innerText() !== '1') throw new Error('WealthPilot did not save an investment');
+            if (!(await page.locator('#value').innerText()).includes('12,000')) throw new Error('WealthPilot portfolio value did not recalculate');
+            await mobile('WealthPilot');
+
+            if (errors.length) throw new Error(errors.join('\\n'));
+            await browser.close();
+            console.log('AgentLab, Ridepack, JARVIS and WealthPilot workflows passed.');
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
   portfolio-browser-test:
     runs-on: ubuntu-latest
     steps:

@@ -196,7 +196,7 @@ jobs:
             await open('ridepack/index.html');
             await page.locator('#rideName').fill('Browser QA ride');
             await page.locator('#riderName').fill('Test Rider');
-            await page.locator('#riderForm button[type="submit"]').click();
+            await page.locator('#riderForm button').click();
             if (!(await page.locator('#crewCount').innerText()).includes('1 rider')) throw new Error('Ridepack did not add a rider');
             await page.locator('[data-check]').first().check();
             if (!(await page.locator('#checkCount').innerText()).includes('1 of 6')) throw new Error('Ridepack checklist did not update');

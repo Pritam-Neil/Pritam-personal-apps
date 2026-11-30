@@ -5,7 +5,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 ## Current priorities
 
 - [x] Define the improvement programme and keep this file as the source of truth.
-- [ ] Stabilise CI: isolate browser checks from generated deploy assets; verify Wordcraft hint/reset interaction; confirm all browser jobs pass on the latest commit.
+- [ ] Stabilise CI: fix Nightshift's incorrect suspect mapping; expand meaningful gameplay tests for all five games; confirm all browser jobs pass on the latest commit.
 - [ ] Confirm the latest GitHub Pages deployment and inspect the live CV, homepage and app pages.
 - [x] Audit the screenshot pipeline: deployment captures real app screenshots for six featured builds, and the homepage references those image assets.
 - [x] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
@@ -25,9 +25,11 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 ## Latest QA findings (30 Nov 2026)
 
 - CareerOS browser suite passes.
-- Portfolio QA previously failed because it expected screenshots generated only in the separate Pages deployment job; CI now checks screenshot references, while the deployment capture script checks that actual files are generated and non-trivial in size.
-- Wordcraft's browser automation has been brittle when submitting the form; the current test focuses on its hint and reset interactions rather than claiming the ladder solve path has passed.
-- Latest commit `ce936f8` is queued for browser QA and Pages deployment.
+- Portfolio page and responsive-layout suite passes.
+- AgentLab, Ridepack, JARVIS and WealthPilot core workflow checks pass.
+- Wordcraft's complete COLD → CORD → CARD → WARD → WARM path passed in the latest browser run; the suite then advanced to Nightshift.
+- Nightshift had a real logic defect: selecting Idris incorrectly triggered the reveal that named Mara as the culprit. Fixed the suspect mapping in commit `f1793e1`; the full suite is rerunning.
+- Latest successful Pages deployment before the Nightshift fix: `5492b32`. The Nightshift fix is committed but its new deployment and QA are pending.
 
 ## Notes
 

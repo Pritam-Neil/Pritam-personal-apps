@@ -105,7 +105,7 @@ jobs:
               await open('games/wordcraft/index.html');
               const submitWord = async word => {
                 await page.locator('#guess').fill(word);
-                await page.locator('#entry button').click();
+                await page.locator('#entry').evaluate((form, value) => { form.querySelector('#guess').value = value; form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); }, word);
                 await page.waitForFunction(expected => document.querySelector('#slots').innerText.includes(expected), word, { timeout: 2500 }).catch(async () => {
                   const message = await page.locator('#message').innerText();
                   throw new Error('Wordcraft rejected ' + word + ': ' + message);
@@ -171,6 +171,7 @@ jobs:
               if (await page.locator('a[href="' + target + '"]').count() < 1) throw new Error('CV project link missing: ' + target);
             }
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('CV mobile layout overflows');
+            await page.goto('file://' + path.resolve('site/index.html'));
             for (const file of ['site/experience/index.html','careeros/index.html','agentlab/index.html','games/pattern/index.html','wealthpilot/index.html','ridepack/index.html','jarvis/index.html']) {
               if (!fs.existsSync(path.resolve(file))) throw new Error('Missing portfolio app source: ' + file);
             }

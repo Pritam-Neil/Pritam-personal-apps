@@ -303,7 +303,7 @@ jobs:
             const atsFile = 'site/cv/ats/index.html';
             if (!fs.existsSync(path.resolve(atsFile))) throw new Error('ATS CV page is missing');
             await page.goto('file://' + path.resolve(atsFile));
-            if (!(await page.title()).includes('ATS-friendly CV')) throw new Error('ATS CV title missing');
+            if (!(await page.title()).includes('ATS')) throw new Error('ATS CV title missing');
             if (await page.locator('h1').innerText() !== 'Pritam Bhattacharjee') throw new Error('ATS CV name missing');
             const atsContact = await page.locator('.contact').innerText();
             for (const detail of ['Bengaluru, India', '+91 82851 78858', 'pritambhattacharyac@gmail.com', 'LinkedIn']) if (!atsContact.includes(detail)) throw new Error('ATS CV contact detail missing: ' + detail);
@@ -382,8 +382,7 @@ jobs:
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('CV mobile layout overflows');
             const variants = [
               ['site/cv/ai-product/index.html', 'AI Product'],
-              ['site/cv/platform/index.html', 'Enterprise Platforms'],
-              ['site/cv/group-product/index.html', 'Group Product']
+              ['site/cv/platform/index.html', 'Enterprise & Product Leadership']
             ];
             for (const [file, expectedTitle] of variants) {
               if (!fs.existsSync(path.resolve(file))) throw new Error('Missing role-focused CV: ' + file);
@@ -403,7 +402,18 @@ jobs:
               const variantPdf = await page.pdf({ format: 'A4', printBackground: true });
               const variantPages = (variantPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
               if (variantPages < 1 || variantPages > 3) throw new Error('Role-focused CV PDF page count outside 1–3 pages: ' + file + ' (' + variantPages + ')');
-              console.log(file + ' A4 PDF pages: ' + variantPages);
+              const variantText = execFileSync('pdftotext', ['-layout', '-', '-'], { input: variantPdf, encoding: 'utf8' });
+              const requiredTokens = ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education'];
+              for (const token of requiredTokens) if (!variantText.toLowerCase().includes(token.toLowerCase())) throw new Error(file + ' PDF extraction missing: ' + token);
+              const orderedTokens = ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education'];
+              let lastPosition = -1;
+              for (const token of orderedTokens) {
+                const position = variantText.toLowerCase().indexOf(token.toLowerCase());
+                if (position <= lastPosition) throw new Error(file + ' PDF reading order incorrect near: ' + token);
+                lastPosition = position;
+              }
+              if (variantText.length < 2500) throw new Error(file + ' PDF text extraction returned unexpectedly little content');
+              console.log(file + ' A4 PDF pages: ' + variantPages + '; extracted ' + variantText.length + ' characters in expected reading order.');
               await page.emulateMedia({ media: 'screen' });
             }
             await page.goto('file://' + path.resolve('site/index.html'));

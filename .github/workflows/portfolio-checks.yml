@@ -336,6 +336,10 @@ jobs:
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
             if (await page.locator('.hero h1').innerText() !== 'Hi, I’m Pritam. I build AI-enabled products that make complex work feel simple.') throw new Error('Homepage hero copy does not match approved one-sentence wording');
             if (await page.locator('.hero h1 .highlight').innerText() !== 'simple.') throw new Error('Decorative green emphasis missing from simple');
+            const motionStyles = await page.locator('style').first().innerText();
+            if (!motionStyles.includes('@view-transition{navigation:auto}') || !motionStyles.includes('prefers-reduced-motion:reduce')) throw new Error('Homepage page-transition or reduced-motion styling missing');
+            if (!motionStyles.includes('.motion-reveal.is-visible')) throw new Error('Homepage scroll-reveal styling missing');
+            if (!(await page.locator('script').allTextContents()).some(script => script.includes('IntersectionObserver'))) throw new Error('Homepage scroll-reveal observer missing');
             if (await page.locator('.hero-contact a[href="tel:+918285178858"]').count() !== 1) throw new Error('Hero phone contact missing');
             if (await page.locator('#contact a[href="tel:+918285178858"]').count() !== 1) throw new Error('Footer phone contact missing');
             if (await page.locator('.hero-contact a[href="https://github.com/Pritam-Neil/Pritam-personal-apps"]').count() !== 1) throw new Error('Hero GitHub link must open the personal apps repository');

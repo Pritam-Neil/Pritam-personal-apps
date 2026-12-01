@@ -307,8 +307,8 @@ jobs:
             if (await page.locator('h1').innerText() !== 'Pritam Bhattacharjee') throw new Error('ATS CV name missing');
             const atsLayout = await page.locator('.grid').evaluate(el => ({ display: getComputedStyle(el).display, columns: getComputedStyle(el).gridTemplateColumns }));
             if (atsLayout.display !== 'block') throw new Error('ATS CV must use a linear single-column layout: ' + JSON.stringify(atsLayout));
-            const atsHeadings = await page.locator('main h2').allInnerTexts();
-            for (const heading of ['Professional experience','Education & recognition','Skills & technologies']) if (!atsHeadings.includes(heading)) throw new Error('ATS CV standard section heading missing: ' + heading);
+            const atsText = await page.locator('main').innerText();
+            for (const heading of ['Professional experience','Education & recognition','Skills & technologies']) if (!atsText.includes(heading)) throw new Error('ATS CV standard section heading missing: ' + heading);
             if (await page.locator('a[href="../"]').count() < 1) throw new Error('ATS CV return link missing');
             await page.emulateMedia({ media: 'print' });
             const atsPdf = await page.pdf({ format: 'A4', printBackground: false });

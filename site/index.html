@@ -205,6 +205,14 @@ main>.shell.section>.section-head{margin-bottom:34px}
 .hero-support{max-width:590px;margin:0;color:#657168;font-size:13px;line-height:1.75}
 @media(max-width:760px){.hero-positioning{font-size:14px}.hero-support{font-size:12px}}
 
+/* Tablet timeline: preserve readable text before collapsing to a vertical sequence. */
+@media(min-width:801px) and (max-width:1050px){
+ .timeline{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;margin-top:28px}
+ .timeline:before{display:none}
+ .timeline-step{padding:0 10px 0 22px}
+ .timeline-step:before{top:2px;left:0}
+ .timeline-step p{max-width:none}
+}
 </style>
 </head>
 <body>

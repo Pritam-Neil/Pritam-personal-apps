@@ -55,7 +55,6 @@ function App() {
   useEffect(() => {
     let cancelled = false;
     async function loadCuratedShortlist() {
-      if (localStorage.getItem('careeros-seed-version') === '2') return;
       try {
         const response = await fetch('./opportunities.json');
         if (!response.ok) throw new Error('Could not load curated opportunities');

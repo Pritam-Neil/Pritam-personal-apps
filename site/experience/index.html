@@ -196,6 +196,24 @@ body{background:#f0efe8;background-image:radial-gradient(#1728200b .7px,transpar
 }
 @media(prefers-reduced-motion:reduce){.index-card{transition:none}}
 
+
+/* Mobile contrast correction: explicit foregrounds for dark chapter cards. */
+.index-card:nth-child(1) h2,
+.index-card:nth-child(2) h2{color:#f7f8f2}
+.index-card:nth-child(1) p{color:#dce6dd}
+.index-card:nth-child(2) p{color:#edf3ed}
+.index-card:nth-child(1) .number,
+.index-card:nth-child(2) .number,
+.index-card:nth-child(1) .go,
+.index-card:nth-child(2) .go{color:#c8f169}
+.index-card:nth-child(1):focus-visible,
+.index-card:nth-child(2):focus-visible{outline-color:#c8f169;outline-offset:4px}
+@media(max-width:650px){
+ .index-card{min-height:160px}
+ .index-card h2{font-size:25px;max-width:300px}
+ .index-card p{font-size:13px;line-height:1.65;max-width:34ch;padding-right:22px}
+}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="../"><i>PB.</i>Pritam Bhattacharjee</a><a class="back" href="../">← Back to portfolio</a></header>

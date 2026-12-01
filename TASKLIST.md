@@ -198,3 +198,17 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] GitHub Pages deployment 46659256930 completed successfully for the same commit, including capture of all six application preview screenshots.
 - [ ] Direct live visual inspection of the deployed site remains blocked: the web preview reports the Pages URL as inaccessible and the runtime cannot resolve the host. Automated Chromium checks and deployment are green, but this is not represented as a hands-on visual review.
 - [ ] Add strategic trade-off, discovery and commercial outcome evidence only after the user provides real examples; add AI evaluation/adoption metrics only when measured data is available.
+
+## Continuation pass — 1 December 2026 (follow-up)
+
+- [x] Diagnosed the Rider image issue from the actual GitHub Pages build artifact: `site/assets/rider-field.jpg` was a truncated/corrupted JPEG (the lower image area rendered as a grey block), despite the path existing and basic image-load checks passing.
+- [x] Replaced the corrupted image with the user's original banyan-tree motorcycle photograph, preserving the `site/about/index.html` image path and alt text. Retrieved the committed JPEG back from GitHub and visually inspected it; the full photograph now renders.
+- [x] Restored malformed Google Fonts `@import` statements in the master designed CV, AI Product CV, Platform CV and ATS CV. The Group Product CV correctly redirects to the Platform CV.
+- [x] Improved contrast for case-study metadata, group labels and links on the dark product-work page.
+- [x] Re-ran all four browser suites after the Rider asset and CV changes; portfolio, CareerOS, independent apps and games passed on commit `c16d9cf88130c761257f8c373fd8f37506c1772c`.
+- [ ] GitHub Pages deployment retry for commit `c16d9cf88130c761257f8c373fd8f37506c1772c` was triggered after a transient deploy-pages artifact lookup failure (artifact upload itself succeeded); confirm the retry result.
+- [x] Rechecked priority vacancies against employer-hosted career pages and updated `HIRING_AUDIT.md`: Solifi Senior PM AI, n8n Senior PM Enterprise, n8n Group PM AI Experience, Duvo Founding PM and Mimica Lead/Staff PM AI Automation.
+- [x] Recorded country/work-authorisation constraints and separated product fit from relocation/sponsorship eligibility. No applications were submitted.
+- [ ] Add strategic trade-off, customer-discovery and commercial-outcome evidence only when the user supplies specific examples; do not infer these from product scale.
+- [ ] Add AI evaluation framework, production monitoring, adoption and quality metrics only when the user can substantiate the methods and results.
+- [ ] Complete live visual inspection of the deployed site on the user's browser; local source/artifact review and automated Chromium QA do not substitute for this.

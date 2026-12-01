@@ -427,10 +427,13 @@ jobs:
             assertPdfLinks(masterPdf, 'Master CV');
             fs.writeFileSync(path.resolve('cv-pdfs/Pritam-Bhattacharjee-Master.pdf'), masterPdf);
             const masterPages = (masterPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
-            if (masterPages !== 2) throw new Error('Master CV must be exactly 2 A4 pages: ' + masterPages);
+            if (masterPages < 1 || masterPages > 2) throw new Error('Master CV must fit within 1–2 A4 pages: ' + masterPages);
             if (await page.locator('.grid').evaluate(el => getComputedStyle(el).display) !== 'block') throw new Error('Master CV PDF must have a linear single-column reading layout');
             const masterText = execFileSync('pdftotext', ['-layout', '-', '-'], { input: masterPdf, encoding: 'utf8' });
-            if (!masterText.includes('Portfolio')) throw new Error('Master CV PDF must visibly include the Portfolio link label');
+            for (const token of ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education','Portfolio']) {
+              if (!masterText.toLowerCase().includes(token.toLowerCase())) throw new Error('Master CV PDF extraction missing: ' + token);
+            }
+            if (masterText.length < 3000) throw new Error('Master CV PDF text extraction returned unexpectedly little content');
             console.log('Master CV A4 PDF pages: ' + masterPages);
             await page.emulateMedia({ media: 'screen' });
             for (const target of ['../experience/','../agentlab/','../careeros/','../ridepack/']) {

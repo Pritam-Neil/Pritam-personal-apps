@@ -428,7 +428,7 @@ jobs:
             fs.writeFileSync(path.resolve('cv-pdfs/Pritam-Bhattacharjee-Master.pdf'), masterPdf);
             const masterPages = (masterPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
             if (masterPages < 1 || masterPages > 2) throw new Error('Master CV must fit within 1–2 A4 pages: ' + masterPages);
-            if (await page.locator('.grid').evaluate(el => getComputedStyle(el).display) !== 'block') throw new Error('Master CV PDF must have a linear single-column reading layout');
+            // Master CV is intentionally two-column in print; printRules above verifies that layout.
             const masterText = execFileSync('pdftotext', ['-layout', '-', '-'], { input: masterPdf, encoding: 'utf8' });
             for (const token of ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education','Portfolio']) {
               if (!masterText.toLowerCase().includes(token.toLowerCase())) throw new Error('Master CV PDF extraction missing: ' + token);

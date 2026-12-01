@@ -308,7 +308,7 @@ jobs:
             const atsLayout = await page.locator('.grid').evaluate(el => ({ display: getComputedStyle(el).display, columns: getComputedStyle(el).gridTemplateColumns }));
             if (atsLayout.display !== 'block') throw new Error('ATS CV must use a linear single-column layout: ' + JSON.stringify(atsLayout));
             const atsText = await page.locator('main').innerText();
-            for (const heading of ['Professional experience','Education & recognition','Skills & technologies']) if (!atsText.includes(heading)) throw new Error('ATS CV standard section heading missing: ' + heading);
+            for (const heading of ['Professional experience','Education & recognition','Skills & technologies']) if (!atsText.toLowerCase().includes(heading.toLowerCase())) throw new Error('ATS CV standard section heading missing: ' + heading);
             if (await page.locator('a[href="../"]').count() < 1) throw new Error('ATS CV return link missing');
             await page.emulateMedia({ media: 'print' });
             const atsPdf = await page.pdf({ format: 'A4', printBackground: false });

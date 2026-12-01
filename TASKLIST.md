@@ -8,7 +8,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Stabilise CI and confirm all browser jobs pass on the latest commit.
 - [x] Confirm the latest GitHub Pages deployment completed successfully.
 - [ ] Inspect the deployed CV, homepage and app pages in a live browser, including visual polish, responsive behaviour and cross-page navigation. GitHub Pages deployment is green; direct page inspection through the available web preview is currently inaccessible, so this remains open.
-- [ ] **Hiring-manager and HR review (India + Europe):** assess the portfolio and CV independently from both perspectives. Test the first 10–30 seconds, clarity of positioning, credibility, seniority signals, relevance to Senior/Staff/Principal/Group PM and AI/Agentic Product roles, evidence and outcomes, career narrative, differentiation, readability and length. Ask explicitly: “Would I want to speak with this person, and why?” Identify friction, doubts, missing proof and reasons to reject; prioritise changes by impact. Check Indian-market expectations as well as European hiring norms, English-first roles, international readability and relocation/sponsorship context without making unsupported assumptions. Deliver a blunt findings report and then implement the highest-value improvements.
+- [x] **Hiring-manager and HR review (India + Europe):** first detailed evidence-led audit completed and documented in `HIRING_AUDIT.md`. Test the first 10–30 seconds, clarity of positioning, credibility, seniority signals, relevance to Senior/Staff/Principal/Group PM and AI/Agentic Product roles, evidence and outcomes, career narrative, differentiation, readability and length. Ask explicitly: “Would I want to speak with this person, and why?” Identify friction, doubts, missing proof and reasons to reject; prioritise changes by impact. Check Indian-market expectations as well as European hiring norms, English-first roles, international readability and relocation/sponsorship context without making unsupported assumptions. Deliver a blunt findings report and then implement the highest-value improvements.
 - [x] Audit the screenshot pipeline: deployment captures real app screenshots for six featured builds, and the homepage references those image assets.
 - [x] Refresh the CV with current leadership scope, accurate product outcomes and working links to the portfolio, case studies, GitHub and selected live demos.
 - [x] Link individual CV achievement bullets directly to the matching case-study section (YMS, WMS, AI, StickMe Notes, Sharent and QCI).
@@ -21,7 +21,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Verify the accessibility and BOM fixes in the latest browser workflow; add regression coverage for CSV BOM handling.
 - [x] Add automated checks for CV destinations, screenshot references, mobile overflow and key journeys. Deployment capture script independently verifies all six generated screenshots.
 - [x] Re-run full browser QA across the portfolio, CareerOS, independent apps and all five games.
-- [ ] Re-run portfolio browser QA after restoring all required CV project links; last run failed only because the CV no longer linked to WealthPilot, Ridepack and Playroom. Independent apps, games and CareerOS suites passed.
+- [x] Latest portfolio browser checks passed on `7728a95f`; latest Pages deployment also passed. New CV variants and career-wide leadership metric now require a fresh full QA run.
 - [x] Confirm GitHub Pages deployment for narrative redesign commit `242d89ff` completed successfully.
 
 ## Hiring review — first-pass findings (30 Nov 2026)\n\n- The strongest differentiator is the breadth of operating lenses: economics/systems, public digital delivery, founder-level ownership, consumer growth and enterprise AI/platform leadership. Present these as capabilities, not a repeated employer timeline.\n- The homepage is the narrative and conversion layer; the experience page is the evidence layer. Avoid duplicating role chronology between them. The experience-page opening has now been rewritten to lead with six product stories rather than career chronology.\n- The CV has strong proof but was over-listing independent builds. Keep only the most role-relevant examples and label prototypes honestly.\n- Next review focus: validate two-page print output, sharpen role-specific positioning for AI Product / platform leadership, and test whether each case study makes ownership, decisions, trade-offs and attributable outcomes explicit.\n\n## Quality gates
@@ -52,6 +52,13 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Complete first detailed India + Europe hiring-manager / HR audit; findings and prioritised improvements are documented in `HIRING_AUDIT.md`.
 - [ ] Add strategic trade-off, customer-discovery and commercial-outcome evidence to relevant case studies where confirmed.
 - [ ] Add production AI outcome / evaluation metrics where available; do not invent metrics.
-- [ ] Create targeted CV variants for AI Product, Platform / Enterprise SaaS and Group PM applications.
-- [ ] Verify all new CV anchors, live links, mobile layouts and A4 print pagination after the latest commit.
-- [ ] Confirm whether cumulative leadership / mentorship can be accurately stated as 50+ people; do not publish until verified.
+- [x] Create targeted CV variants for AI Product, Platform / Enterprise SaaS and Group PM applications; publish alongside the master CV.
+- [ ] Verify all new CV variant links, anchors, mobile layouts and A4 print pagination after the latest commit.
+- [x] Confirmed by user: 50+ refers to cumulative career-wide leadership and mentorship. Homepage now distinguishes this from the current 17-person team.
+
+
+## CV variants (1 Dec 2026)
+
+- [x] Added three role-focused CV versions: AI Product / Agentic, Enterprise Platform / Workflow Automation, and Group Product Management.
+- [ ] Run automated link, mobile and print checks across the master CV and all three role-focused versions.
+- [ ] Review each variant against a specific live job description before submitting; role fit and sponsorship must be checked per vacancy.

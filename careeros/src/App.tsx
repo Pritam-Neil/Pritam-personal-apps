@@ -111,6 +111,7 @@ function App() {
         return {
           id: crypto.randomUUID(), company: value(row, 'company'), role: value(row, 'role'),
           location: value(row, 'location'), url: value(row, 'url'), datePosted: value(row, 'dateposted'), visaSponsorship: value(row, 'visasponsorship'),
+          recommendedCv: value(row, 'recommendedcv'), cvUrl: value(row, 'cvurl'),
           stage: stages.includes(stageValue) ? stageValue : 'Saved',
           salary: value(row, 'salary'), workMode: value(row, 'workmode') || 'Remote',
           fit: Number.isFinite(fitValue) ? Math.max(0, Math.min(100, fitValue)) : 70,

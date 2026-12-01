@@ -133,6 +133,22 @@ aside{display:block!important;margin-top:22px!important}
   a{color:inherit!important;text-decoration:none!important}
 }
 
+
+/* Final pagination correction: retain the designed two-column CV grid in print.
+   The previous single-column override pushed the complete sidebar onto extra pages. */
+@media print{
+  .grid{display:grid!important;grid-template-columns:minmax(0,1fr) 190px!important;gap:18px!important;align-items:start!important;padding:7px 0 0!important}
+  .grid>div{min-width:0!important}
+  .grid>aside{display:block!important;min-width:0!important;margin:0!important}
+  .section,.job,.sidebox,.project{break-inside:auto!important;page-break-inside:auto!important}
+  .jobhead,.section h2,.sidebox h2{break-after:avoid-page!important;page-break-after:avoid!important}
+  .job{margin:0 0 5px!important;padding:0 0 5px!important}
+  .job li{font-size:7.8pt!important;line-height:1.18!important;margin:0 0 1px!important}
+  .sidebox{margin:0 0 6px!important;padding-top:4px!important}
+  .sidebox p,.sidebox li,.skill-list{font-size:7.5pt!important;line-height:1.18!important}
+  .skill{font-size:7pt!important;padding:2px 3px!important}
+  .hero,.foot{break-inside:auto!important;page-break-inside:auto!important}
+}
 </style>
 </head>
 <body><div class="wrap">

@@ -120,3 +120,11 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Restyle the connecting banner in the same navy/blue family so the entire Career Arc section is visually consistent.
 - [x] Confirm all four browser QA suites passed on `833c43697d18373f3c664bc16f8d5b2b21bdb734`.
 - [x] Confirm GitHub Pages deployment succeeded for the same commit.
+
+
+## Independent app visual identities (1 Dec 2026)
+
+- [x] Give AgentLab a distinct violet/plum AI-evaluation workbench palette, including navigation, cards, dialogs, controls and status tags; preserve pass/partial/fail semantics.
+- [x] Confirm all four browser QA suites and GitHub Pages deployment passed on `51d13187357a47c6cf62a606fa32f7e9f036e314`.
+- [x] Audit CareerOS styling: it already has a separate light editorial workspace with a deep-plum sidebar and violet accents, distinct from AgentLab and the dark specialist tools.
+- [ ] Continue the app-by-app UX and responsive review; verify changes through automated browser checks and an accessible live preview before claiming visual QA.

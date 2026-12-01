@@ -153,13 +153,13 @@
       "stage": "Saved",
       "salary": "Not disclosed",
       "workMode": "Hybrid",
-      "fit": 70,
+      "fit": 52,
       "recommendedCv": "AI Product CV",
       "cvUrl": "https://pritam-neil.github.io/Pritam-personal-apps/cv/ai-product/",
-      "nextStep": "Priority C — recruiter check first: confirm degree flexibility before preparing an application; then tailor AI Product CV.",
+      "nextStep": "Low priority / eligibility gate — posting explicitly requires a Master's or doctorate in a technical discipline, while your stated highest qualification is a bachelor's. Apply only if the recruiter confirms equivalent experience can substitute. If eligible, prepare examples covering conversational AI architecture, agent orchestration, observability/evaluation, responsible AI and enterprise-scale deployment.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong match: production AI assistant, RAG/model selection, agent orchestration, tool calling, enterprise platform and cross-functional leadership. Major eligibility risk: posting lists Master's/doctorate in a technical discipline; your stated highest qualification is bachelor's. Also asks for deep conversational AI observability, evaluation and responsible-AI governance. Bengaluru hybrid. Date posted not disclosed.",
+      "notes": "Official Equinix posting confirms Principal Product Manager - Conversational AI, JR-164269, Bengaluru hybrid. It explicitly lists a Master's degree or doctorate in Computer Science, Data Science, Statistics, Engineering, Physics or related field as a qualification. Your bachelor's degree is a material eligibility mismatch; do not treat this as a straightforward strong-fit role. Other requirements include enterprise conversational AI/agents, RAG/model strategy, cloud/data architecture, reliability/observability, evaluation and responsible-AI governance. Apply only after confirming whether equivalent experience can waive the stated degree requirement.",
       "expectedSalaryInr": "₹75–90 LPA (quote ₹85 LPA fixed; degree eligibility first)"
     },
     {

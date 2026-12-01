@@ -111,3 +111,12 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Updated browser regression checks for the approved hero copy, GitHub/LinkedIn destinations and mobile section rhythm.
 - [x] Confirm latest full browser QA and Pages deployment are green on `07f468012ab1cc1801ec0744051a4b7a1cb22379`.
 - [ ] Continue app-by-app visual differentiation and UX review. Source-level audit confirms distinct visual identities; direct visual inspection and any resulting polish remain open because the live preview is inaccessible.
+
+
+## Career Arc readability pass (1 Dec 2026)
+
+- [x] Replace low-contrast pale green Career Arc styling with a neutral light-grey surface and a consistent navy/blue palette.
+- [x] Strengthen body copy, card headings, labels, proof chips and link contrast; increase body-copy size and add visible keyboard-focus treatment.
+- [x] Restyle the connecting banner in the same navy/blue family so the entire Career Arc section is visually consistent.
+- [x] Confirm all four browser QA suites passed on `833c43697d18373f3c664bc16f8d5b2b21bdb734`.
+- [x] Confirm GitHub Pages deployment succeeded for the same commit.

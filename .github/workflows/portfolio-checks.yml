@@ -58,7 +58,10 @@ jobs:
               await imported.waitFor({ state: 'visible', timeout: 5000 });
               if (await imported.count() !== 1) throw new Error('CSV import did not create an opportunity');
               await page.getByRole('button', { name: /Saved/ }).click();
-              if (await row.count() !== 1) throw new Error('Stage filter did not retain matching opportunity');
+              const savedCard = page.locator('.pipeline-card').filter({ hasText: 'Browser QA Co' });
+              const appliedCard = page.locator('.pipeline-card').filter({ hasText: 'Imported QA Co' });
+              if (await savedCard.count() !== 1) throw new Error('Saved-stage filter did not retain the saved opportunity');
+              if (await appliedCard.count() !== 0) throw new Error('Saved-stage filter did not exclude the Applied opportunity');
               await page.setViewportSize({ width: 390, height: 844 });
               if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Mobile layout overflows horizontally');
               if (errors.length) throw new Error(errors.join('\\n'));

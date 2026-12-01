@@ -164,5 +164,5 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Redesign the personal page as a distinct editorial field journal, not a second professional landing page.
 - [x] Add the confirmed 2019–2020 Naropa Fellowship story in Ladakh, including full scholarship and its connection between QCI and Sharent.
 - [x] Add separate Explorer, Rider, Music & Movement chapters; mention guitar, drums and dancing.
-- [ ] Add the user's supplied banyan-tree motorcycle photograph to the Rider chapter. The cropped square source is available in the current working session, but the binary asset has not yet been committed.
-- [ ] Complete direct live visual inspection of the personal page on desktop and mobile; automated portfolio, app and games browser suites pass, and GitHub Pages deployment succeeds on latest commit.
+- [x] Add the user's supplied banyan-tree motorcycle photograph to `site/assets/rider-banyan.jpg`; wire it into the Rider chapter with a square, mobile-safe frame and no stock imagery.
+- [ ] Complete direct live visual inspection of the personal page on desktop and mobile. Latest browser checks and Pages deployment must be re-run after the Rider image and contrast/framing changes; distinguish CI from hands-on visual inspection.

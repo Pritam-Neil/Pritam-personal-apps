@@ -11,10 +11,7 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
@@ -42,6 +39,8 @@ jobs:
           cp games/last-signal/index.html site/games/last-signal/index.html
           cp games/nightshift/index.html site/games/nightshift/index.html
           cp games/checkmate/index.html site/games/checkmate/index.html
+          test -s site/careeros/opportunities.json
+          node -e "const d=require('./site/careeros/opportunities.json'); if(d.opportunities.length!==15) throw new Error('Expected 15 curated CareerOS opportunities, found '+d.opportunities.length); console.log('CareerOS seed data staged:', d.opportunities.length)"
       - name: Install browser for real app previews
         run: |
           npm install --prefix /tmp/preview-tools playwright
@@ -52,6 +51,13 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

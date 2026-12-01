@@ -21,3 +21,60 @@ label input:focus-visible,label textarea:focus-visible,label select:focus-visibl
 
 #importFile{display:none}
 #search:focus-visible,#import:focus-visible,#export:focus-visible{outline:2px solid #79c9ff;outline-offset:3px}
+
+/* AgentLab identity pass: distinguish the evaluation workbench from CareerOS. */
+:root{color:#f0ecfa;background:#100e1b}
+body{background:radial-gradient(ellipse at 78% -20%,#302044 0,transparent 43%),#100e1b}
+.side{background:#171326;border-right-color:#35294a}
+.brand{color:#f5f0ff}
+.brand small,.navlabel,.kicker{color:#a99bbd}
+.mark{background:linear-gradient(135deg,#a78bfa,#54c7d5);color:#171326}
+.nav{color:#b5a9c7}
+.nav.active{background:#382b52;color:#fff}
+.nav:hover{background:#2a203d;color:#fff}
+.side-note{color:#b0a2c2}
+.side-note i{background:#a78bfa}
+.side-note p{color:#9485aa}
+header p,.toolbar p{color:#b0a4c0}
+.primary{background:#7652bd;border-color:#a58be0}
+.primary:hover{background:#8967d0}
+.secondary{border-color:#49385f;background:#211a31;color:#d4c7e5}
+.stats article{background:linear-gradient(145deg,#241b35,#1a1729);border-color:#403151}
+.stats small{color:#b5a4ce}
+.stats span{color:#a294b2}
+.toolbar h2{color:#f2edfb}
+.actions input{background:#191426;border-color:#493858;color:#f0eafa}
+.case{background:#1b1729;border-color:#40334f}
+.case:hover{border-color:#8064ad;background:#241d35}
+.case p{color:#b3a7c4}
+.case .expect{color:#e0d7ec}
+.casefoot{border-top-color:#3c304a}
+.lastresult{color:#aa9bbd}
+.casebuttons button{border-color:#4a3a5e;background:#251d34;color:#d2c5e2}
+.casebuttons button.run{background:#39294f;color:#d2b9ff}
+.casebuttons button:hover,.secondary:hover{border-color:#a78bfa;color:#fff}
+.casebuttons button.run:hover{background:#4a3567}
+.empty{border-color:#5a466e;color:#a99ab9}
+.empty b{color:#f0eafa}
+.empty:before{background:#34264a;color:#c4a9ff}
+footer{color:#80718f}
+footer span{color:#c2a8ff}
+dialog{background:#211a30;color:#f0eafa;border-color:#5a4770}
+dialog::backdrop{background:#090711d9}
+.close{color:#c0b1d0}
+label{color:#c0b2d0}
+label input,label textarea,label select{background:#151020;border-color:#514064;color:#f0eafa}
+label input:focus,label textarea:focus,label select:focus{border-color:#b49af0}
+label input[type=range]{accent-color:#b49af0}
+output{color:#e6d9ff}
+.dialogactions{border-top-color:#49385c}
+.promptbox{background:#171225;border-color:#49385c;color:#c9bdd9}
+.promptbox b{color:#f2ebff}
+:where(button,input,select,textarea,a):focus-visible{outline-color:#c4a8ff}
+.primary:focus-visible,.secondary:focus-visible{outline-color:#d0bcff}
+label input:focus-visible,label textarea:focus-visible,label select:focus-visible{border-color:#c4a8ff}
+.tag{color:#d6c4ff;background:#34264b;border-color:#5e477f}
+.tag.pass{background:#1d4039;border-color:#326b59;color:#8ee0bd}
+.tag.partial{background:#403824;border-color:#6c5931;color:#f3c17c}
+.tag.fail{background:#402b34;border-color:#69404b;color:#f09aa5}
+@media(max-width:620px){.side{background:#171326}}

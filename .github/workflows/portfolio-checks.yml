@@ -335,7 +335,7 @@ jobs:
             await page.goto('file://' + path.resolve('site/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
             if (await page.locator('.hero .eyebrow').innerText() !== 'HI, I’M PRITAM.') throw new Error('Short homepage introduction missing');
-            if (await page.locator('.hero h1').innerText() !== 'Enterprise products.\\nPractical AI.') throw new Error('Homepage headline is not the shortened version');
+            if (await page.locator('.hero h1').innerText() !== 'Enterprise products.\nPractical AI.') throw new Error('Homepage headline is not the shortened version');
             if (await page.locator('.hero-copy').innerText() !== 'I build enterprise products and AI-enabled workflows that make complex work feel simple.') throw new Error('Homepage positioning statement does not match approved copy');
             await page.goto('file://' + path.resolve('site/cv/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('CV page title missing');
@@ -377,7 +377,7 @@ jobs:
               }));
               if (variantPrint.job !== 'avoid' || variantPrint.sidebox !== 'avoid') throw new Error('Print pagination guardrails missing: ' + file);
               const variantPdf = await page.pdf({ format: 'A4', printBackground: true });
-              const variantPages = (variantPdf.toString('latin1').match(/\\/Type\\s*\\/Page\\b/g) || []).length;
+              const variantPages = (variantPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
               if (variantPages < 1 || variantPages > 3) throw new Error('Role-focused CV PDF page count outside 1–3 pages: ' + file + ' (' + variantPages + ')');
               console.log(file + ' A4 PDF pages: ' + variantPages);
               await page.emulateMedia({ media: 'screen' });

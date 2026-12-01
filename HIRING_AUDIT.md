@@ -134,3 +134,42 @@ This is the actionable company-by-company layer, separate from the general marke
 5. A clearer account of how the 17-person team is organised, how APMs are coached, and what decisions are delegated versus retained.
 
 Until these are substantiated, target Senior / Lead AI Product and Enterprise Platform PM roles as the core market; apply selectively to Staff/Group roles rather than positioning every application at that level.
+
+
+## Recruiter-first CV rewrite and immediate application shortlist — 1 Dec 2026
+
+### What changed in the CV
+
+- Rebuilt the AI Product, Enterprise Platform and Group Product versions as genuinely different narratives, not headline-only variants.
+- Reduced the current Stackbox section to seven evidence-led bullets in each version. The selected order now changes by target role.
+- Kept production AI product direction (Prism), independently built operational product (Sentinel), YMS scale, WMS contribution and productivity evidence distinct.
+- Separated AI-assisted engineering productivity from customer-facing AI product work. The reported 2×+ velocity impact remains qualified as an associated team outcome; 500+ PRs are stated as personally authored/merged.
+- Reduced independent builds to two or three relevant MVPs per designed CV and explicitly labels them personal prototypes, not professional customer-facing products.
+- Tightened the ATS CV to seven Stackbox bullets and retained its single-column, conventional structure.
+- Standardised the designed CV and portfolio base palette; navy is a restrained secondary accent rather than a competing theme.
+
+### Current shortlist for applications today
+
+| Role | Recommended CV | Fit / recommendation | Recruiter assessment and gaps |
+|---|---|---|---|
+| [GE Vernova — Senior Product Manager, AI](https://gevernova.wd5.myworkdayjobs.com/vernova_externalsite/job/bengaluru/senior-product-manager---ai_r5058709-2) | AI Product | **Strongest immediate India application.** | The role is open in Bengaluru and asks for 10–15 years' experience, AI application delivery, cross-business coordination and measurable operational outcomes. Your enterprise operations context, production AI work and 10+ years are relevant. Strengthen the application with a concrete example of how Prism/YMS AI was prioritised and how success was judged; do not invent AI ROI metrics. Role states office-based Bengaluru and relocation assistance. |
+| [Solifi — Senior Product Manager, AI (VN1077)](https://solifi-hr.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN1077) | AI Product | **Stretch; apply if you can explain your production AI product lifecycle in detail.** | Current Bengaluru vacancy, closes 7 Apr 2027. Strong match on B2B SaaS, model selection, knowledge systems, enterprise workflows and builder mindset. Significant gaps against the explicit bar: owned evaluation datasets/golden sets, automated and human evaluation frameworks, AI monitoring/observability, hands-on large-dataset analysis and regulated-finance domain. The CV intentionally does not claim these. Be ready to discuss what you did and did not own. |
+| [n8n — Senior Product Manager (Enterprise)](https://jobs.ashbyhq.com/n8n/bcf96878-d41a-479d-b506-7753356077c4) | Enterprise Platform | **Good technical-product stretch for a Germany relocation route.** | Role focuses on enterprise workflow lifecycle, developer experience, version control, deployment, observability and multi-instance operations. Your enterprise workflow products, access management, 100+/200+ site scale and hands-on React/TypeScript/Node work are relevant. Gaps: direct ownership of Git-based source control, workflow versioning/rollback and enterprise observability are not evidenced. n8n states it can sponsor visas for Germany; other listed countries require existing work rights. Apply specifically for Germany/relocation and verify eligibility with recruiting. |
+| [Photoroom — Staff Product Manager, Agentic & AI Platform](https://jobs.ashbyhq.com/photoroom/7c34d35a-c405-4d19-bd6a-38f8dd2081a7) | AI Product | **Follow up on existing application, not a duplicate application.** | Current careers page lists the role in Paris. Strong alignment to AI platform primitives and agentic workflows, but platform/API ownership, evaluation, cost/latency and business outcomes will be probed. Ask for application status and whether the current listing is a repost of the role previously applied to. |
+| [Mimica — Lead/Staff Product Manager, AI Automation](https://jobs.ashbyhq.com/mimica/ea843bd2-9fc2-4693-97f5-16a26793979b) | Group Product / AI Product | **Do not prioritise until location eligibility is confirmed.** | Strong founder + enterprise workflow + AI automation story, but the role's stated remote locations are UK, Europe and the Americas within UTC-5 to UTC+3; India is outside the listed range and no visa sponsorship is stated. |
+
+### Application order
+
+1. GE Vernova — strongest fit and India-based; tailor the AI Product CV to operational value, multi-team coordination and AI product delivery.
+2. n8n Enterprise — strongest European platform route if willing to relocate to Germany; use the Platform CV and explicitly ask about sponsorship/relocation.
+3. Solifi — worthwhile stretch, but the AI evaluation and observability gaps are material; apply with the AI Product CV only if prepared to discuss those gaps candidly.
+4. Photoroom — follow up on the previous application rather than submitting a duplicate.
+
+### Interview preparation before submitting
+
+- Prepare one Prism example: user/workflow problem, your product decisions, architecture/model choices you influenced, production path, known limitations and any actual adoption/quality evidence.
+- Prepare one YMS example showing an operational problem, prioritisation decision, site feedback, product change and measurable result. Use a real example, not a generic product process.
+- Prepare one WMS UX example explaining how the 15%+ productivity result was measured and who owned the measurement.
+- For n8n, be explicit that your technical delivery experience and enterprise workflow products are adjacent to, not identical with, Git-based workflow lifecycle management.
+
+The role status and requirements above were checked against employer career pages/listings on 1 Dec 2026. Recheck before submitting because vacancies can close or change without notice.

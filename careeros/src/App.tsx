@@ -33,15 +33,42 @@ function parseCsv(source: string): string[][] {
 
 function App() {
   const [jobs, setJobs] = useState<Job[]>(() => {
+    let stored: Job[] = [];
     try {
       const raw = localStorage.getItem('careeros-jobs');
-      if (!raw) return [];
-      const stored = JSON.parse(raw) as unknown;
-      if (!Array.isArray(stored)) return [];
-      // Remove the original demo opportunities so sample application states
-      // can never be mistaken for the user's real job-search history.
-      return stored.filter((job): job is Job => !!job && typeof job.id === 'string' && !job.id.startsWith('demo-') && typeof job.company === 'string' && typeof job.role === 'string');
-    } catch { return []; }
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (Array.isArray(parsed)) stored = parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && !job.id.startsWith('demo-') && typeof job.company === 'string' && typeof job.role === 'string');
+      }
+    } catch { stored = []; }
+    // Bundle the curated shortlist into the app: first paint never depends on a
+    // runtime JSON request or on GitHub Pages subpath/cache behaviour.
+    const merged = [...stored];
+    for (const seed of curatedData.opportunities as Job[]) {
+      const key = [seed.company, seed.role].map(v => v.trim().toLowerCase()).join('|');
+      const index = merged.findIndex(job => job.id === seed.id || [job.company, job.role].map(v => v.trim().toLowerCase()).join('|') === key);
+      if (index >= 0) {
+        const existing = merged[index];
+        merged[index] = {
+          ...existing, ...seed,
+          stage: existing.stage,
+          appliedAt: existing.appliedAt,
+          followUp: existing.followUp,
+          expectedSalaryInr: existing.expectedSalaryInr?.trim() ? existing.expectedSalaryInr : seed.expectedSalaryInr
+        };
+      } else merged.push(seed);
+    }
+    const unique = new Map<string, Job>();
+    for (const job of merged) {
+      const key = [job.company, job.role].map(v => v.trim().toLowerCase()).join('|');
+      const previous = unique.get(key);
+      if (!previous) unique.set(key, job);
+      else unique.set(key, {
+        ...previous,
+        expectedSalaryInr: previous.expectedSalaryInr?.trim() ? previous.expectedSalaryInr : job.expectedSalaryInr
+      });
+    }
+    return [...unique.values()];
   });
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');
@@ -52,49 +79,7 @@ function App() {
   const [notice, setNotice] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
   useEffect(() => { localStorage.setItem('careeros-jobs', JSON.stringify(jobs)); }, [jobs]);
-  useEffect(() => {
-    let cancelled = false;
-    async function loadCuratedShortlist() {
-      try {
-        const response = await fetch('./opportunities.json');
-        if (!response.ok) throw new Error('Could not load curated opportunities');
-        const data = await response.json() as { version: number; opportunities: Job[] };
-        if (cancelled || data.version !== 2 || !Array.isArray(data.opportunities)) return;
-        setJobs(current => {
-          const merged = [...current];
-          for (const seed of data.opportunities) {
-            const key = [seed.company, seed.role].map(v => v.trim().toLowerCase()).join('|');
-            const index = merged.findIndex(job => job.id === seed.id || [job.company, job.role].map(v => v.trim().toLowerCase()).join('|') === key);
-            if (index >= 0) {
-              const existing = merged[index];
-              merged[index] = {
-                ...existing, ...seed,
-                stage: existing.stage,
-                appliedAt: existing.appliedAt,
-                followUp: existing.followUp,
-                expectedSalaryInr: existing.expectedSalaryInr?.trim() ? existing.expectedSalaryInr : seed.expectedSalaryInr
-              };
-            } else merged.push(seed);
-          }
-          const unique = new Map<string, Job>();
-          for (const job of merged) {
-            const key = [job.company, job.role].map(v => v.trim().toLowerCase()).join('|');
-            const previous = unique.get(key);
-            if (!previous) unique.set(key, job);
-            else unique.set(key, {
-              ...previous,
-              expectedSalaryInr: previous.expectedSalaryInr?.trim() ? previous.expectedSalaryInr : job.expectedSalaryInr
-            });
-          }
-          return [...unique.values()];
-        });
-        localStorage.setItem('careeros-seed-version', '2');
-        setNotice('Shortlist refreshed. Existing application stages and follow-up dates were preserved.');
-      } catch { if (!cancelled) setNotice('Could not refresh the curated shortlist. Refresh to retry.'); }
-    }
-    loadCuratedShortlist();
-    return () => { cancelled = true; };
-  }, []);
+
 
   const visible = useMemo(() => jobs.filter(j => {
     const matches = [j.company, j.role, j.location].join(' ').toLowerCase().includes(query.toLowerCase());

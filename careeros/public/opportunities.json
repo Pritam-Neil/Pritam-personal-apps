@@ -25,7 +25,7 @@
     {
       "id": "seed-camunda-core",
       "company": "Camunda",
-      "role": "Senior Product Manager - Core Platform",
+      "role": "Senior Product Manager - Distributed Agentic Platform",
       "location": "Remote — global; country/payroll eligibility to confirm",
       "url": "https://jobs.ashbyhq.com/camunda/b771e145-a5cf-4867-ad13-b54830e3b744",
       "datePosted": "Not disclosed",
@@ -33,13 +33,13 @@
       "stage": "Saved",
       "salary": "Location-based; published ranges include US, Canada, UK and Singapore; India range not disclosed",
       "workMode": "Remote",
-      "fit": 78,
+      "fit": 85,
       "recommendedCv": "Enterprise & Product Leadership CV",
       "cvUrl": "https://pritam-neil.github.io/Pritam-personal-apps/cv/platform/",
-      "nextStep": "Priority A1 — tailor Platform CV; ask recruiter to confirm India hiring and work-authorisation route; prepare platform strategy, customer discovery and distributed-systems examples.",
+      "nextStep": "Priority A1 — tailor Platform CV; apply; prepare examples on platform strategy, enterprise workflow orchestration, AI-agent governance, customer discovery and distributed-systems trade-offs; confirm India hiring/payroll route with recruiter.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Correction: the actual Ashby posting at this URL is Senior Product Manager - Core Platform, not Distributed Agentic Platform. Domain match: enterprise workflow orchestration, technical SaaS, platform roadmap, customer feedback and governance. Gap: role specifically values distributed systems, cloud-native architecture, scalability, reliability and event-driven systems. The posting says fully remote/global and candidates elsewhere may be hired via Remote.com; it does not explicitly promise visa sponsorship. Date posted not disclosed by employer.",
+      "notes": "Verified against the current Ashby posting: Senior Product Manager - Distributed Agentic Platform. Focus: product strategy and roadmap for Camunda's distributed workflow orchestration engine (Zeebe), enterprise IT platform users, customer/community feedback, and scalable, reliable, fault-tolerant event-driven systems. Strong alignment with enterprise SaaS platform leadership and production AI/agentic product experience. Key gap to validate honestly: depth of hands-on distributed-systems architecture, cloud-native infrastructure, Kubernetes/Docker, and Kafka/RabbitMQ. Posting says fully remote and global; candidates outside listed salary markets may be hired via Remote.com, with personalized compensation after first interview. Confirm India employment eligibility and work-authorisation route; this is not a visa sponsorship guarantee.",
       "expectedSalaryInr": "₹75–90 LPA equivalent (quote ₹85 LPA base-equivalent; confirm India payroll band)"
     },
     {

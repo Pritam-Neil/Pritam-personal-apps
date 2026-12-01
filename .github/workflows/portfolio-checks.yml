@@ -414,11 +414,15 @@ jobs:
             if (await page.locator('button[onclick="window.print()"]').count() !== 1) throw new Error('CV print-to-PDF action missing');
             await page.emulateMedia({ media: 'print' });
             const printRules = await page.evaluate(() => ({
-              job: getComputedStyle(document.querySelector('.job')).breakInside,
-              sidebox: getComputedStyle(document.querySelector('.sidebox')).breakInside,
-              pageSize: getComputedStyle(document.querySelector('body')).webkitPrintColorAdjust
+              jobHeading: getComputedStyle(document.querySelector('.jobhead')).breakAfter,
+              sectionHeading: getComputedStyle(document.querySelector('.section h2')).breakAfter,
+              sidebarHeading: getComputedStyle(document.querySelector('.sidebox h2')).breakAfter,
+              grid: getComputedStyle(document.querySelector('.grid')).display
             }));
-            if (printRules.job !== 'avoid' || printRules.sidebox !== 'avoid') throw new Error('CV print pagination must keep experience and sidebar blocks intact');
+            if (!['avoid','avoid-page'].includes(printRules.jobHeading) ||
+                !['avoid','avoid-page'].includes(printRules.sectionHeading) ||
+                !['avoid','avoid-page'].includes(printRules.sidebarHeading) ||
+                printRules.grid !== 'grid') throw new Error('CV print layout must keep headings with their content and preserve the compact two-column pagination: ' + JSON.stringify(printRules));
             const masterPdf = await page.pdf({ format: 'A4', printBackground: true });
             assertPdfLinks(masterPdf, 'Master CV');
             fs.writeFileSync(path.resolve('cv-pdfs/Pritam-Bhattacharjee-Master.pdf'), masterPdf);

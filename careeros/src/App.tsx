@@ -3,12 +3,12 @@ import { Activity, ArrowUpRight, BriefcaseBusiness, CalendarClock, Check, Chevro
 
 type Stage = 'Saved' | 'Applied' | 'Recruiter screen' | 'Interview' | 'Offer' | 'Rejected' | 'Withdrawn';
 type Job = {
-  id: string; company: string; role: string; location: string; url: string; datePosted: string; visaSponsorship: string;
+  id: string; company: string; role: string; location: string; url: string; datePosted: string; visaSponsorship: string; recommendedCv: string; cvUrl: string;
   stage: Stage; salary: string; workMode: string; fit: number; nextStep: string;
   followUp: string; appliedAt: string; notes: string;
 };
 const stages: Stage[] = ['Saved', 'Applied', 'Recruiter screen', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
-const empty: Omit<Job, 'id'> = { company: '', role: '', location: '', url: '', datePosted: '', visaSponsorship: '', stage: 'Saved', salary: '', workMode: 'Remote', fit: 70, nextStep: '', followUp: '', appliedAt: '', notes: '' };
+const empty: Omit<Job, 'id'> = { company: '', role: '', location: '', url: '', datePosted: '', visaSponsorship: '', recommendedCv: '', cvUrl: '', stage: 'Saved', salary: '', workMode: 'Remote', fit: 70, nextStep: '', followUp: '', appliedAt: '', notes: '' };
 const money = (value: string) => value.trim() || 'Not specified';
 const jobKey = (job: Pick<Job, 'company' | 'role' | 'appliedAt'>) => [job.company, job.role, job.appliedAt].map(v => v.trim().toLowerCase()).join('|');
 function parseCsv(source: string): string[][] {
@@ -52,6 +52,27 @@ function App() {
   const [notice, setNotice] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
   useEffect(() => { localStorage.setItem('careeros-jobs', JSON.stringify(jobs)); }, [jobs]);
+  useEffect(() => {
+    let cancelled = false;
+    async function loadCuratedShortlist() {
+      if (localStorage.getItem('careeros-seed-version') === '1') return;
+      try {
+        const response = await fetch('./opportunities.json');
+        if (!response.ok) throw new Error('Could not load curated opportunities');
+        const data = await response.json() as { version: number; opportunities: Job[] };
+        if (cancelled || data.version !== 1 || !Array.isArray(data.opportunities)) return;
+        setJobs(current => {
+          const keys = new Set(current.map(job => [job.company, job.role].map(v => v.trim().toLowerCase()).join('|')));
+          const additions = data.opportunities.filter(job => !keys.has([job.company, job.role].map(v => v.trim().toLowerCase()).join('|')));
+          return [...additions, ...current];
+        });
+        localStorage.setItem('careeros-seed-version', '1');
+        setNotice('Loaded the researched global shortlist into your pipeline.');
+      } catch { if (!cancelled) setNotice('Could not load the initial shortlist. Refresh to retry.'); }
+    }
+    loadCuratedShortlist();
+    return () => { cancelled = true; };
+  }, []);
 
   const visible = useMemo(() => jobs.filter(j => {
     const matches = [j.company, j.role, j.location].join(' ').toLowerCase().includes(query.toLowerCase());
@@ -116,7 +137,7 @@ function App() {
     }
   }
   function exportCsv() {
-    const cols: (keyof Job)[] = ['company','role','location','url','datePosted','visaSponsorship','stage','salary','workMode','fit','nextStep','followUp','appliedAt','notes'];
+    const cols: (keyof Job)[] = ['company','role','location','url','datePosted','visaSponsorship','recommendedCv','cvUrl','stage','salary','workMode','fit','nextStep','followUp','appliedAt','notes'];
     const csv = [cols.join(','), ...jobs.map(j => cols.map(c => '"' + String(j[c] ?? '').replace(/"/g, '""') + '"').join(','))].join('\n');
     const link = document.createElement('a'); link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); link.download = 'careeros-applications.csv'; link.click(); URL.revokeObjectURL(link.href);
   }
@@ -141,18 +162,19 @@ function App() {
       <section className="panel">
         <div className="panel-head"><div><h2>{active === 'Follow-ups' ? 'Needs your attention' : 'Your opportunities'}</h2><p>{active === 'Follow-ups' ? 'Roles with a follow-up date today or earlier.' : 'Keep every application and next step in one place.'}</p></div><div className="data-actions"><input ref={fileInput} className="file-input" type="file" accept=".csv,text/csv" aria-label="Import CareerOS CSV" onChange={importCsv}/><button className="ghost" onClick={() => fileInput.current?.click()}>Import CSV</button><button className="ghost" onClick={exportCsv}><Download size={15}/> Export CSV</button></div></div>
         <div className="toolbar"><div className="search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search company, role or location…"/></div><div className="filter-wrap"><Filter size={15}/><select value={filter} onChange={e => setFilter(e.target.value)}><option>All stages</option>{stages.map(s => <option key={s}>{s}</option>)}</select><ChevronDown size={14}/></div></div>
-        {active === 'Pipeline' ? <div className="pipeline-board">{stages.map(stage => <section className="pipeline-column" key={stage}><header><b>{stage}</b><span>{visible.filter(job => job.stage === stage).length}</span></header>{visible.filter(job => job.stage === stage).map(job => <article className="pipeline-card" key={job.id}><button className="pipeline-card-title" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><div className="pipeline-card-meta"><span>{job.location || 'Location not set'}</span><b>{job.fit}% fit</b></div>{job.nextStep && <p>{job.nextStep}</p>}<select aria-label={'Move ' + job.company + ' to another stage'} value={job.stage} onChange={e => setJobs(old => old.map(item => item.id === job.id ? { ...item, stage: e.target.value as Stage } : item))}>{stages.map(option => <option key={option}>{option}</option>)}</select></article>)}{visible.filter(job => job.stage === stage).length === 0 && <p className="pipeline-empty">No roles here yet</p>}</section>)}</div> : <div className="table-wrap"><table><thead><tr><th>COMPANY / ROLE</th><th>POSTED</th><th>VISA SPONSORSHIP</th><th>STAGE</th><th>ROLE FIT</th><th>NEXT ACTION</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody>
+        {active === 'Pipeline' ? <div className="pipeline-board">{stages.map(stage => <section className="pipeline-column" key={stage}><header><b>{stage}</b><span>{visible.filter(job => job.stage === stage).length}</span></header>{visible.filter(job => job.stage === stage).map(job => <article className="pipeline-card" key={job.id}><button className="pipeline-card-title" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><div className="pipeline-card-meta"><span>{job.location || 'Location not set'}</span><b>{job.fit}% fit</b></div>{job.nextStep && <p>{job.nextStep}</p>}<select aria-label={'Move ' + job.company + ' to another stage'} value={job.stage} onChange={e => setJobs(old => old.map(item => item.id === job.id ? { ...item, stage: e.target.value as Stage } : item))}>{stages.map(option => <option key={option}>{option}</option>)}</select></article>)}{visible.filter(job => job.stage === stage).length === 0 && <p className="pipeline-empty">No roles here yet</p>}</section>)}</div> : <div className="table-wrap"><table><thead><tr><th>COMPANY / ROLE</th><th>POSTED</th><th>VISA SPONSORSHIP</th><th>RECOMMENDED CV</th><th>STAGE</th><th>ROLE FIT</th><th>NEXT ACTION</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody>
           {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).map(job => <tr key={job.id}>
             <td><button className="role-link" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><span className="location">{job.location || 'Location not set'}</span>{(job.url.startsWith('https://') || job.url.startsWith('http://')) && <a className="job-link" href={job.url} target="_blank" rel="noopener noreferrer">Open job post <ArrowUpRight size={11}/></a>}</td>
             <td>{job.datePosted || 'Not disclosed'}</td>
             <td className="next-action">{job.visaSponsorship || 'Not stated — verify'}</td>
+            <td>{job.cvUrl ? <a className="job-link" href={job.cvUrl} target="_blank" rel="noopener noreferrer">{job.recommendedCv || 'Open CV'} <ArrowUpRight size={11}/></a> : job.recommendedCv || 'Not selected'}</td>
             <td><select className={'stage-select stage-' + job.stage.toLowerCase().replace(/ /g, '-')} value={job.stage} onChange={e => setJobs(old => old.map(j => j.id === job.id ? { ...j, stage: e.target.value as Stage } : j))}>{stages.map(s => <option key={s}>{s}</option>)}</select></td>
             <td><div className="fit"><span className="fit-track"><i style={{ width: job.fit + '%' }}/></span><b>{job.fit}%</b></div></td>
             <td className="next-action">{job.nextStep || 'Add a next action'}</td>
             <td className={'date-cell ' + (job.followUp && job.followUp <= new Date().toISOString().slice(0, 10) && !['Rejected', 'Withdrawn', 'Offer'].includes(job.stage) ? 'overdue' : '')}>{job.followUp || '—'}{job.followUp && job.followUp <= new Date().toISOString().slice(0, 10) && !['Rejected', 'Withdrawn', 'Offer'].includes(job.stage) && <small className="due-label">Due</small>}</td>
             <td><button className="icon-button" title="Delete role" onClick={() => remove(job.id)}><Trash2 size={15}/></button></td>
           </tr>)}
-          {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length === 0 && <tr><td colSpan={8}><div className="empty"><div className="empty-icon"><BriefcaseBusiness/></div><b>No opportunities found</b><span>Add a role or adjust your search and filters.</span><button className="primary small" onClick={openNew}>Add your first role</button></div></td></tr>}
+          {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length === 0 && <tr><td colSpan={9}><div className="empty"><div className="empty-icon"><BriefcaseBusiness/></div><b>No opportunities found</b><span>Add a role or adjust your search and filters.</span><button className="primary small" onClick={openNew}>Add your first role</button></div></td></tr>}
         </tbody></table></div>}
         <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Autosaved locally</span></div>
       </section>
@@ -167,6 +189,8 @@ function App() {
         <Field label="Job link"><input type="url" value={draft.url} onChange={e => setDraft({ ...draft, url: e.target.value })} placeholder="https://…"/></Field>
         <Field label="Date posted"><input value={draft.datePosted} onChange={e => setDraft({ ...draft, datePosted: e.target.value })} placeholder="e.g. 27 Nov 2026 / Not disclosed"/></Field>
         <Field label="Visa sponsorship"><input value={draft.visaSponsorship} onChange={e => setDraft({ ...draft, visaSponsorship: e.target.value })} placeholder="Yes / No / Not stated — verify"/></Field>
+        <Field label="Recommended CV"><input value={draft.recommendedCv} onChange={e => setDraft({ ...draft, recommendedCv: e.target.value })} placeholder="AI Product CV / Platform CV"/></Field>
+        <Field label="CV link"><input type="url" value={draft.cvUrl} onChange={e => setDraft({ ...draft, cvUrl: e.target.value })} placeholder="https://…"/></Field>
         <Field label="Pipeline stage"><select value={draft.stage} onChange={e => setDraft({ ...draft, stage: e.target.value as Stage })}>{stages.map(s => <option key={s}>{s}</option>)}</select></Field>
         <Field label="Compensation"><input value={draft.salary} onChange={e => setDraft({ ...draft, salary: e.target.value })} placeholder="e.g. €110k base"/></Field>
         <Field label="Work arrangement"><select value={draft.workMode} onChange={e => setDraft({ ...draft, workMode: e.target.value })}><option>Remote</option><option>Hybrid</option><option>On-site</option><option>Flexible</option></select></Field>

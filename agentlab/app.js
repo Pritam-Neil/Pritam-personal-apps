@@ -54,5 +54,5 @@ $('#importFile').onchange=async e=>{
 };
 
 $('#search').oninput=render;
-$('#export').onclick=()=>{const payload=tab==='suite'?{exportedAt:new Date().toISOString(),cases}:{exportedAt:new Date().toISOString(),evaluations:allHistory()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=tab==='suite'?'agentlab-test-suite.json':'agentlab-evaluation-report.json';a.click();URL.revokeObjectURL(a.href)};
+$('#export').onclick=()=>{const payload=tab==='suite'?{exportedAt:new Date().toISOString(),cases}:{exportedAt:new Date().toISOString(),evaluations:allHistory()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=tab==='suite'?'agentlab-test-suite.json':'agentlab-evaluation-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 render();

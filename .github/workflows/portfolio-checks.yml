@@ -297,7 +297,9 @@ jobs:
             const wealthAfterReload = await page.evaluate(() => localStorage.getItem('wealthpilot-v1'));
             const wealthDebug = await page.evaluate(() => {
               const data = JSON.parse(localStorage.getItem('wealthpilot-v1') || '[]');
-              return { origin: location.origin, title: document.title, count: document.querySelector('#count')?.textContent, item: data[0], valid: Array.isArray(data) && data.every(v => v && typeof v.name === 'string' && ['Equity','Debt','Gold','International','Cash','Other'].includes(v.asset)), scriptLoaded: [...document.scripts].some(s => s.textContent.includes("const KEY='wealthpilot-v1'")) };
+              let appLoad = null, appItems = null, appClasses = null, appLoadError = null;
+              try { appLoad = load(); appItems = items.length; appClasses = classes.join(','); } catch (error) { appLoadError = error.message; }
+              return { origin: location.origin, title: document.title, count: document.querySelector('#count')?.textContent, item: data[0], valid: Array.isArray(data) && data.every(v => v && typeof v.name === 'string' && ['Equity','Debt','Gold','International','Cash','Other'].includes(v.asset)), scriptLoaded: [...document.scripts].some(s => s.textContent.includes("const KEY='wealthpilot-v1'")), appLoad, appItems, appClasses, appLoadError };
             });
             console.log('WealthPilot storage after reload:', wealthAfterReload, 'debug:', JSON.stringify(wealthDebug), 'page errors:', JSON.stringify(errors));
             if (await page.locator('#count').innerText() !== '1') throw new Error('WealthPilot holding did not persist after reload');

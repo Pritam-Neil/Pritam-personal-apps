@@ -181,9 +181,14 @@ jobs:
               await open('games/checkmate/index.html');
               if (!(await page.title()).includes('Checkmate')) throw new Error('Checkmate title missing');
               if (await page.locator('.square').count() !== 64) throw new Error('Checkmate board should contain 64 squares');
+              await page.locator('#solution').click();
+              if (!(await page.locator('#feedback').innerText()).includes('Solution revealed')) throw new Error('Checkmate solution reveal did not explain the move');
+              if (await page.locator('#solved').innerText() !== '0') throw new Error('Revealing the solution must not count as a player solve');
+              await page.locator('#reset').click();
               await page.locator('[data-sq="g6"]').click();
               await page.locator('[data-sq="g7"]').click();
               if (!(await page.locator('#feedback').innerText()).includes('Qxg7#')) throw new Error('Checkmate winning move did not resolve');
+              if (await page.locator('#solved').innerText() !== '1') throw new Error('A manually completed checkmate should increment solved count');
               await checkMobile('Checkmate');
 
               await open('games/index.html');

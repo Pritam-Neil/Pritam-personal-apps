@@ -92,7 +92,28 @@
 @media(max-width:600px){.work-stories{grid-template-columns:1fr;gap:12px}.work-story:last-child{grid-column:auto}.story-visual{height:175px}.story-body{padding:18px}.story-title h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.work-story,.story-arrow{transition:none}}
 
-</style>
+
+/* Landing-page rhythm: consistent section spacing across the full scroll. */
+main>.shell.section{padding-top:78px;padding-bottom:78px}
+main>.career-arc{padding:76px 0}
+main>.career-arc>.section{padding:0}
+main>.leadership{padding:68px 0}
+main>.about{padding-top:0;padding-bottom:78px}
+main>.contact{padding:48px 0}
+main>.proof{padding:22px 0 24px}
+main>.shell.section>.section-head{margin-bottom:34px}
+@media(max-width:760px){
+  main>.shell.section{padding-top:54px;padding-bottom:54px}
+  main>.career-arc{padding:54px 0}
+  main>.career-arc>.section{padding:0}
+  main>.leadership{padding:52px 0}
+  main>.about{padding-top:0;padding-bottom:54px}
+  main>.contact{padding:38px 0}
+  main>.proof{padding:20px 0}
+  main>.shell.section>.section-head{margin-bottom:25px}
+}
+
+  </style>
 </head>
 <body>
   <div class="nav-wrap"><div class="shell nav">

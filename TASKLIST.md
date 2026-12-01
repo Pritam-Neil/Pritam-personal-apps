@@ -45,3 +45,13 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 
 - The current CV source is the July 2026 final PDF in the user's Library. It will be revised against the latest confirmed career context, not blindly copied.
 - CV link targets: portfolio home, detailed experience/case studies, GitHub repository, CareerOS, AgentLab, WealthPilot, Ridepack, JARVIS and Playroom.
+
+
+## Detailed employability audit (1 Dec 2026)
+
+- [x] Complete first detailed India + Europe hiring-manager / HR audit; findings and prioritised improvements are documented in `HIRING_AUDIT.md`.
+- [ ] Add strategic trade-off, customer-discovery and commercial-outcome evidence to relevant case studies where confirmed.
+- [ ] Add production AI outcome / evaluation metrics where available; do not invent metrics.
+- [ ] Create targeted CV variants for AI Product, Platform / Enterprise SaaS and Group PM applications.
+- [ ] Verify all new CV anchors, live links, mobile layouts and A4 print pagination after the latest commit.
+- [ ] Confirm whether cumulative leadership / mentorship can be accurately stated as 50+ people; do not publish until verified.

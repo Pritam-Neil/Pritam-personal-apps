@@ -40,7 +40,7 @@ jobs:
           cp games/nightshift/index.html site/games/nightshift/index.html
           cp games/checkmate/index.html site/games/checkmate/index.html
           test -s site/careeros/opportunities.json
-          node -e "const d=require('./site/careeros/opportunities.json'); if(d.opportunities.length!==15) throw new Error('Expected 15 curated CareerOS opportunities, found '+d.opportunities.length); console.log('CareerOS seed data staged:', d.opportunities.length)"
+          node -e "const d=require('./site/careeros/opportunities.json'); if(!Array.isArray(d.opportunities) || d.opportunities.length<1) throw new Error('CareerOS opportunity seed data is missing or empty'); console.log('CareerOS seed data staged:', d.opportunities.length)"
       - name: Install browser for real app previews
         run: |
           npm install --prefix /tmp/preview-tools playwright

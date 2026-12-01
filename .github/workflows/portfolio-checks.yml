@@ -214,7 +214,7 @@ jobs:
           const fs = require('node:fs');
           function assertPdfLinks(pdfBuffer, label) {
             const script = "import sys\nfrom io import BytesIO\nfrom pypdf import PdfReader\nr=PdfReader(BytesIO(sys.stdin.buffer.read()))\nuris=[]\nfor p in r.pages:\n for a in (p.get('/Annots') or []):\n  o=a.get_object()\n  act=o.get('/A')\n  if act and act.get('/URI'): uris.append(str(act.get('/URI')))\nrequired=['https://pritam-neil.github.io/Pritam-personal-apps/','https://www.linkedin.com/in/pritambhattacharjee/','https://github.com/Pritam-Neil/Pritam-personal-apps']\nmissing=[u for u in required if not any(x.startswith(u) for x in uris)]\nprint('PDF link annotations:', uris)\nassert not missing, 'Missing clickable PDF links: '+', '.join(missing)";
-            execFileSync('python', ['-c', script], { input: pdfBuffer, encoding: 'utf8' });
+            execFileSync('.venv/bin/python', ['-c', script], { input: pdfBuffer, encoding: 'utf8' });
             console.log(label + ': LinkedIn, Portfolio and GitHub PDF links verified.');
           }
           const http = require('node:http');
@@ -321,7 +321,8 @@ jobs:
           npm install --no-save playwright
           sudo apt-get update
           sudo apt-get install -y poppler-utils
-          python -m pip install pypdf
+          python -m venv .venv
+          .venv/bin/pip install pypdf
           npx playwright install --with-deps chromium
       - name: Test portfolio pages and responsive layout
         run: |

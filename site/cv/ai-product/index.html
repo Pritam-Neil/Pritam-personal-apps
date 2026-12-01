@@ -65,6 +65,16 @@ aside{display:block!important;margin-top:22px!important}
 @media print{.grid{display:block!important;grid-template-columns:1fr!important}.actions,.brand,.links a[href^='../'],.links a[href^='../../']{display:none!important}.hero,.job,.sidebox,.project{break-inside:avoid;page-break-inside:avoid}a{color:#111!important;text-decoration:none!important}body{font-size:10pt!important}}
 
 @media print{.top,.foot,.links{display:none!important}}
+
+/* Print-flow refinement: avoid sparse cover-like first pages and let experience flow naturally. */
+@media print{
+ .grid{display:block!important;grid-template-columns:1fr!important;gap:0!important;padding-top:8px!important}
+ .hero{break-inside:auto!important;page-break-inside:auto!important}
+ .job,.section,.sidebox,.project{break-inside:auto!important;page-break-inside:auto!important}
+ .job li,.sidebox li{break-inside:avoid!important;page-break-inside:avoid!important}
+ .section h2,.sidebox h2,.jobhead{break-after:avoid-page!important;page-break-after:avoid!important}
+ aside{display:block!important;margin-top:18px!important}
+}
 </style>
 </head>
 <body><div class="wrap">

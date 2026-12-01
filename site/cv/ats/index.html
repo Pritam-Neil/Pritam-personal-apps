@@ -86,6 +86,45 @@ aside{display:block!important;margin-top:22px!important}
  .section h2,.sidebox h2,.jobhead{break-after:avoid-page!important;page-break-after:avoid!important}
  aside{display:block!important;margin-top:18px!important}
 }
+
+/* Two-page A4 CV layout: compact without sacrificing legibility or chronology. */
+@media print{
+  @page{size:A4;margin:8mm 9mm}
+  html,body{font-size:8.55pt!important;line-height:1.24!important}
+  .wrap{width:100%!important;max-width:none!important}
+  .top{padding:0 0 5px!important}
+  .hero{padding:8px 0 7px!important}
+  h1{font-size:24pt!important;line-height:1!important;margin:3px 0 4px!important}
+  .eyebrow{font-size:7pt!important}
+  .role{font-size:10pt!important;margin:2px 0 4px!important}
+  .summary{font-size:8.2pt!important;line-height:1.25!important;margin:5px 0!important}
+  .contact{font-size:7.7pt!important;line-height:1.2!important;gap:4px 10px!important}
+  .links{display:none!important}
+  .grid{padding:7px 0 0!important;gap:0!important}
+  .section{margin:0 0 9px!important}
+  .section h2{font-size:9.5pt!important;margin:0 0 5px!important;padding-bottom:3px!important}
+  .job{margin:0 0 6px!important;padding:0 0 6px!important}
+  .job h3{font-size:9pt!important}
+  .jobhead{gap:6px!important}
+  .date{font-size:7.3pt!important}
+  .company{font-size:7.8pt!important;margin:1px 0 3px!important}
+  .job ul{padding-left:13px!important}
+  .job li{font-size:8pt!important;line-height:1.22!important;margin:0 0 2px!important}
+  .sidebox{margin:0 0 7px!important;padding-top:5px!important}
+  .sidebox h2,.sidebox h3{font-size:8.7pt!important;margin:0 0 3px!important}
+  .sidebox p,.sidebox li,.skill-list{font-size:7.8pt!important;line-height:1.22!important}
+  .skill-list{gap:3px!important}
+  .skill{font-size:7.2pt!important;padding:2px 4px!important}
+  .project{padding:0 0 4px!important;margin:0 0 4px!important}
+  .foot{padding:4px 0!important}
+  aside .sidebox:nth-of-type(4),aside .sidebox:nth-of-type(5){display:none!important}
+  .hero,.job,.sidebox,.project{break-inside:avoid!important;page-break-inside:avoid!important}
+  .section{break-inside:auto!important;page-break-inside:auto!important}
+  .section h2,.jobhead,.sidebox h2{break-after:avoid-page!important;page-break-after:avoid!important}
+  .job li,.sidebox li{orphans:2;widows:2}
+  a{color:inherit!important;text-decoration:none!important}
+}
+
 </style>
 </head>
 <body><div class="wrap">

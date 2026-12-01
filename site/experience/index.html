@@ -120,6 +120,82 @@ body{background:var(--bg);color:var(--text)}
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding:57px 0 38px}.hero h1{font-size:clamp(43px,11vw,65px)}.work-thesis{padding:21px}.case{gap:15px}.leadership{padding:23px}}
 @media(prefers-reduced-motion:reduce){.index-card,.case-handoff a{transition:none}}
 
+
+/* Strong visual chapters: not a continuous wall of copy. */
+body{background:#f0efe8;background-image:radial-gradient(#1728200b .7px,transparent .7px);background-size:7px 7px}
+.wrap{max-width:1060px}
+.top{padding:18px 0 17px;border-bottom:1px solid #cdd2c7}
+.hero{position:relative;margin:28px 0 22px;padding:clamp(34px,6vw,68px);background:#172820;color:#f4f2ec;overflow:hidden;border-radius:4px;isolation:isolate}
+.hero:before{content:'';position:absolute;z-index:-1;width:440px;height:440px;border:1px solid #c8f16936;border-radius:50%;right:-150px;top:-235px;box-shadow:0 0 0 34px #c8f1690d,0 0 0 72px #c8f16908,0 0 0 112px #c8f16905}
+.hero:after{content:'SELECTED WORK / 2026';position:absolute;right:26px;bottom:22px;font:8px 'DM Mono',monospace;letter-spacing:.16em;color:#a8b8aa}
+.hero .eyebrow{color:#c8f169}
+.hero h1{position:relative;max-width:780px;color:#f4f2ec;font-size:clamp(42px,6.8vw,76px);line-height:.98}
+.hero h1:after{content:'';display:block;width:125px;height:8px;background:#c8f169;margin-top:18px}
+.hero p{position:relative;color:#c4d0c6;max-width:690px;font-size:14px}
+.work-thesis{position:relative;margin:22px 0 20px;padding:30px clamp(22px,4vw,42px);border:0;border-left:5px solid #c8f169;border-radius:3px;background:#e1e7d9;color:#172820}
+.work-thesis .thesis-kicker{color:#607c48}
+.work-thesis h2{max-width:760px;font-size:clamp(24px,3.4vw,36px);line-height:1.06;color:#172820}
+.work-thesis p{max-width:750px;color:#536258;font-size:13px}
+.thesis-signals span{border-color:#b7c5ac;color:#455a43;background:#edf0e8}
+.case-handoff{margin:22px 0;padding:27px 30px;background:#e7e4d8;border:1px solid #d1d0c4;border-left:5px solid #172820;display:flex;align-items:center;gap:24px;justify-content:space-between}
+.case-handoff h2{max-width:560px;font-size:clamp(22px,3vw,31px);line-height:1.08;color:#172820}
+.case-handoff p{max-width:600px;color:#5e685f}
+.case-handoff a{white-space:nowrap;padding:13px 15px;background:#172820;color:#f4f2ec;text-decoration:none;font:9px 'DM Mono',monospace}
+.case-index{gap:13px;margin:28px 0 25px}
+.index-card{min-height:205px;border:0;border-radius:3px;padding:22px;background:#172820}
+.index-card:nth-child(2){background:#34483a}
+.index-card:nth-child(3){background:#c8ef83}
+.index-card:nth-child(3) .number,.index-card:nth-child(3) h2,.index-card:nth-child(3) p,.index-card:nth-child(3) .go{color:#172820}
+.index-card:nth-child(3):after{border-color:#17282028;box-shadow:0 0 0 24px #17282009,0 0 0 50px #17282006}
+.index-card .number{color:#c8f169}
+.index-card h2{font-size:23px}
+.index-card p{max-width:250px;color:#d2ddd3;font-size:11px;line-height:1.65}
+.index-card .go{color:#c8f169}
+.note{margin:20px 0 34px;background:#fffefa;border:1px solid #d5d8cd;border-left:4px solid #a9c875;border-radius:2px;color:#5a685e;padding:14px 18px}
+.note strong{color:#263a2d}
+.section-intro-note{padding:14px 17px;margin:0 0 25px;background:#e1e7d9;border-radius:2px;color:#536258}
+.group-label{display:flex;align-items:center;gap:13px;margin:62px 0 16px;padding:0 0 12px;border-bottom:1px solid #c9d0c4;color:#506a42;font-size:10px;letter-spacing:.13em}
+.group-label:after{content:'';height:1px;flex:1;background:#c9d0c4}
+.case.case-feature{position:relative;margin:0 0 22px;padding:16px;gap:16px 24px;background:#fffefa;border:1px solid #d5d9ce;border-radius:3px;box-shadow:0 8px 24px #17282008}
+.case.case-feature>.case-visual{height:190px;margin:0;border-radius:2px;background:linear-gradient(125deg,#172820,#263d32)}
+.case.case-feature .meta{padding:18px 16px;background:#e7ece2;border-left:3px solid #a9c875;min-height:100%}
+.case.case-feature .meta small{color:#617e48}
+.case.case-feature .meta h2{font-size:23px;line-height:1.08;color:#172820}
+.case.case-feature .meta p{font-size:11px;color:#66736a}
+.case.case-feature .impact{color:#344e34;font-size:42px}
+.case.case-feature .impact small{color:#68756b}
+.case.case-feature .story{padding:12px 12px 14px 2px}
+.case.case-feature .story h3{display:flex;align-items:center;gap:9px;margin:18px 0 8px;color:#627d4c;font:9px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.case.case-feature .story h3:first-child{margin-top:0}
+.case.case-feature .story h3:before{content:'';width:17px;height:2px;background:#c8ef83}
+.case.case-feature .story p{font-size:12px;line-height:1.8;color:#58655c}
+.case.case-feature .story strong{color:#1c3023}
+.case.case-feature .tags{padding-top:14px;border-top:1px solid #e0e4da}
+.case.case-feature .tag{background:#edf0e8;border-color:#d8dfd1;color:#52624f}
+.leadership{position:relative;margin:56px 0 30px;padding:clamp(26px,5vw,48px);background:#172820;color:#f4f2ec;border-radius:3px;overflow:hidden}
+.leadership:after{content:'';position:absolute;right:-90px;bottom:-230px;width:350px;height:350px;border:1px solid #c8f16930;border-radius:50%;box-shadow:0 0 0 32px #c8f16909,0 0 0 68px #c8f16906;pointer-events:none}
+.leadership .eyebrow{color:#c8f169}
+.leadership h2{max-width:600px;color:#f4f2ec;font-size:clamp(27px,4vw,42px)}
+.leadership p{position:relative;z-index:1;max-width:760px;color:#c6d1c7;font-size:13px;line-height:1.85}
+.leadership strong{color:#fff}
+.foot{margin-top:42px;padding:22px 0 34px}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 28px)}
+ .hero{margin:16px 0;padding:35px 23px 52px}
+ .hero:after{right:18px;bottom:16px;font-size:7px}
+ .case-handoff{display:block;padding:23px}
+ .case-handoff a{display:inline-flex;margin-top:8px}
+ .case-index{grid-template-columns:1fr;gap:9px;margin:18px 0}
+ .index-card{min-height:145px;padding:18px}
+ .group-label{margin-top:42px}
+ .case.case-feature{padding:10px;gap:10px}
+ .case.case-feature>.case-visual{height:142px}
+ .case.case-feature .meta{padding:16px}
+ .case.case-feature .story{padding:13px 8px}
+ .leadership{margin:40px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){.index-card{transition:none}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="../"><i>PB.</i>Pritam Bhattacharjee</a><a class="back" href="../">← Back to portfolio</a></header>

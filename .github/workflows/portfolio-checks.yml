@@ -103,6 +103,16 @@ jobs:
               const checkMobile = async name => {
                 if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
               };
+              const checkKeyboardAndMotion = async name => {
+                await page.keyboard.press('Tab');
+                const outline = await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
+                if (outline === 'none') throw new Error(name + ' has no visible keyboard focus indicator');
+                const hasReducedMotion = await page.evaluate(() => [...document.styleSheets].some(sheet => {
+                  try { return [...sheet.cssRules].some(rule => rule.conditionText?.includes('prefers-reduced-motion')); }
+                  catch { return false; }
+                }));
+                if (!hasReducedMotion) throw new Error(name + ' does not respect reduced-motion preferences');
+              };
               await page.addInitScript(() => { Math.random = () => 0.5; });
               await open('games/pattern/index.html');
               const patternAnswers = [10, 48, 25, 7, 1, 8, 34, 60];
@@ -155,6 +165,7 @@ jobs:
               await page.locator('#undo').click();
               if (await page.locator('#guess').isDisabled() || await page.locator('#moves').innerText() !== '4') throw new Error('Wordcraft undo did not recover from the move limit');
               await checkMobile('Wordcraft');
+              await checkKeyboardAndMotion('Wordcraft');
 
               await page.addInitScript(() => { Math.random = () => 0; });
               await open('games/last-signal/index.html');
@@ -167,6 +178,7 @@ jobs:
               await page.locator('#start').click();
               await page.waitForFunction(() => document.querySelector('#round').innerText === '1' && document.querySelector('#status').innerText === 'YOUR TURN', null, { timeout: 7000 });
               await checkMobile('Last Signal');
+              await checkKeyboardAndMotion('Last Signal');
 
               await open('games/nightshift/index.html');
               if (!(await page.title()).includes('Nightshift')) throw new Error('Nightshift title missing');
@@ -177,6 +189,7 @@ jobs:
               await page.locator('#solve').click();
               if (!(await page.locator('#feedback').innerText()).includes('Mara is the culprit')) throw new Error('Nightshift correct deduction failed');
               await checkMobile('Nightshift');
+              await checkKeyboardAndMotion('Nightshift');
 
               await open('games/checkmate/index.html');
               if (!(await page.title()).includes('Checkmate')) throw new Error('Checkmate title missing');
@@ -190,6 +203,7 @@ jobs:
               if (!(await page.locator('#feedback').innerText()).includes('Qxg7#')) throw new Error('Checkmate winning move did not resolve');
               if (await page.locator('#solved').innerText() !== '1') throw new Error('A manually completed checkmate should increment solved count');
               await checkMobile('Checkmate');
+              await checkKeyboardAndMotion('Checkmate');
 
               await open('games/index.html');
               if (await page.locator('.game').count() !== 5) throw new Error('Playroom should list five games');

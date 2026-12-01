@@ -128,3 +128,13 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Confirm all four browser QA suites and GitHub Pages deployment passed on `51d13187357a47c6cf62a606fa32f7e9f036e314`.
 - [x] Audit CareerOS styling: it already has a separate light editorial workspace with a deep-plum sidebar and violet accents, distinct from AgentLab and the dark specialist tools.
 - [ ] Continue the app-by-app UX and responsive review; verify changes through automated browser checks and an accessible live preview before claiming visual QA.
+
+
+## Portfolio motion system (1 Dec 2026)
+
+- [x] Add a shared, restrained motion language to the homepage, case studies, master CV and AI Product, Platform and Group Product CV pages.
+- [x] Add scroll-triggered section/card reveals with stagger, subtle hover lift and button/brand micro-interactions.
+- [x] Add a lightweight reading-progress indicator and respect reduced-motion preferences.
+- [x] Keep reveal content visible for print/PDF output; intentionally keep the ATS CV static and parser-friendly.
+- [x] Validate the inline JavaScript syntax and confirm the motion system is present on all six animated portfolio pages.
+- [ ] Confirm the full browser QA suite and Pages deployment after the motion changes.

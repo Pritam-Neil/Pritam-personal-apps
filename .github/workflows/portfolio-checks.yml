@@ -349,6 +349,15 @@ jobs:
             if (await page.locator('.hero-actions a[href^="mailto:"]').innerText() === '') throw new Error('Hero Book a Chat CTA missing');
             if (await page.locator('.hero-contact a[href^="mailto:"]').count() !== 1) throw new Error('Hero email contact missing');
             if (!(await page.locator('#work').evaluate(el => el.compareDocumentPosition(document.querySelector('#journey')) & Node.DOCUMENT_POSITION_FOLLOWING))) throw new Error('Career lenses should follow selected professional impact');
+            if (await page.locator('#journey .timeline-step').count() !== 5) throw new Error('Homepage should show five chronological career stages');
+            for (const stage of ['Economics','Public digital delivery','Entrepreneurship','Consumer product growth','Enterprise SaaS & AI']) {
+              if (!(await page.locator('#journey').innerText()).includes(stage)) throw new Error('Homepage career timeline stage missing: ' + stage);
+            }
+            for (const anchor of ['./experience/#qci','./experience/#sharent','./experience/#stickme-notes','./experience/#yms']) {
+              if (await page.locator('#journey a[href="' + anchor + '"]').count() !== 1) throw new Error('Homepage career timeline link missing: ' + anchor);
+            }
+            if (await page.locator('footer a[href="https://github.com/Pritam-Neil/Pritam-personal-apps"]').count() !== 1) throw new Error('Footer source link must point to the approved personal-apps repository');
+            if (await page.locator('.hero-positioning').count() !== 1 || !(await page.locator('.hero-positioning').innerText()).includes('Senior Product Manager')) throw new Error('Homepage role positioning missing');
             if (await page.locator('#contact a[href^="mailto:"]').count() !== 2) throw new Error('Footer contact email / booking links missing');
             await page.goto('file://' + path.resolve('site/cv/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('CV page title missing');
@@ -414,6 +423,11 @@ jobs:
             }
             await page.setViewportSize({ width: 390, height: 844 });
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Career timeline mobile layout overflows');
+            if (await page.locator('.case-visual').count() !== await page.locator('.case-visual .visual-disclaimer').count()) throw new Error('Every conceptual case-study diagram must be labelled as illustrative, not a product screen');
+            const sharentText = await page.locator('#sharent .story').innerText();
+            if (sharentText.indexOf('The problem') > sharentText.indexOf('My role: founding product ownership')) throw new Error('Sharent case study should introduce the customer problem before role and execution');
+            if (!sharentText.includes('personally handled deliveries')) throw new Error('Sharent field-led customer discovery is missing');
+            if (await page.locator('#ai-warehouse a[href="../agentlab/"]').count() !== 1) throw new Error('Professional AI evaluation case study should link to the independent AgentLab build');
             const researchPanel = page.locator('#qci .research-feature');
             if (await researchPanel.count() !== 1) throw new Error('Bru-Reang field research feature is missing from QCI case study');
             const researchStyle = await researchPanel.evaluate(el => {

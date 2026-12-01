@@ -91,3 +91,5 @@ th{color:#8a84a0;border-color:#ece9f3}td{color:#514c66;border-color:#eeebf4}
 th.salary-cell,td.salary-cell{min-width:145px;max-width:190px}
 th.next-action-cell,td.next-action-cell{min-width:160px;max-width:230px}
 @media(max-width:680px){th.salary-cell,td.salary-cell{min-width:135px;max-width:165px}th.next-action-cell,td.next-action-cell{min-width:150px;max-width:190px}}
+
+.visa-cell{white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.45;vertical-align:top;min-width:150px;max-width:230px}

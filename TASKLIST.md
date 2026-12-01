@@ -8,7 +8,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Stabilise CI and confirm all browser jobs pass on the latest commit.
 - [x] Confirm the latest GitHub Pages deployment completed successfully.
 - [x] Field research visibility and contrast: redesigned the Bru-Reang study feature for the light editorial theme and added desktop/mobile browser assertions; deployment and all four suites passed on `9b8d0008`.
-- [x] Homepage hero refined to the single sentence “I build AI-enabled workflows that make complex work feel simple.”; decorative green highlight remains on “simple.”
+- [x] Homepage hero refined to the single sentence “Hi, I’m Pritam. I build AI-enabled products that make complex work feel simple.”; decorative green highlight remains on “simple.”
 - [x] Added a restrained motion system to homepage, case studies and CV: cross-document View Transitions, staggered scroll reveals, a subtle hero entrance and reduced-motion fallbacks; added CI assertions for the homepage motion system.
 - [ ] Inspect the deployed CV, homepage and app pages in a live browser, including visual polish, responsive behaviour and cross-page navigation. GitHub Pages deployment is green; direct page inspection through the available web preview is currently inaccessible, so this remains open.
 - [x] **Hiring-manager and HR review (India + Europe):** first detailed evidence-led audit completed and documented in `HIRING_AUDIT.md`. Test the first 10–30 seconds, clarity of positioning, credibility, seniority signals, relevance to Senior/Staff/Principal/Group PM and AI/Agentic Product roles, evidence and outcomes, career narrative, differentiation, readability and length. Ask explicitly: “Would I want to speak with this person, and why?” Identify friction, doubts, missing proof and reasons to reject; prioritise changes by impact. Check Indian-market expectations as well as European hiring norms, English-first roles, international readability and relocation/sponsorship context without making unsupported assumptions. Deliver a blunt findings report and then implement the highest-value improvements.
@@ -87,26 +87,27 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 ## ATS and employer audit follow-through (1 Dec 2026)
 
 - [x] Create a single-column ATS-friendly CV edition with conventional sections and plain-text skills, separate from the designed CV.
-- [ ] Validate ATS PDF extraction, reading order, contact details, employer/date hierarchy, key skills and role keywords using `pdftotext`.
+- [x] Validate ATS PDF extraction, reading order, contact details, employer/date hierarchy, key skills and role keywords using `pdftotext`; latest full browser workflow passed.
 - [x] Add ATS CV links from the master and role-focused CV pages.
+- [x] Validate links, mobile layout and A4 PDF pagination for the master CV and all three role-focused variants in the full browser workflow.
 - [x] Expand India + international employer audit with live roles, fit scores, application priority, work-authorisation/sponsorship caveats and evidence gaps.
 - [ ] Recheck employer career pages immediately before each application; salary, WLB and visa support must be verified vacancy by vacancy.
 
 
 ## Portfolio positioning and ATS quality gates (1 Dec 2026)
 
-- [x] Shorten the homepage hero: “HI, I’M PRITAM.” / “Enterprise products. Practical AI.” / approved supporting statement.
+- [x] Set the homepage hero to the approved single-sentence introduction: “Hi, I’m Pritam. I build AI-enabled products that make complex work feel simple.”
 - [x] Simplify the ATS CV typography and layout to a strict linear, single-column document with conventional hierarchy and no decorative columns or skill chips.
 - [x] Expand automated ATS validation to check contact details, employer/title/date hierarchy, extracted dates, keywords, and PDF reading order.
 - [x] Extend A4 PDF pagination checks to all three role-focused CV variants; keep all versions at 1–3 pages and review extracted content before claiming ATS readiness.
-- [ ] Review all generated PDFs and the live homepage visually after CI and deployment complete.
+- [ ] Review all generated PDFs and the live homepage visually; CI and deployment are green, but direct live visual inspection remains blocked by unavailable preview access.
 
 
 ## Landing-page refinement (1 Dec 2026)
 
-- [x] Corrected hero copy to the approved wording: “Hi, I’m Pritam.” / “I build AI-enabled workflows” / “that make complex work feel simple.”
+- [x] Corrected hero copy to the approved one-sentence wording: “Hi, I’m Pritam. I build AI-enabled products that make complex work feel simple.”
 - [x] Confirmed hero GitHub link points directly to `Pritam-Neil/Pritam-personal-apps`; LinkedIn is linked beside it.
 - [x] Normalised desktop and mobile section spacing, including removing compounded career-journey padding.
 - [x] Updated browser regression checks for the approved hero copy, GitHub/LinkedIn destinations and mobile section rhythm.
-- [ ] Confirm the latest full browser QA and Pages deployment are green after these changes.
-- [ ] Continue app-by-app visual differentiation and UX review; live visual inspection remains open where preview access is unavailable.
+- [x] Confirm latest full browser QA and Pages deployment are green on `07f468012ab1cc1801ec0744051a4b7a1cb22379`.
+- [ ] Continue app-by-app visual differentiation and UX review. Source-level audit confirms distinct visual identities; direct visual inspection and any resulting polish remain open because the live preview is inaccessible.

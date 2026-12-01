@@ -358,6 +358,8 @@ jobs:
             }
             if (await page.locator('footer a[href="https://github.com/Pritam-Neil/Pritam-personal-apps"]').count() !== 1) throw new Error('Footer source link must point to the approved personal-apps repository');
             if (await page.locator('.hero-positioning').count() !== 1 || !(await page.locator('.hero-positioning').innerText()).includes('Senior Product Manager')) throw new Error('Homepage role positioning missing');
+            if (await page.locator('meta[property="og:image"]').getAttribute('content') !== 'https://pritam-neil.github.io/Pritam-personal-apps/assets/profile-portrait.jpg') throw new Error('Portfolio social sharing image is missing or incorrect');
+            if (await page.locator('link[rel="canonical"]').getAttribute('href') !== 'https://pritam-neil.github.io/Pritam-personal-apps/') throw new Error('Portfolio canonical URL is missing');
             if (await page.locator('#contact a[href^="mailto:"]').count() !== 2) throw new Error('Footer contact email / booking links missing');
             await page.goto('file://' + path.resolve('site/cv/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('CV page title missing');
@@ -427,6 +429,8 @@ jobs:
             const sharentText = await page.locator('#sharent .story').innerText();
             if (sharentText.indexOf('The problem') > sharentText.indexOf('My role: founding product ownership')) throw new Error('Sharent case study should introduce the customer problem before role and execution');
             if (!sharentText.includes('personally handled deliveries')) throw new Error('Sharent field-led customer discovery is missing');
+            if (!sharentText.includes('Best Entrepreneurial Venture 2020') || !sharentText.includes('₹15 lakh')) throw new Error('Sharent venture recognition and grant outcome missing');
+            if (!(await page.locator('#qci .story').innerText()).includes('30 hours')) throw new Error('QCI assessment-tool efficiency outcome missing');
             if (await page.locator('#ai-warehouse a[href="../agentlab/"]').count() !== 1) throw new Error('Professional AI evaluation case study should link to the independent AgentLab build');
             const researchPanel = page.locator('#qci .research-feature');
             if (await researchPanel.count() !== 1) throw new Error('Bru-Reang field research feature is missing from QCI case study');

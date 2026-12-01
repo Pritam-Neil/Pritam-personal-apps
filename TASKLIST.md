@@ -176,3 +176,12 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Verify the master and ATS CV content and automated PDF checks (A4 page bounds, ATS extraction and reading order).
 - [ ] Re-run final browser checks and Pages deployment after the follow-up palette and Rider placeholder revision.
 - [ ] Perform direct desktop/mobile visual inspection of the live About page and the full portfolio.
+
+
+## App accessibility and reliability pass (1 Dec 2026)
+
+- [x] CareerOS: add consistent keyboard-visible focus outlines for links, buttons, form controls and custom button roles.
+- [x] CareerOS: respect the operating-system reduced-motion preference across transitions and animations.
+- [x] AgentLab: delay Blob URL revocation after triggering JSON export to avoid revoking the download URL before the browser has consumed it.
+- [ ] Confirm browser QA and Pages deployment after the CareerOS and AgentLab changes.
+- [ ] Continue the remaining app-by-app interaction, keyboard, mobile and persistence review; do not equate automated route tests with exhaustive functional QA.

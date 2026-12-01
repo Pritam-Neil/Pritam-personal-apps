@@ -336,7 +336,7 @@ jobs:
           const { execFileSync } = require('node:child_process');
           const fs = require('node:fs');
           function assertPdfLinks(pdfBuffer, label) {
-            const script = "import sys\\nfrom io import BytesIO\\nfrom pypdf import PdfReader\\nr=PdfReader(BytesIO(sys.stdin.buffer.read()))\\nuris=[]\\nfor p in r.pages:\\n for a in (p.get('/Annots') or []):\\n  o=a.get_object()\\n  act=o.get('/A')\\n  if act and act.get('/URI'): uris.append(str(act.get('/URI')))\\nrequired=['https://pritam-neil.github.io/Pritam-personal-apps/','https://www.linkedin.com/in/pritambhattacharjee/','https://github.com/Pritam-Neil/Pritam-personal-apps']\\nmissing=[u for u in required if not any(x.startswith(u) for x in uris)]\\nprint('PDF link annotations:', uris)\\nassert not missing, 'Missing clickable PDF links: '+', '.join(missing)";
+            const script = "import sys\nfrom io import BytesIO\nfrom pypdf import PdfReader\nr=PdfReader(BytesIO(sys.stdin.buffer.read()))\nuris=[]\nfor p in r.pages:\n for a in (p.get('/Annots') or []):\n  o=a.get_object()\n  act=o.get('/A')\n  if act and act.get('/URI'): uris.append(str(act.get('/URI')))\nrequired=['https://pritam-neil.github.io/Pritam-personal-apps/','https://www.linkedin.com/in/pritambhattacharjee/','https://github.com/Pritam-Neil/Pritam-personal-apps']\nmissing=[u for u in required if not any(x.startswith(u) for x in uris)]\nprint('PDF link annotations:', uris)\nassert not missing, 'Missing clickable PDF links: '+', '.join(missing)";
             execFileSync('.venv/bin/python', ['-c', script], { input: pdfBuffer, encoding: 'utf8' });
             console.log(label + ': LinkedIn, Portfolio and GitHub PDF links verified.');
           }
@@ -551,7 +551,7 @@ jobs:
             if (mobileCase.visualWidth < mobileCase.sectionWidth * 0.95) throw new Error('Mobile case illustration is not full width');
             if (Math.abs(mobileCase.storyX - mobileCase.metaX) > 3) throw new Error('Mobile case narrative is not stacked under metadata');
             if (mobileCase.storyWidth < mobileCase.sectionWidth * 0.9) throw new Error('Mobile case narrative remains constrained to a narrow column');
-            if (errors.length) throw new Error(errors.join('\\n'));
+            if (errors.length) throw new Error(errors.join('\n'));
             await browser.close();
             console.log('Portfolio landing page smoke test passed.');
           })().catch(error => { console.error(error); process.exit(1); });

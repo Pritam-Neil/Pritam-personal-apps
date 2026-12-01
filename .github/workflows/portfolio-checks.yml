@@ -212,6 +212,11 @@ jobs:
           const { chromium } = require('playwright');
           const path = require('node:path');
           const fs = require('node:fs');
+          function assertPdfLinks(pdfBuffer, label) {
+            const script = "import sys\nfrom io import BytesIO\nfrom pypdf import PdfReader\nr=PdfReader(BytesIO(sys.stdin.buffer.read()))\nuris=[]\nfor p in r.pages:\n for a in (p.get('/Annots') or []):\n  o=a.get_object()\n  act=o.get('/A')\n  if act and act.get('/URI'): uris.append(str(act.get('/URI')))\nrequired=['https://pritam-neil.github.io/Pritam-personal-apps/','https://www.linkedin.com/in/pritambhattacharjee/','https://github.com/Pritam-Neil/Pritam-personal-apps']\nmissing=[u for u in required if not any(x.startswith(u) for x in uris)]\nprint('PDF link annotations:', uris)\nassert not missing, 'Missing clickable PDF links: '+', '.join(missing)";
+            execFileSync('python', ['-c', script], { input: pdfBuffer, encoding: 'utf8' });
+            console.log(label + ': LinkedIn, Portfolio and GitHub PDF links verified.');
+          }
           const http = require('node:http');
           (async () => {
             const root = process.cwd();
@@ -316,6 +321,7 @@ jobs:
           npm install --no-save playwright
           sudo apt-get update
           sudo apt-get install -y poppler-utils
+          python -m pip install pypdf
           npx playwright install --with-deps chromium
       - name: Test portfolio pages and responsive layout
         run: |
@@ -335,7 +341,7 @@ jobs:
             if (!(await page.title()).includes('ATS')) throw new Error('ATS CV title missing');
             if (await page.locator('h1').innerText() !== 'Pritam Bhattacharjee') throw new Error('ATS CV name missing');
             const atsContact = await page.locator('.contact').innerText();
-            for (const detail of ['Bengaluru, India', '+91 82851 78858', 'pritambhattacharyac@gmail.com', 'LinkedIn']) if (!atsContact.includes(detail)) throw new Error('ATS CV contact detail missing: ' + detail);
+            for (const detail of ['Bengaluru, India', '+91 82851 78858', 'pritambhattacharyac@gmail.com', 'LinkedIn', 'Portfolio: pritam-neil.github.io/Pritam-personal-apps', 'GitHub']) if (!atsContact.includes(detail)) throw new Error('ATS CV contact detail missing: ' + detail);
             const atsJobs = await page.locator('.job').evaluateAll(jobs => jobs.map(job => ({ title: job.querySelector('h3')?.innerText || '', date: job.querySelector('.date')?.innerText || '', company: job.querySelector('.company')?.innerText || '' })));
             if (atsJobs.length < 4 || atsJobs.some(job => !job.title || !job.date || !job.company)) throw new Error('ATS CV employer/title/date hierarchy is incomplete: ' + JSON.stringify(atsJobs));
             const atsLayout = await page.locator('.grid').evaluate(el => ({ display: getComputedStyle(el).display, columns: getComputedStyle(el).gridTemplateColumns }));
@@ -346,6 +352,7 @@ jobs:
             await page.emulateMedia({ media: 'print' });
             fs.mkdirSync(path.resolve('cv-pdfs'), { recursive: true });
             const atsPdf = await page.pdf({ format: 'A4', printBackground: false });
+            assertPdfLinks(atsPdf, 'ATS CV');
             fs.writeFileSync(path.resolve('cv-pdfs/Pritam-Bhattacharjee-ATS.pdf'), atsPdf);
             const atsPages = (atsPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
             if (atsPages !== 2) throw new Error('ATS CV must be exactly 2 A4 pages: ' + atsPages);
@@ -403,6 +410,7 @@ jobs:
             }));
             if (printRules.job !== 'avoid' || printRules.sidebox !== 'avoid') throw new Error('CV print pagination must keep experience and sidebar blocks intact');
             const masterPdf = await page.pdf({ format: 'A4', printBackground: true });
+            assertPdfLinks(masterPdf, 'Master CV');
             fs.writeFileSync(path.resolve('cv-pdfs/Pritam-Bhattacharjee-Master.pdf'), masterPdf);
             const masterPages = (masterPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
             if (masterPages !== 2) throw new Error('Master CV must be exactly 2 A4 pages: ' + masterPages);
@@ -432,6 +440,7 @@ jobs:
               }));
               if (variantPrint.job !== 'avoid' || variantPrint.sidebox !== 'avoid') throw new Error('Print pagination guardrails missing: ' + file);
               const variantPdf = await page.pdf({ format: 'A4', printBackground: true });
+              assertPdfLinks(variantPdf, expectedTitle + ' CV');
               const pdfName = expectedTitle.startsWith('AI') ? 'Pritam-Bhattacharjee-AI-Product.pdf' : 'Pritam-Bhattacharjee-Enterprise-Leadership.pdf';
               fs.writeFileSync(path.resolve('cv-pdfs/' + pdfName), variantPdf);
               const variantPages = (variantPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;

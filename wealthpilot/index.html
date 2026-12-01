@@ -83,5 +83,7 @@ $('#backup').onclick=()=>download('wealthpilot-backup.json',JSON.stringify({vers
 $('#csv').onclick=()=>{const cols=['name','asset','account','invested','current','monthly'],quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('wealthpilot-investments.csv',[cols.join(','),...items.map(x=>cols.map(k=>quote(x[k])).join(','))].join('\n'),'text/csv')};
 $('#restore').onclick=()=>$('#restoreFile').click();$('#restoreFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const raw=JSON.parse(await file.text()),arr=Array.isArray(raw)?raw:raw.investments;if(!Array.isArray(arr))throw Error('Backup must contain an investments list.');const valid=arr.filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&classes.includes(x.asset)).map(x=>({id:safeId(),name:x.name.trim(),asset:x.asset,account:String(x.account||''),invested:num(x.invested),current:num(x.current),monthly:num(x.monthly)}));if(!valid.length&&arr.length)throw Error('No valid investment records found.');if(!confirm('Replace your current portfolio with '+valid.length+' imported investments?'))return;items=valid;save();render();notify('Backup restored.')}catch(err){notify(err.message||'Could not read this backup.')}finally{e.target.value=''}};
 render();
+// Rehydrate after a full navigation or back-forward cache restore so the dashboard always reflects the latest saved portfolio.
+window.addEventListener('pageshow',()=>{items=load();render()});
 </script>
 </body></html>

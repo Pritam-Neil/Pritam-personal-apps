@@ -55,20 +55,43 @@ function App() {
   useEffect(() => {
     let cancelled = false;
     async function loadCuratedShortlist() {
-      if (localStorage.getItem('careeros-seed-version') === '1') return;
+      if (localStorage.getItem('careeros-seed-version') === '2') return;
       try {
         const response = await fetch('./opportunities.json');
         if (!response.ok) throw new Error('Could not load curated opportunities');
         const data = await response.json() as { version: number; opportunities: Job[] };
-        if (cancelled || data.version !== 1 || !Array.isArray(data.opportunities)) return;
+        if (cancelled || data.version !== 2 || !Array.isArray(data.opportunities)) return;
         setJobs(current => {
-          const keys = new Set(current.map(job => [job.company, job.role].map(v => v.trim().toLowerCase()).join('|')));
-          const additions = data.opportunities.filter(job => !keys.has([job.company, job.role].map(v => v.trim().toLowerCase()).join('|')));
-          return [...additions, ...current];
+          const merged = [...current];
+          for (const seed of data.opportunities) {
+            const key = [seed.company, seed.role].map(v => v.trim().toLowerCase()).join('|');
+            const index = merged.findIndex(job => job.id === seed.id || [job.company, job.role].map(v => v.trim().toLowerCase()).join('|') === key);
+            if (index >= 0) {
+              const existing = merged[index];
+              merged[index] = {
+                ...existing, ...seed,
+                stage: existing.stage,
+                appliedAt: existing.appliedAt,
+                followUp: existing.followUp,
+                expectedSalaryInr: existing.expectedSalaryInr?.trim() ? existing.expectedSalaryInr : seed.expectedSalaryInr
+              };
+            } else merged.push(seed);
+          }
+          const unique = new Map<string, Job>();
+          for (const job of merged) {
+            const key = [job.company, job.role].map(v => v.trim().toLowerCase()).join('|');
+            const previous = unique.get(key);
+            if (!previous) unique.set(key, job);
+            else unique.set(key, {
+              ...previous,
+              expectedSalaryInr: previous.expectedSalaryInr?.trim() ? previous.expectedSalaryInr : job.expectedSalaryInr
+            });
+          }
+          return [...unique.values()];
         });
-        localStorage.setItem('careeros-seed-version', '1');
-        setNotice('Loaded the researched global shortlist into your pipeline.');
-      } catch { if (!cancelled) setNotice('Could not load the initial shortlist. Refresh to retry.'); }
+        localStorage.setItem('careeros-seed-version', '2');
+        setNotice('Shortlist refreshed. Existing application stages and follow-up dates were preserved.');
+      } catch { if (!cancelled) setNotice('Could not refresh the curated shortlist. Refresh to retry.'); }
     }
     loadCuratedShortlist();
     return () => { cancelled = true; };

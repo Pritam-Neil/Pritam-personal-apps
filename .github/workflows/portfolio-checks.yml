@@ -355,6 +355,21 @@ jobs:
             }
             await page.setViewportSize({ width: 390, height: 844 });
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Career timeline mobile layout overflows');
+            const researchPanel = page.locator('#qci .research-feature');
+            if (await researchPanel.count() !== 1) throw new Error('Bru-Reang field research feature is missing from QCI case study');
+            const researchStyle = await researchPanel.evaluate(el => {
+              const panel = getComputedStyle(el);
+              const title = getComputedStyle(el.querySelector('h3'));
+              const stat = getComputedStyle(el.querySelector('.research-stat'));
+              const statValue = getComputedStyle(el.querySelector('.research-stat strong'));
+              return { background: panel.backgroundColor, titleColor: title.color, titleSize: parseFloat(title.fontSize), statBackground: stat.backgroundColor, statValueColor: statValue.color };
+            });
+            if (researchStyle.background === 'rgb(23, 40, 32)' || researchStyle.titleColor !== 'rgb(23, 40, 32)' || researchStyle.titleSize < 20 || researchStyle.statBackground !== 'rgb(255, 254, 250)' || researchStyle.statValueColor !== 'rgb(82, 111, 61)') throw new Error('Field research panel lacks the intended light-theme contrast and title hierarchy: ' + JSON.stringify(researchStyle));
+            for (const metric of ['14 days', '6', '837']) if (!(await researchPanel.innerText()).includes(metric)) throw new Error('Field research metric missing: ' + metric);
+            await page.setViewportSize({ width: 390, height: 844 });
+            if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Field research mobile layout overflows');
+            const mobileResearchStats = await researchPanel.locator('.research-stat').evaluateAll(cards => cards.map(el => el.getBoundingClientRect().width));
+            if (mobileResearchStats.some(width => width < 250)) throw new Error('Field research statistic cards are too narrow on mobile');
             await page.setViewportSize({ width: 1440, height: 900 });
             const caseLayout = await page.locator('#yms').evaluate(el => {
               const rect = selector => {

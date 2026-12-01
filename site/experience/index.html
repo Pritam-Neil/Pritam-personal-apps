@@ -248,6 +248,89 @@ body{background:#f0efe8;background-image:radial-gradient(#1728200b .7px,transpar
 @media(max-width:760px){.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workstream-grid{grid-template-columns:1fr}.capability-card{min-height:116px}}
 @media(max-width:390px){.capability-grid{grid-template-columns:1fr}.capability-card{min-height:0}}
 
+
+/* Field research feature: restore contrast and hierarchy within the light editorial case-study theme. */
+.case.case-feature .story .research-feature{
+  margin:26px 0 22px;
+  padding:clamp(18px,3vw,28px);
+  border:1px solid #cbd5c2;
+  border-left:5px solid #8ca95f;
+  border-radius:3px;
+  background:linear-gradient(135deg,#e8eee2 0%,#f3f4ed 100%);
+  color:#26372b;
+  box-shadow:0 8px 22px #1728200b;
+}
+.case.case-feature .story .research-kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 9px;
+  background:#d7e2cb;
+  color:#4f683b;
+  font:9px 'DM Mono',monospace;
+  letter-spacing:.13em;
+}
+.case.case-feature .story .research-feature h3{
+  display:block;
+  margin:14px 0 9px;
+  color:#172820;
+  font:700 clamp(21px,2.5vw,27px)/1.1 'Manrope',sans-serif;
+  letter-spacing:-.045em;
+  text-transform:none;
+}
+.case.case-feature .story .research-feature h3:before{content:none}
+.case.case-feature .story .research-feature>p{
+  max-width:68ch;
+  margin:0 0 18px;
+  color:#536258;
+  font-size:12px;
+  line-height:1.8;
+}
+.case.case-feature .story .research-grid{gap:10px;margin:18px 0 21px}
+.case.case-feature .story .research-stat{
+  padding:15px 14px;
+  border:1px solid #d4ddcc;
+  border-radius:3px;
+  background:#fffefa;
+}
+.case.case-feature .story .research-stat strong{
+  display:block;
+  color:#526f3d;
+  font:750 clamp(22px,3vw,30px)/1 'Manrope',sans-serif;
+  letter-spacing:-.055em;
+}
+.case.case-feature .story .research-stat span{
+  display:block;
+  margin-top:7px;
+  color:#5c695f;
+  font-size:10px;
+  line-height:1.55;
+}
+.case.case-feature .story .research-contribution{
+  padding-top:17px;
+  border-top:1px solid #cbd5c2;
+}
+.case.case-feature .story .research-contribution h4{
+  margin:0 0 12px;
+  color:#344a35;
+  font:9px 'DM Mono',monospace;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.case.case-feature .story .research-points{gap:10px 20px}
+.case.case-feature .story .research-points li{
+  color:#46574b;
+  font-size:11px;
+  line-height:1.65;
+}
+.case.case-feature .story .research-points li:before{color:#78964f}
+@media(max-width:560px){
+  .case.case-feature .story .research-feature{padding:17px 15px}
+  .case.case-feature .story .research-grid{grid-template-columns:1fr;gap:8px}
+  .case.case-feature .story .research-stat{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:10px;padding:12px}
+  .case.case-feature .story .research-stat span{margin:0}
+}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="../"><i>PB.</i>Pritam Bhattacharjee</a><a class="back" href="../">← Back to portfolio</a></header>

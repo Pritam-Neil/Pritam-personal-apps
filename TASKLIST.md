@@ -154,7 +154,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Rewrite AI Product, Enterprise Platform and Group Product CV summaries, role strengths, technical skills and Stackbox evidence bullets so each version tells a distinct hiring story.
 - [x] Reduce the designed CV independent-build section to role-relevant prototypes; clearly label personal MVPs as separate from professional customer-facing products.
 - [x] Tighten the ATS CV to seven high-signal Stackbox bullets while retaining conventional single-column structure.
-- [ ] Run all browser, link, A4 pagination and ATS extraction checks on the new CV content; review generated PDFs before application.
+- [x] Run browser, A4 pagination and ATS extraction checks on the master and ATS CVs; automated PDF page-count, text extraction, reading-order and content checks passed on commit `b8dd8c4e`.
 - [ ] Do a vacancy-specific tailoring pass for the first applications submitted today; verify each job is still open and confirm location/work-authorisation requirements.
 
 
@@ -164,5 +164,15 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Redesign the personal page as a distinct editorial field journal, not a second professional landing page.
 - [x] Add the confirmed 2019–2020 Naropa Fellowship story in Ladakh, including full scholarship and its connection between QCI and Sharent.
 - [x] Add separate Explorer, Rider, Music & Movement chapters; mention guitar, drums and dancing.
-- [x] Add the user's supplied banyan-tree motorcycle photograph to `site/assets/rider-banyan.jpg`; wire it into the Rider chapter with a square, mobile-safe frame and no stock imagery.
-- [ ] Complete direct live visual inspection of the personal page on desktop and mobile. Latest browser checks and Pages deployment must be re-run after the Rider image and contrast/framing changes; distinguish CI from hands-on visual inspection.
+- [ ] Add the user's original banyan-tree motorcycle photograph to the Rider chapter. The latest available attachment in the working session was a screenshot of the Ladakh page, not the motorcycle photo; a mistaken derived asset was removed. Awaiting the original photo re-upload.
+- [ ] Complete direct live visual inspection of the personal page on desktop and mobile. Automated portfolio browser suite and Pages deployment passed on `b8dd8c4e`; a follow-up revision aligned the page palette with the portfolio and removed the incorrect image asset. Latest follow-up checks are running; distinguish CI from hands-on visual inspection.
+
+
+## Follow-up fixes (1 Dec 2026)
+
+- [x] Align the Life Outside Work palette with the portfolio: warm paper, forest ink, lime and orange, while retaining its distinct editorial layout.
+- [x] Remove the incorrectly sourced Rider image asset rather than leave a broken or misleading thumbnail.
+- [x] Replace the empty Rider media frame with a typographic panel until the original motorcycle photograph is re-uploaded.
+- [x] Verify the master and ATS CV content and automated PDF checks (A4 page bounds, ATS extraction and reading order).
+- [ ] Re-run final browser checks and Pages deployment after the follow-up palette and Rider placeholder revision.
+- [ ] Perform direct desktop/mobile visual inspection of the live About page and the full portfolio.

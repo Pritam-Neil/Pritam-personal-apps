@@ -44,6 +44,10 @@ jobs:
               }
               if (!ready) throw new Error('CareerOS preview server did not start');
               if (!(await page.title()).includes('CareerOS')) throw new Error('Unexpected page title');
+              await page.locator('tbody tr').filter({ hasText: 'Multiplier' }).waitFor({ state: 'visible', timeout: 10000 });
+              const seededRows = await page.locator('tbody tr').count();
+              if (seededRows !== 15) throw new Error('Expected 15 seeded opportunities on first load; found ' + seededRows);
+              if (!(await page.locator('thead').innerText()).includes('EXPECTED SALARY (INR)')) throw new Error('Expected salary column is missing');
               await page.getByRole('button', { name: /Add opportunity/ }).first().click();
               await page.getByLabel('Company *').fill('Browser QA Co');
               await page.getByLabel('Role title *').fill('Product Manager');
@@ -331,6 +335,11 @@ jobs:
           const path = require('node:path');
           const { execFileSync } = require('node:child_process');
           const fs = require('node:fs');
+          function assertPdfLinks(pdfBuffer, label) {
+            const script = "import sys\\nfrom io import BytesIO\\nfrom pypdf import PdfReader\\nr=PdfReader(BytesIO(sys.stdin.buffer.read()))\\nuris=[]\\nfor p in r.pages:\\n for a in (p.get('/Annots') or []):\\n  o=a.get_object()\\n  act=o.get('/A')\\n  if act and act.get('/URI'): uris.append(str(act.get('/URI')))\\nrequired=['https://pritam-neil.github.io/Pritam-personal-apps/','https://www.linkedin.com/in/pritambhattacharjee/','https://github.com/Pritam-Neil/Pritam-personal-apps']\\nmissing=[u for u in required if not any(x.startswith(u) for x in uris)]\\nprint('PDF link annotations:', uris)\\nassert not missing, 'Missing clickable PDF links: '+', '.join(missing)";
+            execFileSync('.venv/bin/python', ['-c', script], { input: pdfBuffer, encoding: 'utf8' });
+            console.log(label + ': LinkedIn, Portfolio and GitHub PDF links verified.');
+          }
           (async () => {
             const browser = await chromium.launch({ headless: true });
             const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

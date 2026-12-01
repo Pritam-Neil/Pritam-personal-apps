@@ -132,7 +132,11 @@ aside{display:block!important;margin-top:22px!important}
   .skill{font-size:7pt!important;padding:2px 3px!important}
   .hero,.foot{break-inside:auto!important;page-break-inside:auto!important}
 }
-\n/* Keep contact destinations visibly identifiable and clickable in exported PDFs. */\n@media print{.contact a[href^="https://pritam-neil.github.io/"]{color:#111!important;text-decoration:underline!important;text-decoration-thickness:.5pt!important;text-underline-offset:1pt!important}}\n</style>
+\n/* Keep contact destinations visibly identifiable and clickable in exported PDFs. */\n@media print{.contact a[href^="https://pritam-neil.github.io/"]{color:#111!important;text-decoration:underline!important;text-decoration-thickness:.5pt!important;text-underline-offset:1pt!important}}\n/* Explicit two-page pagination: keep the first two roles together, continue the remaining career and supporting detail on page two. */
+@media print{
+  .grid>div>.section:first-child>.job:nth-of-type(3){break-before:page!important;page-break-before:always!important}
+}
+</style>
 </head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="../../">PB. / PORTFOLIO</a><div class="actions"><a class="action" href="../">BACK TO MASTER CV</a><a class="action" href="../ats/">ATS CV</a><button class="action primary" onclick="window.print()">SAVE AS PDF ↗</button></div></header>

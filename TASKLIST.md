@@ -137,7 +137,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Add a lightweight reading-progress indicator and respect reduced-motion preferences.
 - [x] Keep reveal content visible for print/PDF output; intentionally keep the ATS CV static and parser-friendly.
 - [x] Validate the inline JavaScript syntax and confirm the motion system is present on all six animated portfolio pages.
-- [ ] Confirm the full browser QA suite and Pages deployment after the motion changes.
+- [x] Confirm the full browser QA suite and Pages deployment after the motion changes (latest full suite and Pages deployment passed on `36b6ee839fde3b8322c9988df97b364cc292f30f`).
 
 
 ## Homepage toolbar navigation (1 Dec 2026)
@@ -156,3 +156,13 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Tighten the ATS CV to seven high-signal Stackbox bullets while retaining conventional single-column structure.
 - [ ] Run all browser, link, A4 pagination and ATS extraction checks on the new CV content; review generated PDFs before application.
 - [ ] Do a vacancy-specific tailoring pass for the first applications submitted today; verify each job is still open and confirm location/work-authorisation requirements.
+
+
+## Personal field-notes page (1 Dec 2026)
+
+- [x] Remove the duplicate homepage About section and keep one personal navigation entry: “Life Outside Work”.
+- [x] Redesign the personal page as a distinct editorial field journal, not a second professional landing page.
+- [x] Add the confirmed 2019–2020 Naropa Fellowship story in Ladakh, including full scholarship and its connection between QCI and Sharent.
+- [x] Add separate Explorer, Rider, Music & Movement chapters; mention guitar, drums and dancing.
+- [ ] Add the user's supplied banyan-tree motorcycle photograph to the Rider chapter. The cropped square source is available in the current working session, but the binary asset has not yet been committed.
+- [ ] Complete direct live visual inspection of the personal page on desktop and mobile; automated portfolio, app and games browser suites pass, and GitHub Pages deployment succeeds on latest commit.

@@ -85,3 +85,52 @@ The strongest immediate market is **Senior / Lead AI Product or Platform PM in e
 - Europe Staff Product Manager, Enterprise AI: Productboard, London / Dublin / Prague.
 - Europe Senior Product Manager, AI Gateway: n8n, with stated sponsorship for Germany.
 - CV guidance: concise, role-aligned, impact-led evidence; avoid treating page count as a substitute for relevance.
+
+
+## Live employer and vacancy audit — 1 December 2026
+
+This is the actionable company-by-company layer, separate from the general market-fit assessment above. Availability is time-sensitive; employer career pages are the authority. Scores are directional fit assessments, not hiring probabilities. Compensation is included only where the vacancy publishes it.
+
+### India — active roles worth prioritising
+
+| Employer / role | Location / arrangement | Fit | Why it matches | Main gap / risk | Priority |
+|---|---|---:|---|---|---|
+| [Solifi — Senior Product Manager, AI](https://solifi-hr.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN1077) | Bengaluru; full-time; applications close 7 Apr 2027 | 4/5 | Production-grade B2B AI; problem discovery, model selection, grounding/RAG, orchestration, evaluation, observability and customer outcomes. Stackbox enterprise AI plus Prism is relevant. | The role explicitly expects personal ownership of evaluation datasets/frameworks, production AI monitoring and measurable customer outcomes. Those are not yet evidenced with metrics in this CV. Financial-services domain is preferred. | **A — apply with a sharply tailored AI CV if evaluation ownership can be substantiated.** |
+| [GE Vernova — Senior Product Manager, AI](https://gevernova.wd5.myworkdayjobs.com/vernova_externalsite/job/bengaluru/senior-product-manager---ai_r5058709-2) | Bengaluru; full-time; on-site; recently posted | 4/5 | AI portfolio across business processes, cross-business coordination and operational impact measured through Safety, Quality, Delivery and Cost. Strong bridge from supply-chain operations and enterprise workflows. | Needs quantified value from AI initiatives and strong business case / portfolio coordination evidence. Domain is energy/industrial operations. | **A — investigate and apply if still open.** |
+
+**India watchlist, not counted as verified live vacancies:** GSK's Staff AI Product Manager / Orchestration and Automation listings surfaced in search, but the direct job pages returned unavailable responses during verification. Recheck the employer career site before treating either as open. Aurigo's Senior PM, AI Platform listing was visible through LinkedIn but not independently verified on an employer page in this pass.
+
+### Europe / international — active roles worth prioritising
+
+| Employer / role | Location / arrangement | Fit | Why it matches | Main gap / work-authorisation caveat | Priority |
+|---|---|---:|---|---|---|
+| [Photoroom — Staff Product Manager, Agentic & AI Platform](https://jobs.ashbyhq.com/photoroom/9bf0b49f-b54c-40fb-90d4-b568b7482c64) | Paris, hybrid | 4.5/5 | AI gateway, platform primitives, MCP/agentic multi-step workflows, evaluation, safeguards, cost, observability and cross-team prioritisation. Strongest technical-product alignment. | Requires demonstrable platform/API or developer-facing product ownership and business outcomes. Sponsorship and relocation support are stated for France only. **User previously applied; treat as follow-up / application-quality review, not a fresh application.** | **A — follow up on existing application.** |
+| [n8n — Senior Product Manager (Enterprise)](https://jobs.ashbyhq.com/n8n/bcf96878-d41a-479d-b506-7753356077c4) | Remote across listed European countries | 4.5/5 | Enterprise automation, integration ecosystem, workflow orchestration and developer/builder experience. Strong alignment with WMS/YMS, enterprise workflow products and API/platform experience. | Need sharper proof of enterprise customer discovery, integration strategy and measurable enterprise adoption. n8n states visa sponsorship is available for Germany; other countries require existing work rights. English is the company language. | **A — prioritise.** |
+| [n8n — Senior Product Manager, AI Gateway](https://jobs.ashbyhq.com/n8n/473bcbae-3ad4-4611-8ca3-3499040e5f22) | Remote across listed European countries | 4/5 | AI gateway, LLM infrastructure, API integrations, developer platform and AI workflow reliability. Relevant to Prism architecture/model decisions and platform thinking. | Gateway/proxy ownership and production AI metrics are likely decisive gaps. Sponsorship is Germany only; elsewhere existing work rights are required. Published regional ranges vary from €89.7K to €132.4K (or £106.6K–£136.7K in the UK), depending on location. | **A/B — pursue if platform depth is framed honestly.** |
+| [n8n — Group Product Manager, AI Experience](https://jobs.ashbyhq.com/n8n/e59937c7-8c6b-4023-83df-7f755accf6f7/) | Remote across listed European countries | 3.5/5 | AI experience, agents, workflows, trust and multi-team product leadership. Current 17-person team and six-product portfolio offer relevant leadership context. | Group-level PM leadership, PM-of-PMs scope and AI product adoption/business outcomes are not yet clearly proven. Sponsorship is Germany only; other countries require existing work rights. Published regional compensation is location-specific and materially higher than many India roles. | **B — selective stretch.** |
+| [Mimica — Lead/Staff Product Manager, AI Automation](https://www.mimica.ai/careers) | Fully remote; UK, Europe or Americas within UTC-5 to UTC+3; deadline 13 Dec 2026 | 4/5 | Enterprise process intelligence and AI agents; founding product ownership, workflow automation, customer voice and end-to-end product lifecycle. Sharent founder experience plus enterprise workflow work is relevant. | Role asks for a founding PM of a successful product/company and deep RPA/process automation understanding. UK Skilled Worker sponsorship is reported by the listing source; verify directly with Mimica and confirm the employing entity/location before relying on it. Salary not published. | **A/B — fast-track if UK sponsorship is confirmed.** |
+| [Duvo — Founding Product Manager](https://jobs.ashbyhq.com/duvo/2ac82145-9890-4f82-a9cc-3478b9d88099) | EU/UK remote; monthly travel to Prague | 4.5/5 | Agentic automation platform for enterprise workflows across UIs and APIs; direct customer discovery, platform primitives, 0→1 ownership and technical product trade-offs. | Listing is explicitly EU/UK based and does not state visa sponsorship. It is not currently a realistic India-to-Europe sponsored route unless the employer confirms relocation/visa support. Published compensation €130K–€180K. | **B — only pursue after location eligibility is clarified.** |
+
+### Company-level target map
+
+- **Highest-priority employers:** n8n, Photoroom (existing application follow-up), Solifi, GE Vernova and Mimica.
+- **Selective stretch:** n8n Group PM AI Experience; pursue only with a stronger leadership narrative and evidence of multi-team strategy.
+- **Conditional / location constrained:** Duvo; excellent product match but no stated sponsorship and EU/UK residency requirement.
+- **Watchlist:** GSK, Aurigo and other enterprise AI teams in Bengaluru. Revalidate exact vacancy status before application.
+
+### Compensation and application filters
+
+- India target: prioritise roles whose total compensation can plausibly reach the user's ₹70–90 LPA-equivalent goal; none of the two verified India listings above publishes a salary, so do not assume they meet it.
+- Europe: published n8n and Duvo ranges are attractive against the target, but gross salary, equity, tax, cost of living and country-specific work rights must be compared before accepting.
+- Sponsorship is role- and location-specific. A company holding a sponsor licence or sponsoring one country does not mean it will sponsor every vacancy or every location.
+- WLB cannot be inferred from a job description. Validate through interview questions on on-call expectations, release cadence, team staffing, decision rights and working-hour overlap.
+
+### Next evidence needed to improve role fit
+
+1. A real Prism / AI feature evaluation example: evaluation set, acceptance criteria, quality review, failure modes, monitoring and any measured outcome.
+2. One customer/site discovery story showing the observed workflow, insight, roadmap decision and resulting outcome.
+3. One explicit portfolio trade-off: options considered, what was deprioritised, why, and what changed.
+4. Any commercial evidence available: revenue, expansion, cost reduction, retention, support deflection or customer adoption.
+5. A clearer account of how the 17-person team is organised, how APMs are coached, and what decisions are delegated versus retained.
+
+Until these are substantiated, target Senior / Lead AI Product and Enterprise Platform PM roles as the core market; apply selectively to Staff/Group roles rather than positioning every application at that level.

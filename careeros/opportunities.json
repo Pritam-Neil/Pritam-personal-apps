@@ -19,7 +19,8 @@
       "nextStep": "Priority A1 — tailor AI Product CV; verify vacancy is still open; prepare operational AI value and cross-business coordination examples.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong match: production AI, enterprise workflows/operations, cross-functional leadership, product roadmaps and KPIs; 10–15 years requested. Gaps: quantified AI business value, executive-facing portfolio decisions and explicit AI quality/evaluation metrics. Bengaluru office required. Employer posting says relocation assistance provided. Posting start date on official site: 11 Nov 2026."
+      "notes": "Strong match: production AI, enterprise workflows/operations, cross-functional leadership, product roadmaps and KPIs; 10–15 years requested. Gaps: quantified AI business value, executive-facing portfolio decisions and explicit AI quality/evaluation metrics. Bengaluru office required. Employer posting says relocation assistance provided. Posting start date on official site: 11 Nov 2026.",
+      "expectedSalaryInr": "₹70–80 LPA (quote ₹78 LPA fixed; negotiate total separately)"
     },
     {
       "id": "seed-camunda-core",
@@ -38,7 +39,8 @@
       "nextStep": "Priority A1 — tailor Platform CV; ask recruiter to confirm India hiring and work-authorisation route; prepare platform strategy, customer discovery and distributed-systems examples.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Correction: the actual Ashby posting at this URL is Senior Product Manager - Core Platform, not Distributed Agentic Platform. Domain match: enterprise workflow orchestration, technical SaaS, platform roadmap, customer feedback and governance. Gap: role specifically values distributed systems, cloud-native architecture, scalability, reliability and event-driven systems. The posting says fully remote/global and candidates elsewhere may be hired via Remote.com; it does not explicitly promise visa sponsorship. Date posted not disclosed by employer."
+      "notes": "Correction: the actual Ashby posting at this URL is Senior Product Manager - Core Platform, not Distributed Agentic Platform. Domain match: enterprise workflow orchestration, technical SaaS, platform roadmap, customer feedback and governance. Gap: role specifically values distributed systems, cloud-native architecture, scalability, reliability and event-driven systems. The posting says fully remote/global and candidates elsewhere may be hired via Remote.com; it does not explicitly promise visa sponsorship. Date posted not disclosed by employer.",
+      "expectedSalaryInr": "₹75–90 LPA equivalent (quote ₹85 LPA base-equivalent; confirm India payroll band)"
     },
     {
       "id": "seed-solifi-ai",
@@ -57,7 +59,8 @@
       "nextStep": "Priority A2 — tailor AI Product CV; substantiate personal ownership of evaluation, test cases, monitoring and production failure analysis.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong match: B2B enterprise AI, production deployment, RAG/grounding, model selection, orchestration and workflow complexity. Critical gap: explicitly expects ownership of evaluation datasets/golden sets, automated and human evaluation, monitoring/observability and measurable customer outcomes; do not claim unless evidenced. Master's is preferred, not stated mandatory. Listing says applications close 7 Apr 2027. Posting date not disclosed."
+      "notes": "Strong match: B2B enterprise AI, production deployment, RAG/grounding, model selection, orchestration and workflow complexity. Critical gap: explicitly expects ownership of evaluation datasets/golden sets, automated and human evaluation, monitoring/observability and measurable customer outcomes; do not claim unless evidenced. Master's is preferred, not stated mandatory. Listing says applications close 7 Apr 2027. Posting date not disclosed.",
+      "expectedSalaryInr": "₹65–75 LPA (quote ₹72 LPA fixed)"
     },
     {
       "id": "seed-firstwork-pm",
@@ -76,7 +79,8 @@
       "nextStep": "Priority A2 — tailor AI Product CV; prepare product-line ownership, agent execution/human handoffs, evaluation and unit-economics evidence.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Updated to the more senior official Ashby listing, which explicitly hires in India, UK and US. Strong fit: agentic frontline hiring workflows, enterprise deployment, API scale and usage-based unit economics. Validate experience with evaluation frameworks, measurable AI quality and direct ownership of a product line. Posting date not disclosed; indexed around 2 weeks ago."
+      "notes": "Updated to the more senior official Ashby listing, which explicitly hires in India, UK and US. Strong fit: agentic frontline hiring workflows, enterprise deployment, API scale and usage-based unit economics. Validate experience with evaluation frameworks, measurable AI quality and direct ownership of a product line. Posting date not disclosed; indexed around 2 weeks ago.",
+      "expectedSalaryInr": "₹70–85 LPA (quote ₹80 LPA base)"
     },
     {
       "id": "seed-n8n-gpm",
@@ -95,7 +99,8 @@
       "nextStep": "Priority B1 — stretch application; explore Germany relocation sponsorship; highlight leadership of 5 APMs and QA-to-APM mentoring.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Match: AI agents/workflows, enterprise automation, team leadership and technical fluency. Stretch: group-level strategy across AI Experience, PM leadership, AI trust/evaluation and broad organisational influence. Remote hiring countries are European only. Employer explicitly says it can sponsor visas to Germany; other countries require existing work rights. Salary varies by country. Posted 27 Nov 2026."
+      "notes": "Match: AI agents/workflows, enterprise automation, team leadership and technical fluency. Stretch: group-level strategy across AI Experience, PM leadership, AI trust/evaluation and broad organisational influence. Remote hiring countries are European only. Employer explicitly says it can sponsor visas to Germany; other countries require existing work rights. Salary varies by country. Posted 27 Nov 2026.",
+      "expectedSalaryInr": "₹1.0–1.3 Cr annual gross equivalent (country-specific; ask for local EUR base)"
     },
     {
       "id": "seed-wrike-ai-platform",
@@ -114,7 +119,8 @@
       "nextStep": "Priority B2 — ask recruiter whether India-based employment or relocation sponsorship is possible before investing in a full application.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong subject fit: MCP, Skills, GraphQL, agent-facing platform, developer experience, permissions, reliability, governance and customer workflows. Gap: direct MCP/Skills ownership is not yet evidenced; demonstrate adjacent API/platform and agent work without overstating. Vacancy explicitly says remote across the EU, with preference for Prague/Cyprus. Sponsorship not stated. Date posted not disclosed."
+      "notes": "Strong subject fit: MCP, Skills, GraphQL, agent-facing platform, developer experience, permissions, reliability, governance and customer workflows. Gap: direct MCP/Skills ownership is not yet evidenced; demonstrate adjacent API/platform and agent work without overstating. Vacancy explicitly says remote across the EU, with preference for Prague/Cyprus. Sponsorship not stated. Date posted not disclosed.",
+      "expectedSalaryInr": "₹80–95 LPA equivalent (quote ₹90 LPA; contingent on India hiring/relocation)"
     },
     {
       "id": "seed-grab-ai-enablement",
@@ -133,7 +139,8 @@
       "nextStep": "Priority B3 — selective stretch; confirm Singapore work-pass sponsorship; prepare commercial translation and VP-level influence examples.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Match: 8+ years PM/founder, AI/data/platform experience, forward-deployed operating style and AI adoption. Stretch: principal-level autonomy, frontier AI research partnership, senior stakeholder influence, business cases/funding and commercial outcomes are central. Location Singapore. Employer posting does not state visa sponsorship. Date posted not disclosed."
+      "notes": "Match: 8+ years PM/founder, AI/data/platform experience, forward-deployed operating style and AI adoption. Stretch: principal-level autonomy, frontier AI research partnership, senior stakeholder influence, business cases/funding and commercial outcomes are central. Location Singapore. Employer posting does not state visa sponsorship. Date posted not disclosed.",
+      "expectedSalaryInr": "₹85 LPA–₹1.1 Cr equivalent (quote ₹1 Cr; Singapore package and tax basis to confirm)"
     },
     {
       "id": "seed-equinix-convai",
@@ -152,7 +159,8 @@
       "nextStep": "Priority C — recruiter check first: confirm degree flexibility before preparing an application; then tailor AI Product CV.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong match: production AI assistant, RAG/model selection, agent orchestration, tool calling, enterprise platform and cross-functional leadership. Major eligibility risk: posting lists Master's/doctorate in a technical discipline; your stated highest qualification is bachelor's. Also asks for deep conversational AI observability, evaluation and responsible-AI governance. Bengaluru hybrid. Date posted not disclosed."
+      "notes": "Strong match: production AI assistant, RAG/model selection, agent orchestration, tool calling, enterprise platform and cross-functional leadership. Major eligibility risk: posting lists Master's/doctorate in a technical discipline; your stated highest qualification is bachelor's. Also asks for deep conversational AI observability, evaluation and responsible-AI governance. Bengaluru hybrid. Date posted not disclosed.",
+      "expectedSalaryInr": "₹75–90 LPA (quote ₹85 LPA fixed; degree eligibility first)"
     },
     {
       "id": "seed-indus-principal-ai",
@@ -171,7 +179,8 @@
       "nextStep": "Priority A1 — apply after tailoring; recruiter recently active. Emphasise 0→1 AI products, B2B SaaS, enterprise operations, founder experience and team leadership.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Very strong match: asks 10–12+ years, Principal/Staff/Lead PM experience, AI-powered B2B SaaS, LLM/RAG/agentic workflows, customer discovery, adoption and business impact. Your 10 years, production AI, Stackbox enterprise platform work, YMS/WMS delivery and Sharent founding experience align well. Need quantified business outcomes and AI quality evidence. Wellfound lists ₹80L–₹1Cr, India remote, recruiter recently active, visa sponsorship not available. Posted one week ago relative to 1 Dec 2026; approximate date only."
+      "notes": "Very strong match: asks 10–12+ years, Principal/Staff/Lead PM experience, AI-powered B2B SaaS, LLM/RAG/agentic workflows, customer discovery, adoption and business impact. Your 10 years, production AI, Stackbox enterprise platform work, YMS/WMS delivery and Sharent founding experience align well. Need quantified business outcomes and AI quality evidence. Wellfound lists ₹80L–₹1Cr, India remote, recruiter recently active, visa sponsorship not available. Posted one week ago relative to 1 Dec 2026; approximate date only.",
+      "expectedSalaryInr": ""
     },
     {
       "id": "seed-daloopa-senior-ai",
@@ -190,7 +199,8 @@
       "nextStep": "Priority A1 — apply after evidence review; prepare examples of RAG/LLM quality, benchmarking, human-in-the-loop operations, platform reliability and production scale.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong match: 8+ years PM, 3+ years AI/ML or workflow tooling, owns AI extraction platform, experimentation, benchmarking, guardrails, quality checks and human-in-the-loop workflows. Very relevant to Prism and enterprise AI execution. Key gap: role asks direct experience with experimentation frameworks, benchmark evaluations, feedback loops and 1K+ DAU/transactions/day production AI; establish what you personally owned. Financial domain is a plus, not essential. Wellfound lists India remote and no visa sponsorship. Posted one month ago relative to 1 Dec 2026; approximate date."
+      "notes": "Strong match: 8+ years PM, 3+ years AI/ML or workflow tooling, owns AI extraction platform, experimentation, benchmarking, guardrails, quality checks and human-in-the-loop workflows. Very relevant to Prism and enterprise AI execution. Key gap: role asks direct experience with experimentation frameworks, benchmark evaluations, feedback loops and 1K+ DAU/transactions/day production AI; establish what you personally owned. Financial domain is a plus, not essential. Wellfound lists India remote and no visa sponsorship. Posted one month ago relative to 1 Dec 2026; approximate date.",
+      "expectedSalaryInr": ""
     },
     {
       "id": "seed-isomorph-horizontal",
@@ -209,7 +219,8 @@
       "nextStep": "Priority A1 — founder-led outreach; tailor Platform CV and prepare product-led infrastructure, AI-built apps, enterprise trust/governance and customer co-creation examples.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Excellent founder/product/platform match. Own core enterprise platform and builder journey, IT/admin governance, security, app lifecycle and turning hands-on customer work into product. Wants PM/founder/product-minded engineer on developer, infrastructure or B2B platform; hands-on AI tools and enterprise trust. Your Sharent founding experience, Stackbox platform products, Sentinel access governance, API experience and hands-on AI building align. Small 1–10 person team; high ambiguity and likely intense ownership, assess WLB and compensation carefully. Wellfound says Bengaluru in-office, visa sponsorship not available, recruiter recently active. Posted 2 weeks ago (approx date)."
+      "notes": "Excellent founder/product/platform match. Own core enterprise platform and builder journey, IT/admin governance, security, app lifecycle and turning hands-on customer work into product. Wants PM/founder/product-minded engineer on developer, infrastructure or B2B platform; hands-on AI tools and enterprise trust. Your Sharent founding experience, Stackbox platform products, Sentinel access governance, API experience and hands-on AI building align. Small 1–10 person team; high ambiguity and likely intense ownership, assess WLB and compensation carefully. Wellfound says Bengaluru in-office, visa sponsorship not available, recruiter recently active. Posted 2 weeks ago (approx date).",
+      "expectedSalaryInr": ""
     },
     {
       "id": "seed-certifyos-data",
@@ -228,7 +239,88 @@
       "nextStep": "Priority B2 — inspect full job requirements; assess data platform and healthcare-domain expectations before applying.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Bengaluru remote role on API-first provider data infrastructure, automation, licensing, credentialing and network monitoring. Good overlap with enterprise platform, integrations, data workflows and operational automation; healthcare/provider-data domain and data-product depth may be gaps. Search result was indexed recently, but employer posting date not disclosed. Verify live status and seniority requirements."
+      "notes": "Bengaluru remote role on API-first provider data infrastructure, automation, licensing, credentialing and network monitoring. Good overlap with enterprise platform, integrations, data workflows and operational automation; healthcare/provider-data domain and data-product depth may be gaps. Search result was indexed recently, but employer posting date not disclosed. Verify live status and seniority requirements.",
+      "expectedSalaryInr": ""
+    },
+    {
+      "id": "seed-indus-principal-ai",
+      "company": "Ind-US Target",
+      "role": "Principal Product Manager - AI Products",
+      "location": "Remote — India only",
+      "url": "https://wellfound.com/jobs/5105694-principal-product-manager-ai-products",
+      "datePosted": "24 Nov 2026 (posted 1 week ago)",
+      "visaSponsorship": "N/A — remote India role; listing says visa sponsorship not available",
+      "stage": "Saved",
+      "salary": "₹80 LPA–₹1 Cr listed",
+      "expectedSalaryInr": "₹90 LPA–₹1 Cr (listed band ₹80L–₹1Cr; quote ₹95L)",
+      "workMode": "Remote",
+      "fit": 88,
+      "recommendedCv": "AI Product CV",
+      "cvUrl": "https://pritam-neil.github.io/Pritam-personal-apps/cv/ai-product/",
+      "nextStep": "Priority A1 — apply; tailor for Principal-level AI product strategy, measurable business outcomes and end-to-end lifecycle leadership.",
+      "followUp": "",
+      "appliedAt": "",
+      "notes": "Very strong seniority and domain match: 10 years' experience requested, remote India, AI product strategy, workflow automation, customer engagement and adoption. Listing states ₹80L–₹1Cr and no visa sponsorship. Validate employer identity, role scope, team size, fixed/variable split and interview process before sharing sensitive data."
+    },
+    {
+      "id": "seed-deltek-ai-pm",
+      "company": "Deltek",
+      "role": "AI Product Manager (11310BR)",
+      "location": "India-Bangalore — remote",
+      "url": "https://careers.deltek.com/job/24053936/ai-product-manager-remote/",
+      "datePosted": "26 Oct 2026",
+      "visaSponsorship": "N/A — India remote role",
+      "stage": "Saved",
+      "salary": "Not disclosed by employer",
+      "expectedSalaryInr": "₹65–75 LPA (quote ₹72 LPA; role scope may be lower-level, negotiate based on 10 years)",
+      "workMode": "Remote",
+      "fit": 83,
+      "recommendedCv": "AI Product CV",
+      "cvUrl": "https://pritam-neil.github.io/Pritam-personal-apps/cv/ai-product/",
+      "nextStep": "Priority A2 — apply selectively; position senior ownership but check level and compensation; foreground AI product KPIs, human-in-loop and evaluation approach.",
+      "followUp": "",
+      "appliedAt": "",
+      "notes": "Official listing: Bangalore remote, posted 26 Oct 2026. Own AI products, roadmap, discovery, KPIs, quality criteria for grounding/accuracy/traceability, human-in-loop governance, model monitoring and adoption. Bachelor's accepted; 3+ years PM and 1+ AI/ML. Strong skill match, but title/level may undershoot target. Glassdoor ₹5–6L figure is an implausible estimate, not employer-provided; do not rely on it."
+    },
+    {
+      "id": "seed-bidgely-platform",
+      "company": "Bidgely",
+      "role": "Senior Product Manager - UtilityAI Pro Platform",
+      "location": "India — remote; US-hours overlap",
+      "url": "https://jobs.ashbyhq.com/bidgely-inc/4b1a4797-fceb-428e-95d2-9926d7bd4c06/",
+      "datePosted": "Not disclosed (indexed 3 days ago)",
+      "visaSponsorship": "N/A — India remote role",
+      "stage": "Saved",
+      "salary": "₹32–56 LPA estimated by third-party listing; not employer-confirmed",
+      "expectedSalaryInr": "₹65–75 LPA (quote ₹72 LPA; verify budget because third-party estimate is lower)",
+      "workMode": "Remote",
+      "fit": 86,
+      "recommendedCv": "Enterprise & Product Leadership CV",
+      "cvUrl": "https://pritam-neil.github.io/Pritam-personal-apps/cv/platform/",
+      "nextStep": "Priority A2 — apply if compensation band can stretch; tailor platform CV to APIs, data contracts, AI model services, agentic workflows and platform adoption.",
+      "followUp": "",
+      "appliedAt": "",
+      "notes": "Strong platform/AI SaaS match: UtilityAI data layer, ingestion, canonical data models, platform APIs, model services, deployment and agentic workflows. India remote, regular US-hours overlap. Third-party estimate ₹32–56L is not official. Check actual level, team and budget before investing heavily."
+    },
+    {
+      "id": "seed-certifyos-data",
+      "company": "CertifyOS",
+      "role": "Senior Product Manager, Data",
+      "location": "Bengaluru, India — remote",
+      "url": "https://jobs.ashbyhq.com/certifyos/5dd98d4a-8885-4ff4-869a-fb16cd91a01c",
+      "datePosted": "Approx. 24 Nov 2026 (listed 6 days ago by aggregator)",
+      "visaSponsorship": "N/A — India remote role",
+      "stage": "Saved",
+      "salary": "₹40–70 LPA shown by third-party aggregators; employer has not disclosed",
+      "expectedSalaryInr": "₹65–75 LPA (quote ₹72 LPA; likely stretch vs typical ₹33–48L aggregator estimate)",
+      "workMode": "Remote",
+      "fit": 73,
+      "recommendedCv": "Enterprise & Product Leadership CV",
+      "cvUrl": "https://pritam-neil.github.io/Pritam-personal-apps/cv/platform/",
+      "nextStep": "Priority B — verify salary band and SQL/data platform expectations; apply only if level and compensation align.",
+      "followUp": "",
+      "appliedAt": "",
+      "notes": "Strong API/platform and operational workflow fit, but role asks 5–8 years and hands-on data product experience, SQL, data matching, provider data and pipeline quality. This may be a down-level and below target pay. Salary estimates differ by aggregator and are not employer-confirmed."
     }
   ]
 }

@@ -309,6 +309,10 @@ jobs:
               pageSize: getComputedStyle(document.querySelector('body')).webkitPrintColorAdjust
             }));
             if (printRules.job !== 'avoid' || printRules.sidebox !== 'avoid') throw new Error('CV print pagination must keep experience and sidebar blocks intact');
+            const masterPdf = await page.pdf({ format: 'A4', printBackground: true });
+            const masterPages = (masterPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
+            if (masterPages < 1 || masterPages > 3) throw new Error('Master CV PDF page count is outside the expected 1–3 page range: ' + masterPages);
+            console.log('Master CV A4 PDF pages: ' + masterPages);
             await page.emulateMedia({ media: 'screen' });
             for (const target of ['../experience/','../agentlab/','../careeros/','../wealthpilot/','../ridepack/','../jarvis/','../games/']) {
               if (await page.locator('a[href="' + target + '"]').count() < 1) throw new Error('CV project link missing: ' + target);

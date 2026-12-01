@@ -7,6 +7,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Define the improvement programme and keep this file as the source of truth.
 - [x] Stabilise CI and confirm all browser jobs pass on the latest commit.
 - [x] Confirm the latest GitHub Pages deployment completed successfully.
+- [x] Field research visibility and contrast: redesigned the Bru-Reang study feature for the light editorial theme and added desktop/mobile browser assertions; deployment and all four suites passed on `9b8d0008`.
 - [ ] Inspect the deployed CV, homepage and app pages in a live browser, including visual polish, responsive behaviour and cross-page navigation. GitHub Pages deployment is green; direct page inspection through the available web preview is currently inaccessible, so this remains open.
 - [x] **Hiring-manager and HR review (India + Europe):** first detailed evidence-led audit completed and documented in `HIRING_AUDIT.md`. Test the first 10–30 seconds, clarity of positioning, credibility, seniority signals, relevance to Senior/Staff/Principal/Group PM and AI/Agentic Product roles, evidence and outcomes, career narrative, differentiation, readability and length. Ask explicitly: “Would I want to speak with this person, and why?” Identify friction, doubts, missing proof and reasons to reject; prioritise changes by impact. Check Indian-market expectations as well as European hiring norms, English-first roles, international readability and relocation/sponsorship context without making unsupported assumptions. Deliver a blunt findings report and then implement the highest-value improvements.
 - [x] Audit the screenshot pipeline: deployment captures real app screenshots for six featured builds, and the homepage references those image assets.
@@ -64,3 +65,8 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [ ] Review each variant against a specific live job description before submitting; role fit and sponsorship must be checked per vacancy.
 
 - [x] Add a five-stage career timeline showing Economics → public digital delivery → entrepreneurship → consumer product → enterprise SaaS & AI, with direct links into the relevant case studies.
+
+
+## CV print validation follow-up
+
+- Added real Chromium A4 PDF generation and page-count diagnostics for the master CV and all three role-focused variants. The browser suite checks that each PDF is generated and stays within a 1–3 page sanity range; inspect reported counts before deciding whether any CV needs compression.

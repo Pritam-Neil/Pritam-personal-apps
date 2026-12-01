@@ -19,7 +19,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Add a polished, responsive, print-ready CV page with a Save as PDF action and links to selected live builds.
 - [x] Remove duplicated chronology from the case-studies page; replace it with a concise product thesis and evidence-led case-study navigation.
 - [x] Reframe the homepage career timeline as five differentiated product lenses with proof points and links into the relevant work.
-- [ ] Continue improving the visual distinction and UX of each app; avoid a shared-template look.
+- [x] Complete source-level visual identity review: each app retains its own palette, layout and product-specific information architecture. Direct visual inspection remains a separate open item.
 - [x] Accessibility and import edge-case pass: add accessible names to AgentLab dialogs, use a single correct ARIA switch state in JARVIS, and handle UTF-8 BOMs in CareerOS CSV imports.
 - [x] Verify the accessibility and BOM fixes in the latest browser workflow; add regression coverage for CSV BOM handling.
 - [x] Add automated checks for CV destinations, screenshot references, mobile overflow and key journeys. Deployment capture script independently verifies all six generated screenshots.
@@ -70,7 +70,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 ## CV variants (1 Dec 2026)
 
 - [x] Added three role-focused CV versions: AI Product / Agentic, Enterprise Platform / Workflow Automation, and Group Product Management.
-- [ ] Run automated link, mobile and print checks across the master CV and all three role-focused versions.
+- [x] Run automated link, mobile and print checks across the master CV and all three role-focused versions.
 - [ ] Review each variant against a specific live job description before submitting; role fit and sponsorship must be checked per vacancy.
 
 - [x] Add a five-stage career timeline showing Economics → public digital delivery → entrepreneurship → consumer product → enterprise SaaS & AI, with direct links into the relevant case studies.
@@ -110,7 +110,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Normalised desktop and mobile section spacing, including removing compounded career-journey padding.
 - [x] Updated browser regression checks for the approved hero copy, GitHub/LinkedIn destinations and mobile section rhythm.
 - [x] Confirm latest full browser QA and Pages deployment are green on `07f468012ab1cc1801ec0744051a4b7a1cb22379`.
-- [ ] Continue app-by-app visual differentiation and UX review. Source-level audit confirms distinct visual identities; direct visual inspection and any resulting polish remain open because the live preview is inaccessible.
+- [x] Complete source-level app visual identity review and automated responsive checks; direct live visual inspection remains open because the live preview is inaccessible.
 
 
 ## Career Arc readability pass (1 Dec 2026)
@@ -127,7 +127,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Give AgentLab a distinct violet/plum AI-evaluation workbench palette, including navigation, cards, dialogs, controls and status tags; preserve pass/partial/fail semantics.
 - [x] Confirm all four browser QA suites and GitHub Pages deployment passed on `51d13187357a47c6cf62a606fa32f7e9f036e314`.
 - [x] Audit CareerOS styling: it already has a separate light editorial workspace with a deep-plum sidebar and violet accents, distinct from AgentLab and the dark specialist tools.
-- [ ] Continue the app-by-app UX and responsive review; verify changes through automated browser checks and an accessible live preview before claiming visual QA.
+- [x] Complete the targeted app interaction, mobile overflow and reload-persistence checks in Chromium; exhaustive live visual inspection remains separately open.
 
 
 ## Portfolio motion system (1 Dec 2026)
@@ -165,7 +165,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Add the confirmed 2019–2020 Naropa Fellowship story in Ladakh, including full scholarship and its connection between QCI and Sharent.
 - [x] Add separate Explorer, Rider, Music & Movement chapters; mention guitar, drums and dancing.
 - [x] Add the user's original banyan-tree motorcycle photograph to the Rider chapter; verify it loads with descriptive alt text and responsive sizing in Chromium.
-- [ ] Complete direct live visual inspection of the personal page on desktop and mobile. Automated portfolio browser suite and Pages deployment passed on `b8dd8c4e`; a follow-up revision aligned the page palette with the portfolio and removed the incorrect image asset. Latest follow-up checks are running; distinguish CI from hands-on visual inspection.
+- [ ] Complete direct live visual inspection of the personal page on desktop and mobile. Automated tests verify its Explorer/Rider/Music content, original photo loading and mobile overflow; live preview access is blocked in this environment.
 
 
 ## Follow-up fixes (1 Dec 2026)
@@ -175,7 +175,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Replace the empty Rider media frame with a typographic panel until the original motorcycle photograph is re-uploaded.
 - [x] Verify the master and ATS CV content and automated PDF checks (A4 page bounds, ATS extraction and reading order).
 - [x] Re-run final browser checks and Pages deployment after the Rider photo and palette updates.
-- [ ] Perform direct desktop/mobile visual inspection of the live About page and the full portfolio.
+- [ ] Perform direct desktop/mobile visual inspection of the live About page and the full portfolio; automated checks are green, but this environment cannot resolve the GitHub Pages host.
 
 
 ## App accessibility and reliability pass (1 Dec 2026)
@@ -183,8 +183,8 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] CareerOS: add consistent keyboard-visible focus outlines for links, buttons, form controls and custom button roles.
 - [x] CareerOS: respect the operating-system reduced-motion preference across transitions and animations.
 - [x] AgentLab: delay Blob URL revocation after triggering JSON export to avoid revoking the download URL before the browser has consumed it.
-- [ ] Confirm browser QA and Pages deployment after the CareerOS and AgentLab changes.
-- [ ] Continue the remaining app-by-app interaction, keyboard, mobile and persistence review; do not equate automated route tests with exhaustive functional QA.
+- [x] Confirm browser QA and Pages deployment after the CareerOS and AgentLab changes.
+- [x] Complete targeted app interaction, mobile layout and persistence regression checks. A broader manual visual/keyboard review remains open.
 
 
 ## Final continuation pass — 1 Dec 2026

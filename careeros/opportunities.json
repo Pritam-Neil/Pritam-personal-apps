@@ -106,7 +106,7 @@
       "id": "seed-wrike-ai-platform",
       "company": "Wrike",
       "role": "Senior Product Manager, AI Platform & Ecosystem",
-      "location": "Remote — European Union only; preference Prague/Cyprus",
+      "location": "Czech Republic — remote",
       "url": "https://job-boards.greenhouse.io/wrike/jobs/4745849005",
       "datePosted": "Not disclosed",
       "visaSponsorship": "Not stated. Vacancy is EU-remote; assume existing EU work authorisation is required unless recruiter confirms sponsorship.",
@@ -119,7 +119,7 @@
       "nextStep": "Priority B2 — ask recruiter whether India-based employment or relocation sponsorship is possible before investing in a full application.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong subject fit: MCP, Skills, GraphQL, agent-facing platform, developer experience, permissions, reliability, governance and customer workflows. Gap: direct MCP/Skills ownership is not yet evidenced; demonstrate adjacent API/platform and agent work without overstating. Vacancy explicitly says remote across the EU, with preference for Prague/Cyprus. Sponsorship not stated. Date posted not disclosed.",
+      "notes": "Official Greenhouse posting confirms the title Senior Product Manager, AI Platform & Ecosystem and specifies Czech Republic — Remote (not EU-wide remote). Owns MCP, Skills, GraphQL, agent-facing platform strategy, ecosystem quality and developer experience. Strong platform/agent fit. Gap: direct MCP/Skills ownership is not yet evidenced; demonstrate adjacent API/platform and agent work without overstating. Work authorisation/visa sponsorship is not stated; confirm eligibility for Czech Republic before applying.",
       "expectedSalaryInr": "₹80–95 LPA equivalent (quote ₹90 LPA; contingent on India hiring/relocation)"
     },
     {
@@ -227,7 +227,7 @@
       "company": "CertifyOS",
       "role": "Senior Product Manager, Data",
       "location": "Bengaluru, India — remote",
-      "url": "https://jobs.ashbyhq.com/certifyos/5dd98d4a-8885-4ff4-869a-fb16cd91a01c",
+      "url": "https://jobs.ashbyhq.com/certifyos/5dd98d4a-8885-4ff4-869a-fb16cd91a01c/",
       "datePosted": "Approx. 24 Nov 2026 (listed 6 days ago by aggregator)",
       "visaSponsorship": "N/A — India remote role",
       "stage": "Saved",
@@ -240,7 +240,7 @@
       "nextStep": "Priority B — verify salary band and SQL/data platform expectations; apply only if level and compensation align.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong API/platform and operational workflow fit, but role asks 5–8 years and hands-on data product experience, SQL, data matching, provider data and pipeline quality. This may be a down-level and below target pay. Salary estimates differ by aggregator and are not employer-confirmed."
+      "notes": "Official Ashby listing confirms Senior Product Manager, Data; Bengaluru, India; remote. The detailed description calls it a Senior Technical Product Manager role owning provider-data sourcing, routing, entity matching/MDM, pipeline quality, observability and AI-native operational workflows. Requirements include 5–8 years overall experience, at least 3 years technical PM experience with data/backend products, strong SQL/data literacy, and hands-on ingestion/scraping or entity resolution. This is a data-platform role, not an AI PM role; likely down-level vs target scope. Healthcare/provider-data experience is a plus. Employer salary not disclosed."
     },
     {
       "id": "seed-deltek-ai-pm",
@@ -266,8 +266,8 @@
       "id": "seed-bidgely-platform",
       "company": "Bidgely",
       "role": "Senior Product Manager - UtilityAI Pro Platform",
-      "location": "India — remote; US-hours overlap",
-      "url": "https://jobs.ashbyhq.com/bidgely-inc/4b1a4797-fceb-428e-95d2-9926d7bd4c06/",
+      "location": "India — remote; regular US-hours overlap",
+      "url": "https://in.indeed.com/viewjob?jk=eb8d3808eac2b562",
       "datePosted": "Not disclosed (indexed 3 days ago)",
       "visaSponsorship": "N/A — India remote role",
       "stage": "Saved",
@@ -280,7 +280,7 @@
       "nextStep": "Priority A2 — apply if compensation band can stretch; tailor platform CV to APIs, data contracts, AI model services, agentic workflows and platform adoption.",
       "followUp": "",
       "appliedAt": "",
-      "notes": "Strong platform/AI SaaS match: UtilityAI data layer, ingestion, canonical data models, platform APIs, model services, deployment and agentic workflows. India remote, regular US-hours overlap. Third-party estimate ₹32–56L is not official. Check actual level, team and budget before investing heavily."
+      "notes": "The saved Ashby URL was incorrect: it resolves to Senior Product Manager-CX, not this role. The matching UtilityAI Pro Platform vacancy is currently indexed on Indeed as a Bidgely Senior Product Manager role, India remote with regular US-hours overlap. Owns the shared utility data foundation, ingestion/canonical data model, model services, platform APIs and data contracts for downstream applications and agents. Strong platform/data/AI fit; domain gap in energy utilities and smart-meter data. Apply only after confirming the official Bidgely application route with the recruiter; Indeed is the currently verified listing, not an employer-hosted URL."
     },
     {
       "id": "seed-multiplier-principal-ai",

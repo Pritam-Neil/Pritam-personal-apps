@@ -79,3 +79,13 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Expand automated ATS validation to check contact details, employer/title/date hierarchy, extracted dates, keywords, and PDF reading order.
 - [x] Extend A4 PDF pagination checks to all three role-focused CV variants; keep all versions at 1–3 pages and review extracted content before claiming ATS readiness.
 - [ ] Review all generated PDFs and the live homepage visually after CI and deployment complete.
+
+
+## Landing-page refinement (1 Dec 2026)
+
+- [x] Corrected hero copy to the approved wording: “Hi, I’m Pritam.” / “I build AI-enabled workflows” / “that make complex work feel simple.”
+- [x] Confirmed hero GitHub link points directly to `Pritam-Neil/Pritam-personal-apps`; LinkedIn is linked beside it.
+- [x] Normalised desktop and mobile section spacing, including removing compounded career-journey padding.
+- [x] Updated browser regression checks for the approved hero copy, GitHub/LinkedIn destinations and mobile section rhythm.
+- [ ] Confirm the latest full browser QA and Pages deployment are green after these changes.
+- [ ] Continue app-by-app visual differentiation and UX review; live visual inspection remains open where preview access is unavailable.

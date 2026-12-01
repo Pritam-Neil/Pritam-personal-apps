@@ -295,7 +295,11 @@ jobs:
             console.log('WealthPilot storage before reload:', wealthBeforeReload);
             await page.reload();
             const wealthAfterReload = await page.evaluate(() => localStorage.getItem('wealthpilot-v1'));
-            console.log('WealthPilot storage after reload:', wealthAfterReload, 'rendered count:', await page.locator('#count').innerText());
+            const wealthDebug = await page.evaluate(() => {
+              const data = JSON.parse(localStorage.getItem('wealthpilot-v1') || '[]');
+              return { origin: location.origin, title: document.title, count: document.querySelector('#count')?.textContent, item: data[0], valid: Array.isArray(data) && data.every(v => v && typeof v.name === 'string' && ['Equity','Debt','Gold','International','Cash','Other'].includes(v.asset)), scriptLoaded: [...document.scripts].some(s => s.textContent.includes("const KEY='wealthpilot-v1'")) };
+            });
+            console.log('WealthPilot storage after reload:', wealthAfterReload, 'debug:', JSON.stringify(wealthDebug), 'page errors:', JSON.stringify(errors));
             if (await page.locator('#count').innerText() !== '1') throw new Error('WealthPilot holding did not persist after reload');
             if (!(await page.locator('#value').innerText()).includes('12,000')) throw new Error('WealthPilot portfolio value did not persist after reload');
             await mobile('WealthPilot');

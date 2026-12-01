@@ -211,12 +211,26 @@ jobs:
           node <<'NODE'
           const { chromium } = require('playwright');
           const path = require('node:path');
+          const fs = require('node:fs');
+          const http = require('node:http');
           (async () => {
+            const root = process.cwd();
+            const server = http.createServer((req, res) => {
+              const pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname);
+              const file = path.resolve(root, '.' + pathname);
+              if (!file.startsWith(root + path.sep)) { res.writeHead(403); res.end(); return; }
+              fs.readFile(file, (error, data) => {
+                if (error) { res.writeHead(404); res.end('Not found'); return; }
+                const type = file.endsWith('.css') ? 'text/css' : file.endsWith('.js') ? 'text/javascript' : 'text/html';
+                res.writeHead(200, { 'content-type': type + '; charset=utf-8' }); res.end(data);
+              });
+            });
+            await new Promise(resolve => server.listen(4175, '127.0.0.1', resolve));
             const browser = await chromium.launch({ headless: true });
             const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
             const errors = [];
             page.on('pageerror', error => errors.push(page.url() + ': ' + error.message));
-            const open = async file => page.goto('file://' + path.resolve(file));
+            const open = async file => page.goto('http://127.0.0.1:4175/' + file);
             const mobile = async name => {
               if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error(name + ' mobile layout overflows');
             };
@@ -284,7 +298,8 @@ jobs:
 
             if (errors.length) throw new Error(errors.join('\\n'));
             await browser.close();
-            console.log('AgentLab, Ridepack, JARVIS and WealthPilot workflows passed.');
+            await new Promise(resolve => server.close(resolve));
+            console.log('AgentLab, Ridepack, JARVIS and WealthPilot workflows passed, including same-origin persistence after reload.');
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 

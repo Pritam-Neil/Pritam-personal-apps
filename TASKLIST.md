@@ -71,3 +71,11 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 
 - Added real Chromium A4 PDF generation and page-count diagnostics for the master CV and all three role-focused variants. Master CV generated as 2 A4 pages.\n- Added a separate single-column ATS-friendly CV at `site/cv/ats/`, linked from the master and role-specific CV pages.\n- ATS PDF parser/read-order checks using `pdftotext` are being added; do not mark ATS compatibility complete until the CI extraction test passes.\n- Expanded `HIRING_AUDIT.md` into an actionable India + Europe employer/vacancy audit with role-fit scores, evidence gaps, salary where published, location constraints and sponsorship caveats. Revalidate live vacancies before applying.
 \n\n## ATS and employer audit follow-through (1 Dec 2026)\n\n- [x] Create a single-column ATS-friendly CV edition with conventional sections and plain-text skills, separate from the designed CV.\n- [ ] Validate ATS PDF extraction, reading order, contact details, employer/date hierarchy, key skills and role keywords using `pdftotext`.\n- [x] Add ATS CV links from the master and role-focused CV pages.\n- [x] Expand India + international employer audit with live roles, fit scores, application priority, work-authorisation/sponsorship caveats and evidence gaps.\n- [ ] Recheck employer career pages immediately before each application; salary, WLB and visa support must be verified vacancy by vacancy.\n
+
+## Portfolio positioning and ATS quality gates (1 Dec 2026)
+
+- [x] Shorten the homepage hero: “HI, I’M PRITAM.” / “Enterprise products. Practical AI.” / approved supporting statement.
+- [x] Simplify the ATS CV typography and layout to a strict linear, single-column document with conventional hierarchy and no decorative columns or skill chips.
+- [x] Expand automated ATS validation to check contact details, employer/title/date hierarchy, extracted dates, keywords, and PDF reading order.
+- [x] Extend A4 PDF pagination checks to all three role-focused CV variants; keep all versions at 1–3 pages and review extracted content before claiming ATS readiness.
+- [ ] Review all generated PDFs and the live homepage visually after CI and deployment complete.

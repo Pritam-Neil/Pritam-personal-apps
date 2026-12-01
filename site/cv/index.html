@@ -88,7 +88,8 @@ aside{display:block!important;margin-top:22px!important}
 @media print{
  .grid{display:block!important;grid-template-columns:1fr!important;gap:0!important;padding-top:8px!important}
  .hero{break-inside:auto!important;page-break-inside:auto!important}
- .job,.section,.sidebox,.project{break-inside:auto!important;page-break-inside:auto!important}
+ .job,.sidebox,.project{break-inside:avoid!important;page-break-inside:avoid!important}
+ .section{break-inside:auto!important;page-break-inside:auto!important}
  .job li,.sidebox li{break-inside:avoid!important;page-break-inside:avoid!important}
  .section h2,.sidebox h2,.jobhead{break-after:avoid-page!important;page-break-after:avoid!important}
  aside{display:block!important;margin-top:18px!important}

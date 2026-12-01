@@ -302,6 +302,14 @@ jobs:
             await page.goto('file://' + path.resolve('site/cv/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('CV page title missing');
             if (await page.locator('button[onclick="window.print()"]').count() !== 1) throw new Error('CV print-to-PDF action missing');
+            await page.emulateMedia({ media: 'print' });
+            const printRules = await page.evaluate(() => ({
+              job: getComputedStyle(document.querySelector('.job')).breakInside,
+              sidebox: getComputedStyle(document.querySelector('.sidebox')).breakInside,
+              pageSize: getComputedStyle(document.querySelector('body')).webkitPrintColorAdjust
+            }));
+            if (printRules.job !== 'avoid' || printRules.sidebox !== 'avoid') throw new Error('CV print pagination must keep experience and sidebar blocks intact');
+            await page.emulateMedia({ media: 'screen' });
             for (const target of ['../experience/','../agentlab/','../careeros/','../wealthpilot/','../ridepack/','../jarvis/','../games/']) {
               if (await page.locator('a[href="' + target + '"]').count() < 1) throw new Error('CV project link missing: ' + target);
             }

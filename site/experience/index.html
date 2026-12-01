@@ -349,6 +349,35 @@ body{background:#f0efe8;background-image:radial-gradient(#1728200b .7px,transpar
   .motion-stagger>*{transition-delay:calc(var(--motion-delay,0ms) + var(--motion-index,0)*85ms)}
 }
 
+
+
+/* Mobile overflow guard: keep the experience narrative inside the viewport. */
+@media(max-width:850px){
+  html,body{max-width:100%;overflow-x:clip}
+  .wrap{width:min(100% - 30px,680px);min-width:0}
+  .hero,.career-arc,.case-handoff,.case-index,.case,.case-feature,.story,.meta{min-width:0;max-width:100%}
+  .hero h1{font-size:clamp(34px,8.2vw,54px);line-height:1.02;letter-spacing:-.065em;max-width:100%;overflow-wrap:anywhere}
+  .hero p,.career-arc>p,.arc-step p,.arc-thesis,.case-handoff p{overflow-wrap:anywhere}
+  .career-arc{padding:clamp(18px,5vw,28px);margin-bottom:42px}
+  .career-arc h2{font-size:clamp(25px,6.4vw,36px);line-height:1.08;letter-spacing:-.055em;overflow-wrap:anywhere}
+  .arc-line{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px;margin:24px 0 0 4px;padding:0 0 0 18px;border-top:0;border-left:1px solid #526259}
+  .arc-step{width:100%;min-width:0;padding:0 0 0 4px}
+  .arc-step:before{top:3px;left:-23px}
+  .arc-step h3,.arc-step p,.arc-step .arc-lesson{max-width:100%;overflow-wrap:anywhere}
+  .arc-thesis{max-width:100%;overflow-wrap:anywhere}
+  .case-handoff{grid-template-columns:minmax(0,1fr);gap:14px}
+  .case-handoff a{white-space:normal;width:max-content;max-width:100%}
+  .case-index{grid-template-columns:minmax(0,1fr);gap:10px}
+  .index-card{min-width:0}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 28px)}
+  .hero h1{font-size:clamp(32px,8vw,38px)}
+  .career-arc{padding:17px}
+  .career-arc h2{font-size:27px}
+  .arc-step p{font-size:12px;line-height:1.7}
+}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="../"><i>PB.</i>Pritam Bhattacharjee</a><a class="back" href="../">← Back to portfolio</a></header>

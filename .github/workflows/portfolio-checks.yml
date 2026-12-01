@@ -350,8 +350,8 @@ jobs:
             await page.emulateMedia({ media: 'screen' });
             await page.goto('file://' + path.resolve('site/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
-            if (await page.locator('.hero h1').innerText() !== 'Hi, I’m Pritam. I build products at the intersection of AI, people, and possibility.') throw new Error('Homepage hero copy does not match the current approved positioning');
-            if (await page.locator('.hero h1 .highlight').innerText() !== 'possibility.') throw new Error('Decorative green emphasis missing from possibility');
+            if (await page.locator('.hero h1').innerText() !== 'Hi, I’m Pritam. I build AI-enabled products that make complex work feel simple.') throw new Error('Homepage hero copy does not match the current approved positioning');
+            if (await page.locator('.hero h1 .highlight').innerText() !== 'simple.') throw new Error('Decorative green emphasis missing from possibility');
             const motionStyles = await page.locator('style').first().innerText();
             if (!motionStyles.includes('@view-transition{navigation:auto}') || !motionStyles.includes('prefers-reduced-motion:reduce')) throw new Error('Homepage page-transition or reduced-motion styling missing');
             if (!motionStyles.includes('.motion-reveal.is-visible')) throw new Error('Homepage scroll-reveal styling missing');

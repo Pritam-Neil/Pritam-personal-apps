@@ -46,7 +46,8 @@ jobs:
               if (!(await page.title()).includes('CareerOS')) throw new Error('Unexpected page title');
               await page.locator('tbody tr').filter({ hasText: 'Multiplier' }).waitFor({ state: 'visible', timeout: 10000 });
               const seededRows = await page.locator('tbody tr').count();
-              if (seededRows !== 15) throw new Error('Expected 15 seeded opportunities on first load; found ' + seededRows);
+              const expectedSeededRows = require('./opportunities.json').opportunities.length;
+              if (seededRows !== expectedSeededRows) throw new Error('Expected ' + expectedSeededRows + ' seeded opportunities on first load; found ' + seededRows);
               if (!(await page.locator('thead').innerText()).includes('EXPECTED SALARY (INR)')) throw new Error('Expected salary column is missing');
               await page.getByRole('button', { name: /Add opportunity/ }).first().click();
               await page.getByLabel('Company *').fill('Browser QA Co');

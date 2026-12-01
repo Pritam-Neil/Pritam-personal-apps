@@ -27,7 +27,14 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Latest portfolio browser checks passed on `7728a95f`; latest Pages deployment also passed. New CV variants and career-wide leadership metric now require a fresh full QA run.
 - [x] Confirm GitHub Pages deployment for narrative redesign commit `242d89ff` completed successfully.
 
-## Hiring review — first-pass findings (30 Nov 2026)\n\n- The strongest differentiator is the breadth of operating lenses: economics/systems, public digital delivery, founder-level ownership, consumer growth and enterprise AI/platform leadership. Present these as capabilities, not a repeated employer timeline.\n- The homepage is the narrative and conversion layer; the experience page is the evidence layer. Avoid duplicating role chronology between them. The experience-page opening has now been rewritten to lead with six product stories rather than career chronology.\n- The CV has strong proof but was over-listing independent builds. Keep only the most role-relevant examples and label prototypes honestly.\n- Next review focus: validate two-page print output, sharpen role-specific positioning for AI Product / platform leadership, and test whether each case study makes ownership, decisions, trade-offs and attributable outcomes explicit.\n\n## Quality gates
+## Hiring review — first-pass findings (30 Nov 2026)
+
+- The strongest differentiator is the breadth of operating lenses: economics/systems, public digital delivery, founder-level ownership, consumer growth and enterprise AI/platform leadership. Present these as capabilities, not a repeated employer timeline.
+- The homepage is the narrative and conversion layer; the experience page is the evidence layer. Avoid duplicating role chronology between them. The experience-page opening has now been rewritten to lead with six product stories rather than career chronology.
+- The CV has strong proof but was over-listing independent builds. Keep only the most role-relevant examples and label prototypes honestly.
+- Next review focus: validate two-page print output, sharpen role-specific positioning for AI Product / platform leadership, and test whether each case study makes ownership, decisions, trade-offs and attributable outcomes explicit.
+
+## Quality gates
 
 - No unverified claims, inflated ownership, invented metrics or fabricated product capabilities.
 - Clearly distinguish live integrations from local prototypes and simulations.
@@ -71,8 +78,20 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 
 ## CV print validation follow-up
 
-- Added real Chromium A4 PDF generation and page-count diagnostics for the master CV and all three role-focused variants. Master CV generated as 2 A4 pages.\n- Added a separate single-column ATS-friendly CV at `site/cv/ats/`, linked from the master and role-specific CV pages.\n- ATS PDF parser/read-order checks using `pdftotext` are being added; do not mark ATS compatibility complete until the CI extraction test passes.\n- Expanded `HIRING_AUDIT.md` into an actionable India + Europe employer/vacancy audit with role-fit scores, evidence gaps, salary where published, location constraints and sponsorship caveats. Revalidate live vacancies before applying.
-\n\n## ATS and employer audit follow-through (1 Dec 2026)\n\n- [x] Create a single-column ATS-friendly CV edition with conventional sections and plain-text skills, separate from the designed CV.\n- [ ] Validate ATS PDF extraction, reading order, contact details, employer/date hierarchy, key skills and role keywords using `pdftotext`.\n- [x] Add ATS CV links from the master and role-focused CV pages.\n- [x] Expand India + international employer audit with live roles, fit scores, application priority, work-authorisation/sponsorship caveats and evidence gaps.\n- [ ] Recheck employer career pages immediately before each application; salary, WLB and visa support must be verified vacancy by vacancy.\n
+- Added real Chromium A4 PDF generation and page-count diagnostics for the master CV and all three role-focused variants. Master CV generated as 2 A4 pages.
+- Added a separate single-column ATS-friendly CV at `site/cv/ats/`, linked from the master and role-specific CV pages.
+- ATS PDF parser/read-order checks using `pdftotext` are being added; do not mark ATS compatibility complete until the CI extraction test passes.
+- Expanded `HIRING_AUDIT.md` into an actionable India + Europe employer/vacancy audit with role-fit scores, evidence gaps, salary where published, location constraints and sponsorship caveats. Revalidate live vacancies before applying.
+
+
+## ATS and employer audit follow-through (1 Dec 2026)
+
+- [x] Create a single-column ATS-friendly CV edition with conventional sections and plain-text skills, separate from the designed CV.
+- [ ] Validate ATS PDF extraction, reading order, contact details, employer/date hierarchy, key skills and role keywords using `pdftotext`.
+- [x] Add ATS CV links from the master and role-focused CV pages.
+- [x] Expand India + international employer audit with live roles, fit scores, application priority, work-authorisation/sponsorship caveats and evidence gaps.
+- [ ] Recheck employer career pages immediately before each application; salary, WLB and visa support must be verified vacancy by vacancy.
+
 
 ## Portfolio positioning and ATS quality gates (1 Dec 2026)
 

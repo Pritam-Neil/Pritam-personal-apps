@@ -314,6 +314,28 @@ jobs:
               if (await page.locator('a[href="' + target + '"]').count() < 1) throw new Error('CV project link missing: ' + target);
             }
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('CV mobile layout overflows');
+            const variants = [
+              ['site/cv/ai-product/index.html', 'AI Product'],
+              ['site/cv/platform/index.html', 'Enterprise Platforms'],
+              ['site/cv/group-product/index.html', 'Group Product']
+            ];
+            for (const [file, expectedTitle] of variants) {
+              if (!fs.existsSync(path.resolve(file))) throw new Error('Missing role-focused CV: ' + file);
+              await page.goto('file://' + path.resolve(file));
+              if (!(await page.title()).includes(expectedTitle)) throw new Error('Unexpected role-focused CV title: ' + file);
+              if (await page.locator('h1').innerText() !== 'Pritam Bhattacharjee') throw new Error('Name missing from role-focused CV: ' + file);
+              if (await page.locator('button[onclick="window.print()"]').count() !== 1) throw new Error('Print action missing from role-focused CV: ' + file);
+              if (await page.locator('a[href="../../experience/#yms"]').count() < 1) throw new Error('Case-study links are broken in role-focused CV: ' + file);
+              if (await page.locator('a[href="../"]').count() < 1) throw new Error('Master CV return link missing: ' + file);
+              if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Role-focused CV mobile layout overflows: ' + file);
+              await page.emulateMedia({ media: 'print' });
+              const variantPrint = await page.evaluate(() => ({
+                job: getComputedStyle(document.querySelector('.job')).breakInside,
+                sidebox: getComputedStyle(document.querySelector('.sidebox')).breakInside
+              }));
+              if (variantPrint.job !== 'avoid' || variantPrint.sidebox !== 'avoid') throw new Error('Print pagination guardrails missing: ' + file);
+              await page.emulateMedia({ media: 'screen' });
+            }
             await page.goto('file://' + path.resolve('site/index.html'));
             for (const file of ['site/experience/index.html','careeros/index.html','agentlab/index.html','games/pattern/index.html','wealthpilot/index.html','ridepack/index.html','jarvis/index.html']) {
               if (!fs.existsSync(path.resolve(file))) throw new Error('Missing portfolio app source: ' + file);

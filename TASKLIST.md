@@ -62,3 +62,5 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Added three role-focused CV versions: AI Product / Agentic, Enterprise Platform / Workflow Automation, and Group Product Management.
 - [ ] Run automated link, mobile and print checks across the master CV and all three role-focused versions.
 - [ ] Review each variant against a specific live job description before submitting; role fit and sponsorship must be checked per vacancy.
+
+- [x] Add a five-stage career timeline showing Economics → public digital delivery → entrepreneurship → consumer product → enterprise SaaS & AI, with direct links into the relevant case studies.

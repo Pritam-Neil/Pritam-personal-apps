@@ -348,6 +348,14 @@ jobs:
             if (!(await portrait.evaluate(img => img.complete && img.naturalWidth > 0))) throw new Error('Portfolio portrait did not load');
             await page.setViewportSize({ width: 1440, height: 900 });
             await page.goto('file://' + path.resolve('site/experience/index.html'));
+            if (await page.locator('.career-arc .arc-step').count() !== 5) throw new Error('Career timeline should show five stages');
+            for (const anchor of ['#qci', '#sharent', '#stickme-notes', '#yms']) {
+              if (await page.locator('.career-arc a[href="' + anchor + '"]').count() !== 1) throw new Error('Career timeline link missing: ' + anchor);
+              if (await page.locator(anchor).count() !== 1) throw new Error('Career timeline destination missing: ' + anchor);
+            }
+            await page.setViewportSize({ width: 390, height: 844 });
+            if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Career timeline mobile layout overflows');
+            await page.setViewportSize({ width: 1440, height: 900 });
             const caseLayout = await page.locator('#yms').evaluate(el => {
               const rect = selector => {
                 const r = el.querySelector(selector).getBoundingClientRect();

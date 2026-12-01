@@ -235,6 +235,8 @@ jobs:
             await page.locator('#runForm button.primary').click();
             if (await page.locator('#runs').innerText() !== '1') throw new Error('AgentLab evaluation was not saved');
             if (!(await page.locator('#pass').innerText()).includes('100%')) throw new Error('AgentLab pass-rate summary did not update');
+            await page.reload();
+            if (await page.locator('#runs').innerText() !== '1') throw new Error('AgentLab evaluation history did not persist after reload');
             await mobile('AgentLab');
 
             await open('ridepack/index.html');
@@ -247,6 +249,9 @@ jobs:
             await page.locator('[data-protocol="SOS"]').click();
             if (!(await page.locator('#confirmText').innerText()).includes('not an emergency alert')) throw new Error('Ridepack SOS prototype boundary is missing');
             await page.locator('#dismiss').click();
+            await page.reload();
+            if (!(await page.locator('#crewCount').innerText()).includes('1 rider')) throw new Error('Ridepack rider roster did not persist after reload');
+            if (!(await page.locator('#checkCount').innerText()).includes('1 of 6')) throw new Error('Ridepack checklist state did not persist after reload');
             await mobile('Ridepack');
 
             await open('jarvis/index.html');
@@ -258,6 +263,9 @@ jobs:
             if (!(await page.locator('#activity').innerText()).includes('Focus')) throw new Error('JARVIS scene did not update the activity log');
             await page.locator('#wake').click();
             if (!(await page.locator('#assistantState').innerText()).includes('Local interaction demo')) throw new Error('JARVIS demo boundary is unclear');
+            await page.reload();
+            if (await page.locator('[data-device="lamp"]').getAttribute('aria-checked') !== 'false') throw new Error('JARVIS device state did not persist after reload');
+            if (!(await page.locator('#activity').innerText()).includes('Focus')) throw new Error('JARVIS scene history did not persist after reload');
             await mobile('JARVIS');
 
             await open('wealthpilot/index.html');
@@ -269,6 +277,9 @@ jobs:
             await page.locator('#form button[type="submit"]').click();
             if (await page.locator('#count').innerText() !== '1') throw new Error('WealthPilot did not save an investment');
             if (!(await page.locator('#value').innerText()).includes('12,000')) throw new Error('WealthPilot portfolio value did not recalculate');
+            await page.reload();
+            if (await page.locator('#count').innerText() !== '1') throw new Error('WealthPilot holding did not persist after reload');
+            if (!(await page.locator('#value').innerText()).includes('12,000')) throw new Error('WealthPilot portfolio value did not persist after reload');
             await mobile('WealthPilot');
 
             if (errors.length) throw new Error(errors.join('\\n'));

@@ -334,9 +334,13 @@ jobs:
             await page.emulateMedia({ media: 'screen' });
             await page.goto('file://' + path.resolve('site/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
-            if (await page.locator('.hero .eyebrow').innerText() !== 'HI, I’M PRITAM.') throw new Error('Short homepage introduction missing');
-            if (await page.locator('.hero h1').innerText() !== 'Enterprise products.\nPractical AI.') throw new Error('Homepage headline is not the shortened version');
-            if (await page.locator('.hero-copy').innerText() !== 'I build enterprise products and AI-enabled workflows that make complex work feel simple.') throw new Error('Homepage positioning statement does not match approved copy');
+            if (await page.locator('.hero .eyebrow').innerText() !== 'Hi, I’m Pritam.') throw new Error('Approved homepage introduction missing');
+            if (await page.locator('.hero h1').innerText() !== 'I build AI-enabled\nworkflows') throw new Error('Homepage AI-workflow headline does not match approved copy');
+            if (await page.locator('.hero-copy').innerText() !== 'that make complex work feel simple.') throw new Error('Homepage supporting statement does not match approved copy');
+            if (await page.locator('.hero-contact a[href="https://github.com/Pritam-Neil/Pritam-personal-apps"]').count() !== 1) throw new Error('Hero GitHub link must open the personal apps repository');
+            if (await page.locator('.hero-contact a[href="https://in.linkedin.com/in/pritambhattacharjee"]').count() !== 1) throw new Error('Hero LinkedIn link missing');
+            const mobileSectionRhythm = await page.locator('main>.shell.section').first().evaluate(el => ({top:getComputedStyle(el).paddingTop,bottom:getComputedStyle(el).paddingBottom}));
+            if (mobileSectionRhythm.top !== '54px' || mobileSectionRhythm.bottom !== '54px') throw new Error('Mobile landing-page section spacing is inconsistent: '+JSON.stringify(mobileSectionRhythm));
             if (await page.locator('.hero-actions a[href^="mailto:"]').innerText() === '') throw new Error('Hero Book a Chat CTA missing');
             if (await page.locator('.hero-contact a[href^="mailto:"]').count() !== 1) throw new Error('Hero email contact missing');
             if (!(await page.locator('#work').evaluate(el => el.compareDocumentPosition(document.querySelector('#journey')) & Node.DOCUMENT_POSITION_FOLLOWING))) throw new Error('Career lenses should follow selected professional impact');

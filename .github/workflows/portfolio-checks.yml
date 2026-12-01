@@ -312,7 +312,7 @@ jobs:
             if (await page.locator('a[href="../"]').count() < 1) throw new Error('ATS CV return link missing');
             await page.emulateMedia({ media: 'print' });
             const atsPdf = await page.pdf({ format: 'A4', printBackground: false });
-            const atsPages = (atsPdf.toString('latin1').match(/\\/Type\\s*\\/Page\\b/g) || []).length;
+            const atsPages = (atsPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
             if (atsPages < 1 || atsPages > 3) throw new Error('ATS CV PDF page count outside 1–3 pages: ' + atsPages);
             const extracted = execFileSync('pdftotext', ['-layout', '-', '-'], { input: atsPdf, encoding: 'utf8' });
             const ordered = ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education & recognition','Skills & technologies'];

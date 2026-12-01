@@ -334,9 +334,10 @@ jobs:
             await page.emulateMedia({ media: 'screen' });
             await page.goto('file://' + path.resolve('site/index.html'));
             if (!(await page.title()).includes('Pritam Bhattacharjee')) throw new Error('Unexpected portfolio title');
-            if (await page.locator('.hero .eyebrow').innerText() !== 'Hi, I’m Pritam.') throw new Error('Approved homepage introduction missing');
-            if (await page.locator('.hero h1').innerText() !== 'I build AI-enabled\nworkflows') throw new Error('Homepage AI-workflow headline does not match approved copy');
-            if (await page.locator('.hero-copy').innerText() !== 'that make complex work feel simple.') throw new Error('Homepage supporting statement does not match approved copy');
+            if (await page.locator('.hero h1').innerText() !== 'HI, I’M PRITAM.\nI build AI-enabled\nworkflows.\nThat make complex work feel simple.') throw new Error('Homepage hero copy does not match approved wording');
+            if (await page.locator('.hero h1 .highlight').innerText() !== 'workflows.') throw new Error('Green underline emphasis missing from workflows');
+            if (await page.locator('.hero-contact a[href="tel:+918285178858"]').count() !== 1) throw new Error('Hero phone contact missing');
+            if (await page.locator('#contact a[href="tel:+918285178858"]').count() !== 1) throw new Error('Footer phone contact missing');
             if (await page.locator('.hero-contact a[href="https://github.com/Pritam-Neil/Pritam-personal-apps"]').count() !== 1) throw new Error('Hero GitHub link must open the personal apps repository');
             if (await page.locator('.hero-contact a[href="https://in.linkedin.com/in/pritambhattacharjee"]').count() !== 1) throw new Error('Hero LinkedIn link missing');
             const mobileSectionRhythm = await page.locator('main>.shell.section').first().evaluate(el => ({top:getComputedStyle(el).paddingTop,bottom:getComputedStyle(el).paddingBottom}));

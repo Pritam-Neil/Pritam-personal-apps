@@ -138,3 +138,10 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Keep reveal content visible for print/PDF output; intentionally keep the ATS CV static and parser-friendly.
 - [x] Validate the inline JavaScript syntax and confirm the motion system is present on all six animated portfolio pages.
 - [ ] Confirm the full browser QA suite and Pages deployment after the motion changes.
+
+
+## Homepage toolbar navigation (1 Dec 2026)
+
+- [x] Move the primary CV link out of the collapsible navigation menu into a persistent toolbar action beside the mobile menu toggle.
+- [x] Keep the CV action visible on mobile while the other section links remain in the menu.
+- [x] Verify there is one CV navigation link and it sits outside the collapsible menu.

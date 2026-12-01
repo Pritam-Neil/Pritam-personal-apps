@@ -145,3 +145,14 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Move the primary CV link out of the collapsible navigation menu into a persistent toolbar action beside the mobile menu toggle.
 - [x] Keep the CV action visible on mobile while the other section links remain in the menu.
 - [x] Verify there is one CV navigation link and it sits outside the collapsible menu.
+
+
+## Recruiter-first CV and visual system pass (1 Dec 2026)
+
+- [x] Standardise homepage, case-study and designed-CV base colours around warm paper, forest ink, consistent lime, and a restrained navy secondary accent.
+- [x] Make case-study links and navigation accents use the navy secondary colour on light surfaces for stronger contrast.
+- [x] Rewrite AI Product, Enterprise Platform and Group Product CV summaries, role strengths, technical skills and Stackbox evidence bullets so each version tells a distinct hiring story.
+- [x] Reduce the designed CV independent-build section to role-relevant prototypes; clearly label personal MVPs as separate from professional customer-facing products.
+- [x] Tighten the ATS CV to seven high-signal Stackbox bullets while retaining conventional single-column structure.
+- [ ] Run all browser, link, A4 pagination and ATS extraction checks on the new CV content; review generated PDFs before application.
+- [ ] Do a vacancy-specific tailoring pass for the first applications submitted today; verify each job is still open and confirm location/work-authorisation requirements.

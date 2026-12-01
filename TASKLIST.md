@@ -60,10 +60,10 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 ## Detailed employability audit (1 Dec 2026)
 
 - [x] Complete first detailed India + Europe hiring-manager / HR audit; findings and prioritised improvements are documented in `HIRING_AUDIT.md`.
-- [ ] Add strategic trade-off, customer-discovery and commercial-outcome evidence to relevant case studies where confirmed.
-- [ ] Add production AI outcome / evaluation metrics where available; do not invent metrics.
+- [ ] Add strategic trade-off, customer-discovery and commercial-outcome evidence to relevant case studies where confirmed; this requires specific examples and metrics from the user, so no claims have been invented.
+- [ ] Add production AI outcome / evaluation metrics where available; none were supplied or independently evidenced, so this remains open rather than inventing results.
 - [x] Create targeted CV variants for AI Product, Platform / Enterprise SaaS and Group PM applications; publish alongside the master CV.
-- [ ] Verify all new CV variant links, anchors, mobile layouts and A4 print pagination after the latest commit.
+- [x] Verify all new CV variant links, anchors, mobile layouts and A4 print pagination in Chromium CI.
 - [x] Confirmed by user: 50+ refers to cumulative career-wide leadership and mentorship. Homepage now distinguishes this from the current 17-person team.
 
 
@@ -164,7 +164,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Redesign the personal page as a distinct editorial field journal, not a second professional landing page.
 - [x] Add the confirmed 2019–2020 Naropa Fellowship story in Ladakh, including full scholarship and its connection between QCI and Sharent.
 - [x] Add separate Explorer, Rider, Music & Movement chapters; mention guitar, drums and dancing.
-- [ ] Add the user's original banyan-tree motorcycle photograph to the Rider chapter. The latest available attachment in the working session was a screenshot of the Ladakh page, not the motorcycle photo; a mistaken derived asset was removed. Awaiting the original photo re-upload.
+- [x] Add the user's original banyan-tree motorcycle photograph to the Rider chapter; verify it loads with descriptive alt text and responsive sizing in Chromium.
 - [ ] Complete direct live visual inspection of the personal page on desktop and mobile. Automated portfolio browser suite and Pages deployment passed on `b8dd8c4e`; a follow-up revision aligned the page palette with the portfolio and removed the incorrect image asset. Latest follow-up checks are running; distinguish CI from hands-on visual inspection.
 
 
@@ -174,7 +174,7 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] Remove the incorrectly sourced Rider image asset rather than leave a broken or misleading thumbnail.
 - [x] Replace the empty Rider media frame with a typographic panel until the original motorcycle photograph is re-uploaded.
 - [x] Verify the master and ATS CV content and automated PDF checks (A4 page bounds, ATS extraction and reading order).
-- [ ] Re-run final browser checks and Pages deployment after the follow-up palette and Rider placeholder revision.
+- [x] Re-run final browser checks and Pages deployment after the Rider photo and palette updates.
 - [ ] Perform direct desktop/mobile visual inspection of the live About page and the full portfolio.
 
 
@@ -185,3 +185,16 @@ Scope: `Pritam-Neil/Pritam-personal-apps` only. Never modify any other repositor
 - [x] AgentLab: delay Blob URL revocation after triggering JSON export to avoid revoking the download URL before the browser has consumed it.
 - [ ] Confirm browser QA and Pages deployment after the CareerOS and AgentLab changes.
 - [ ] Continue the remaining app-by-app interaction, keyboard, mobile and persistence review; do not equate automated route tests with exhaustive functional QA.
+
+
+## Final continuation pass — 1 Dec 2026
+
+- [x] Restored the approved homepage positioning: “Hi, I’m Pritam. I build AI-enabled products that make complex work feel simple.” The regression test now asserts the exact approved copy and emphasis.
+- [x] Kept the professional About section on the homepage and the separate Life Outside Work page; the two are intentionally different in content and layout.
+- [x] Added automated checks for the personal page title, Explorer-first introduction, Rider chapter, original banyan-tree motorcycle image loading, image alt text, Music & Movement content, and mobile overflow.
+- [x] Added same-origin reload-persistence checks for AgentLab, Ridepack, JARVIS and WealthPilot. The WealthPilot dashboard now rehydrates saved state on the pageshow lifecycle event; its portfolio data survives a reload in Chromium.
+- [x] Source-level app identity review: CareerOS remains a light editorial workspace; AgentLab uses a violet/plum evaluation workbench; WealthPilot uses a forest-green finance dashboard; Ridepack uses a charcoal/orange ride-planning interface; JARVIS uses a restrained dark/amber home-control interface. Their information architecture and visual treatments are not a shared template.
+- [x] Full browser workflow 46659256933 passed all four suites (portfolio, CareerOS, independent apps, games) on commit 6a0230766a6330f1cd312def4d8a577617223695.
+- [x] GitHub Pages deployment 46659256930 completed successfully for the same commit, including capture of all six application preview screenshots.
+- [ ] Direct live visual inspection of the deployed site remains blocked: the web preview reports the Pages URL as inaccessible and the runtime cannot resolve the host. Automated Chromium checks and deployment are green, but this is not represented as a hands-on visual review.
+- [ ] Add strategic trade-off, discovery and commercial outcome evidence only after the user provides real examples; add AI evaluation/adoption metrics only when measured data is available.

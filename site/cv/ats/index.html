@@ -7,7 +7,7 @@
 <title>ATS - Pritam Bhattacharjee</title>
 <meta name="robots" content="index,follow">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+500;600;700;800;900&display=swap');
 :root{font-family:Inter,"Aptos",Calibri,"Segoe UI",Arial,sans-serif;color:#111;background:#fff}
 *{box-sizing:border-box}
 html{font-family:Inter,"Aptos",Calibri,"Segoe UI",Arial,sans-serif}
@@ -64,6 +64,15 @@ h1{font:800 27pt/1.06 Inter,"Aptos",Calibri,"Segoe UI",Arial,sans-serif;letter-s
  .ats-skills{display:block!important}
  a{color:#111;text-decoration:none}
 }
+
+/* ATS baseline: semantic, single-column reading order and system fonts. */
+:root{font-family:Arial,Helvetica,sans-serif!important;color:#111!important;background:#fff!important}
+body{font-family:Arial,Helvetica,sans-serif!important;background:#fff!important;color:#111!important}
+h1,h2,h3,.role,.brand,.section h2,.job h3,.sidebox h2{font-family:Arial,Helvetica,sans-serif!important;letter-spacing:normal!important}
+.grid{display:block!important;grid-template-columns:1fr!important;gap:0!important}
+aside{display:block!important;margin-top:22px!important}
+.section,.job,.sidebox,.project{break-inside:avoid;page-break-inside:avoid}
+@media print{.grid{display:block!important;grid-template-columns:1fr!important}.actions,.brand,.links a[href^='../'],.links a[href^='../../']{display:none!important}.hero,.job,.sidebox,.project{break-inside:avoid;page-break-inside:avoid}a{color:#111!important;text-decoration:none!important}body{font-size:10pt!important}}
 </style>
 </head>
 <body><div class="wrap">

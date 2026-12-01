@@ -367,7 +367,7 @@ jobs:
               if (position <= previous) throw new Error('ATS PDF reading order is incorrect near: ' + token);
               previous = position;
             }
-            for (const keyword of ['AI Product Management','Enterprise SaaS','Workflow Automation','Product strategy','Agentic workflows','Bengaluru, India','+91 82851 78858','pritambhattacharyac@gmail.com','Nov 2022','Oct 2021','Sep 2019','Aug 2016']) if (!extracted.toLowerCase().includes(keyword.toLowerCase())) throw new Error('ATS PDF keyword/contact/date missing: ' + keyword);
+            for (const keyword of ['AI Product Management','Enterprise SaaS','Workflow Automation','Product strategy','Agentic workflows','Bengaluru, India','+91 82851 78858','pritambhattacharyac@gmail.com','pritam-neil.github.io/Pritam-personal-apps','Nov 2022','Oct 2021','Sep 2019','Aug 2016']) if (!extracted.toLowerCase().includes(keyword.toLowerCase())) throw new Error('ATS PDF keyword/contact/date missing: ' + keyword);
             if (extracted.length < 3000) throw new Error('ATS PDF text extraction returned unexpectedly little content');
             console.log('ATS CV PDF: ' + atsPages + ' A4 pages; pdftotext extraction and reading-order checks passed.');
             await page.emulateMedia({ media: 'screen' });
@@ -415,6 +415,9 @@ jobs:
             fs.writeFileSync(path.resolve('cv-pdfs/Pritam-Bhattacharjee-Master.pdf'), masterPdf);
             const masterPages = (masterPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
             if (masterPages !== 2) throw new Error('Master CV must be exactly 2 A4 pages: ' + masterPages);
+            if (await page.locator('.grid').evaluate(el => getComputedStyle(el).display) !== 'block') throw new Error('Master CV PDF must have a linear single-column reading layout');
+            const masterText = execFileSync('pdftotext', ['-layout', '-', '-'], { input: masterPdf, encoding: 'utf8' });
+            if (!masterText.includes('pritam-neil.github.io/Pritam-personal-apps')) throw new Error('Master CV PDF must visibly include the portfolio URL');
             console.log('Master CV A4 PDF pages: ' + masterPages);
             await page.emulateMedia({ media: 'screen' });
             for (const target of ['../experience/','../agentlab/','../careeros/','../ridepack/']) {
@@ -440,6 +443,7 @@ jobs:
                 sidebox: getComputedStyle(document.querySelector('.sidebox')).breakInside
               }));
               if (variantPrint.job !== 'avoid' || variantPrint.sidebox !== 'avoid') throw new Error('Print pagination guardrails missing: ' + file);
+              if (await page.locator('.grid').evaluate(el => getComputedStyle(el).display) !== 'block') throw new Error('Role-focused PDF must have a linear single-column reading layout: ' + file);
               const variantPdf = await page.pdf({ format: 'A4', printBackground: true });
               assertPdfLinks(variantPdf, expectedTitle + ' CV');
               const pdfName = expectedTitle.startsWith('AI') ? 'Pritam-Bhattacharjee-AI-Product.pdf' : 'Pritam-Bhattacharjee-Enterprise-Leadership.pdf';
@@ -447,7 +451,7 @@ jobs:
               const variantPages = (variantPdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length;
               if (variantPages !== 2) throw new Error('Role-focused CV must be exactly 2 A4 pages: ' + file + ' (' + variantPages + ')');
               const variantText = execFileSync('pdftotext', ['-layout', '-', '-'], { input: variantPdf, encoding: 'utf8' });
-              const requiredTokens = ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education'];
+              const requiredTokens = ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education','pritam-neil.github.io/Pritam-personal-apps'];
               for (const token of requiredTokens) if (!variantText.toLowerCase().includes(token.toLowerCase())) throw new Error(file + ' PDF extraction missing: ' + token);
               const orderedTokens = ['Pritam Bhattacharjee','Professional experience','Stackbox','Epiphany Labs','Sharent Technologies','Quality Council of India','Education'];
               let lastPosition = -1;

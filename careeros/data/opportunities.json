@@ -453,10 +453,10 @@
     "salary": "€89,700–€152,300 gross/year (regional bands; employer-posted)",
     "workMode": "Remote (country-restricted)",
     "fit": 82,
-    "nextStep": "Priority A — apply using Germany as the sponsorship location; emphasise workflow UX, enterprise SaaS, AI-assisted product experiences and measurable adoption.",
+    "nextStep": "Application draft partially completed, not submitted. Mandatory resume upload could not be completed because native file picker is required. Review the form's SQL self-rating before submission: automation selected 'complex SQL queries/dashboards', but this capability is not established in the current CV. n8n states a maximum of one role application within 15 days; choose between this and the Group Product Manager - AI Experience role before submitting either.",
     "followUp": "",
     "appliedAt": "",
-    "notes": "Strong fit for simplifying complex workflow-building journeys and helping users build reliable AI-powered workflows. Your WMS portal/mobile UX work, production AI products and enterprise workflow background are relevant. Sponsorship is explicitly Germany-only despite the wider remote-country list; ask recruiter about relocation and office expectations. English is the company language.",
+    "notes": "Official role is live; Senior Product Manager - Core Experience, remote in listed European countries, with Germany visa sponsorship; published salary range €89.7K–€152.3K. Strong fit for UX-led enterprise workflows, APIs/integrations, AI-assisted product experiences and hands-on prototyping. Application form partially filled with Germany relocation/visa support, €100,000 expected salary, PM history, product types and motivation. Automation also selected 'I write complex SQL queries, create dashboards, and own product metrics' without verified evidence; correct or remove before submission. Required resume upload remains blocked by native file picker. Employer form states max one role application within 15 days; no submission confirmation.",
     "id": "n8n-senior-product-manager-core-experience-23"
   },
   {

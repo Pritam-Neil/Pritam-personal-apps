@@ -430,6 +430,8 @@ jobs:
                 const imageUrl = await page.locator(selector).getAttribute('content');
                 if (!imageUrl || !imageUrl.endsWith('/assets/profile-portrait.jpg')) throw new Error('Unexpected social preview image URL in ' + file + ': ' + selector);
               }
+              if (await page.locator('a.skip-link[href="#main-content"]').count() !== 1 || await page.locator('main#main-content').count() !== 1) throw new Error('Skip navigation or main landmark missing: ' + file);
+              if (await page.locator('nav[aria-label="Page navigation"]').count() !== 1) throw new Error('Named page navigation landmark missing: ' + file);
               const duplicateIds = await page.locator('[id]').evaluateAll(nodes => {
                 const ids = nodes.map(node => node.id);
                 return ids.filter((id, index) => ids.indexOf(id) !== index);

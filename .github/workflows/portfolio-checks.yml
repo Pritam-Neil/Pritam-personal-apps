@@ -44,10 +44,10 @@ jobs:
               }
               if (!ready) throw new Error('CareerOS preview server did not start');
               if (!(await page.title()).includes('CareerOS')) throw new Error('Unexpected page title');
-              await page.locator('tbody tr').filter({ hasText: 'Multiplier' }).waitFor({ state: 'visible', timeout: 10000 });
-              const seededRows = await page.locator('tbody tr').count();
-              const expectedSeededRows = require('./opportunities.json').opportunities.length;
-              if (seededRows !== expectedSeededRows) throw new Error('Expected ' + expectedSeededRows + ' seeded opportunities on first load; found ' + seededRows);
+              const initialRows = await page.locator('tbody tr').count();
+              if (initialRows !== 1 || !(await page.locator('tbody tr').innerText()).includes('No opportunities found')) {
+                throw new Error('A fresh CareerOS visitor should see an empty private workspace');
+              }
               if (!(await page.locator('thead').innerText()).includes('EXPECTED SALARY (INR)')) throw new Error('Expected salary column is missing');
               await page.getByRole('button', { name: /Add opportunity/ }).first().click();
               await page.getByLabel('Company *').fill('Browser QA Co');

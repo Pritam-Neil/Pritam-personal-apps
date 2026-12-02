@@ -32,22 +32,21 @@ function parseCsv(source: string): string[][] {
 }
 
 function App() {
-  const [jobs, setJobs] = useState<Job[]>(() => {
-    // Personal records remain in this browser's localStorage. The public build
-    // intentionally ships with no preloaded opportunities or personal shortlist.
-    try {
-      const raw = localStorage.getItem('careeros-jobs');
-      if (!raw) return [];
-      const parsed = JSON.parse(raw) as unknown;
-      if (!Array.isArray(parsed)) return [];
-      return parsed.filter((job): job is Job =>
-        !!job && typeof job.id === 'string' &&
-        typeof job.company === 'string' && typeof job.role === 'string'
-      );
-    } catch {
-      return [];
-    }
-  });
+  const [jobs, setJobs] = useState<Job[]>([]);
+  useEffect(() => {
+    fetch('data/opportunities.json')
+      .then(response => { if (!response.ok) throw new Error('Could not load CareerOS database'); return response.json(); })
+      .then((data: unknown) => {
+        if (Array.isArray(data)) setJobs(data.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string'));
+      })
+      .catch(() => {
+        try {
+          const raw = localStorage.getItem('careeros-jobs');
+          const parsed = raw ? JSON.parse(raw) as unknown : [];
+          if (Array.isArray(parsed)) setJobs(parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string'));
+        } catch { /* Keep the workspace empty if neither source is available. */ }
+      });
+  }, []);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');
   const [showForm, setShowForm] = useState(false);
@@ -133,10 +132,10 @@ function App() {
       <a className="brand" href="../" aria-label="Back to portfolio"><div className="brand-mark">C</div><div><b>CareerOS</b><small>CAREER COMMAND CENTRE</small></div></a>
       <div className="workspace-label">WORKSPACE</div>
       {nav.map(item => <button key={item} className={'nav-item ' + (active === item ? 'selected' : '')} onClick={() => { setActive(item); setFilter(item === 'Follow-ups' ? 'All stages' : 'All stages'); }}><span className="nav-dot" />{item}{item === 'Follow-ups' && followUps.length > 0 && <em>{followUps.length}</em>}</button>)}
-      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PRIVATE WORKSPACE</div><p>Your data stays in this browser. Export a CSV backup whenever you need.</p></div>
+      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PUBLIC REPO WORKSPACE</div><p>The master opportunity list lives in this public GitHub repository. Changes made in this browser are local until synced to the repo.</p></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><span className="eyebrow">PERSONAL WORKSPACE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></header>
+      <header className="topbar"><div><span className="eyebrow">PUBLIC CAREER DATABASE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></header>
       {notice && <div className="toast"><Check size={16}/>{notice}</div>}
       <section className="metrics">
         <Metric icon={<BriefcaseBusiness/>} label="Active opportunities" value={String(activeJobs.length)} detail="Excludes closed roles"/>
@@ -163,7 +162,7 @@ function App() {
           </tr>)}
           {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length === 0 && <tr><td colSpan={10}><div className="empty"><div className="empty-icon"><BriefcaseBusiness/></div><b>No opportunities found</b><span>Add a role or adjust your search and filters.</span><button className="primary small" onClick={openNew}>Add your first role</button></div></td></tr>}
         </tbody></table></div>}
-        <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Autosaved locally</span></div>
+        <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Master list: GitHub · Local edits sync separately</span></div>
       </section>
       <footer>CAREEROS <span>·</span> BUILD YOUR NEXT CHAPTER WITH INTENTION</footer>
     </main>

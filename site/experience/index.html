@@ -435,6 +435,22 @@ body{background:#f0efe8;background-image:radial-gradient(#1728200b .7px,transpar
  .arc-step:before{top:3px;left:-23px}
  .arc-step p{font-size:11px}
 }
+
+/* Individual case-study entry points: make every story discoverable before scrolling. */
+.case-index{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 42px}
+.index-card{min-height:228px;padding:21px 20px 17px;justify-content:space-between;gap:15px}
+.index-card>div{flex:1}
+.index-card h2{font-size:clamp(19px,2vw,23px);max-width:290px;margin:18px 0 9px}
+.index-card p{font-size:11px;line-height:1.7;max-width:290px}
+.index-card .preview-impact{display:block;margin-top:13px;color:#526f3d;font:700 10px/1.5 'DM Mono',monospace;letter-spacing:.01em}
+.index-card .preview-link{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e1e4da;padding-top:11px;color:#526f3d;font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.index-card .preview-link b{font-size:17px;font-weight:500}
+.index-card .go{display:none}
+.index-card:hover .preview-link{color:#172820}
+.index-card:focus-visible{outline:3px solid #8aaa52;outline-offset:4px}
+@media(max-width:900px){.case-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.case-index{grid-template-columns:1fr}.index-card{min-height:190px}.index-card h2{font-size:22px}}
+
 </style></head>
 <body><div class="wrap">
 <header class="top"><a class="brand" href="../"><i>PB.</i>Pritam Bhattacharjee</a><a class="back" href="../">← Back to portfolio</a></header>
@@ -460,10 +476,13 @@ body{background:#f0efe8;background-image:radial-gradient(#1728200b .7px,transpar
   <div class="thesis-signals"><span>0→1 PRODUCT BUILDING</span><span>ENTERPRISE PLATFORM SCALE</span><span>AI IN REAL WORKFLOWS</span><span>TEAMS & EXECUTION</span></div>
 </section>
 <div class="case-handoff"><div><div class="handoff-label">THE WORK, NOT THE JOB TITLES</div><h2>A closer look at the product problems, decisions and outcomes.</h2><p>Explore the work by challenge: enterprise platforms, AI capabilities, consumer growth, venture building and public digital delivery.</p></div><a href="#enterprise">START WITH THE WORK ↘</a></div>
-<section class="case-index" aria-label="Explore case study groups">
-<a class="index-card" href="#enterprise"><span class="number">01 / ENTERPRISE PLATFORMS</span><div><h2>Make complex operations work.</h2><p>0→1 platform strategy, warehouse UX and measurable operational impact.</p></div><span class="go">↘</span></a>
-<a class="index-card" href="#ai-platforms"><span class="number">02 / AI & PLATFORM</span><div><h2>Put intelligence to work.</h2><p>Production AI experiences, platform capabilities and responsible access.</p></div><span class="go">↘</span></a>
-<a class="index-card" href="#ventures"><span class="number">03 / VENTURES & PUBLIC DIGITAL</span><div><h2>Build beyond the enterprise.</h2><p>Consumer products, marketplace building and public digital ecosystems.</p></div><span class="go">↘</span></a>
+<section class="case-index" aria-label="Explore six individual case studies">
+<a class="index-card" href="#yms"><span class="number">01 / ENTERPRISE · 0→1</span><div><h2>Build a yard platform from zero.</h2><p>Turn fragmented gate, yard and dock operations into a repeatable enterprise product.</p><span class="preview-impact">100+ live sites</span></div><span class="preview-link">READ CASE STUDY <b>↗</b></span></a>
+<a class="index-card" href="#wms"><span class="number">02 / ENTERPRISE · UX</span><div><h2>Make warehouse work easier.</h2><p>Rework frontline and supervisor experiences across a complex warehouse platform.</p><span class="preview-impact">200+ sites · 15%+ productivity improvement reported</span></div><span class="preview-link">READ CASE STUDY <b>↗</b></span></a>
+<a class="index-card" href="#ai-warehouse"><span class="number">03 / AI · PLATFORM</span><div><h2>Put intelligence into operations.</h2><p>Shape production AI and build access-management workflows for enterprise teams.</p><span class="preview-impact">Prism AI · Sentinel</span></div><span class="preview-link">READ CASE STUDY <b>↗</b></span></a>
+<a class="index-card" href="#sharent"><span class="number">04 / VENTURE · 0→1</span><div><h2>Make ownership more accessible.</h2><p>Build a peer-to-peer sharing marketplace, from field discovery to launch and growth.</p><span class="preview-impact">66 SKUs · 500+ subscribers · ₹15L grants</span></div><span class="preview-link">READ CASE STUDY <b>↗</b></span></a>
+<a class="index-card" href="#stickme-notes"><span class="number">05 / CONSUMER · GROWTH</span><div><h2>Turn quick notes into habits.</h2><p>Revamp a consumer productivity app and improve its activation and engagement loops.</p><span class="preview-impact">1M → 1.8M downloads · 3K → 8K MAU</span></div><span class="preview-link">READ CASE STUDY <b>↗</b></span></a>
+<a class="index-card" href="#qci"><span class="number">06 / PUBLIC DIGITAL · DELIVERY</span><div><h2>Build for public-service scale.</h2><p>Contribute to government digital programmes, portal delivery and field research.</p><span class="preview-impact">30 hours saved in report formulation</span></div><span class="preview-link">READ CASE STUDY <b>↗</b></span></a>
 </section><div class="note"><strong>Context:</strong> These are high-level summaries of work delivered in an enterprise product environment. Metrics are presented at an aggregate level and do not disclose customer-specific or commercially sensitive information.</div>
 <div class="section-intro-note">Choose a chapter below to jump straight to the work. Each case study separates the product challenge, your role, approach and evidence of impact.</div>
 <div class="group-label" id="enterprise">01 / Enterprise platforms</div><section class="case case-feature" id="yms">

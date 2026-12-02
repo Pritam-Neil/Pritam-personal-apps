@@ -373,10 +373,10 @@
     "salary": "₹40–70 LPA shown by third-party aggregators; employer has not disclosed",
     "workMode": "Remote",
     "fit": 73,
-    "nextStep": "Priority B — verify salary band and SQL/data platform expectations; apply only if level and compensation align.",
+    "nextStep": "Official Ashby posting remains live. Strong AI-native technical PM and workflow fit, but the role has hard must-haves around hands-on data ingestion/scraping or entity resolution/MDM, plus strong SQL/data-modeling. These specific capabilities are not evidenced in the current CV. Confirm experience and compensation before applying; no submission.",
     "followUp": "",
     "appliedAt": "",
-    "notes": "Official Ashby listing confirms Senior Product Manager, Data; Bengaluru, India; remote. The detailed description calls it a Senior Technical Product Manager role owning provider-data sourcing, routing, entity matching/MDM, pipeline quality, observability and AI-native operational workflows. Requirements include 5–8 years overall experience, at least 3 years technical PM experience with data/backend products, strong SQL/data literacy, and hands-on ingestion/scraping or entity resolution. This is a data-platform role, not an AI PM role; likely down-level vs target scope. Healthcare/provider-data experience is a plus. Employer salary not disclosed.",
+    "notes": "Official CertifyOS Ashby listing for Senior Product Manager, Data is live. Remote Bengaluru. Owns provider data sourcing/routing, source economics, entity matching, MDM/survivorship, data quality, observability, pipeline reliability and AI-native operations. Must-haves: 5–8 years, 3+ years technical PM for data/backend products, APIs/pipelines/retries/orchestration, hands-on data acquisition/scraping/ingestion OR entity resolution/record linkage/MDM, strong SQL and data literacy, AI coding tools. User's enterprise SaaS, integrations, workflow automation and AI fluency are relevant; however specific ingestion/MDM and strong SQL evidence is missing from known CV facts. Salary not published. No application submitted.",
     "id": "certifyos-senior-product-manager-data-19"
   },
   {

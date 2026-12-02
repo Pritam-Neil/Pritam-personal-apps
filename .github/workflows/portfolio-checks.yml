@@ -505,8 +505,29 @@ jobs:
               if (!fs.existsSync(path.resolve(file))) throw new Error('Missing portfolio app source: ' + file);
             }
             if (await page.locator('a.build').count() !== 6) throw new Error('Expected six featured builds');
-            const previews = await page.locator('a.build img').evaluateAll(imgs => imgs.map(img => img.getAttribute('src')));
-            if (previews.length !== 6 || previews.some(src => !src || !src.includes('/assets/previews/'))) throw new Error('A featured app screenshot reference is missing');
+            const previewImages = page.locator('a.build img');
+            const previews = await previewImages.evaluateAll(async imgs => {
+              await Promise.all(imgs.map(async img => {
+                img.loading = 'eager';
+                if (!img.complete) await new Promise((resolve, reject) => {
+                  img.addEventListener('load', resolve, { once: true });
+                  img.addEventListener('error', () => reject(new Error('Image failed to load: ' + img.currentSrc)), { once: true });
+                });
+                if (typeof img.decode === 'function') await img.decode();
+              }));
+              return imgs.map(img => ({
+                src: img.getAttribute('src'),
+                complete: img.complete,
+                naturalWidth: img.naturalWidth,
+                naturalHeight: img.naturalHeight
+              }));
+            });
+            if (previews.length !== 6) throw new Error('Expected six featured app preview images');
+            const brokenPreviews = previews.filter(img =>
+              !img.src || !img.src.includes('/assets/previews/') ||
+              !img.complete || img.naturalWidth <= 0 || img.naturalHeight <= 0
+            );
+            if (brokenPreviews.length) throw new Error('Featured app preview images failed to render: ' + JSON.stringify(brokenPreviews));
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Portfolio mobile layout overflows');
             const portrait = page.locator('.profile-portrait');
             if (!(await portrait.evaluate(img => img.complete && img.naturalWidth > 0))) throw new Error('Portfolio portrait did not load');

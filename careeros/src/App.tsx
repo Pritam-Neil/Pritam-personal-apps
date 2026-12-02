@@ -34,42 +34,20 @@ function parseCsv(source: string): string[][] {
 
 function App() {
   const [jobs, setJobs] = useState<Job[]>(() => {
-    let stored: Job[] = [];
+    // Personal records remain in this browser's localStorage. The public build
+    // intentionally ships with no preloaded opportunities or personal shortlist.
     try {
       const raw = localStorage.getItem('careeros-jobs');
-      if (raw) {
-        const parsed = JSON.parse(raw) as unknown;
-        if (Array.isArray(parsed)) stored = parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && !job.id.startsWith('demo-') && typeof job.company === 'string' && typeof job.role === 'string');
-      }
-    } catch { stored = []; }
-    // Bundle the curated shortlist into the app: first paint never depends on a
-    // runtime JSON request or on GitHub Pages subpath/cache behaviour.
-    const merged = [...stored];
-    for (const seed of curatedData.opportunities as Job[]) {
-      const key = [seed.company, seed.role].map(v => v.trim().toLowerCase()).join('|');
-      const index = merged.findIndex(job => job.id === seed.id || [job.company, job.role].map(v => v.trim().toLowerCase()).join('|') === key);
-      if (index >= 0) {
-        const existing = merged[index];
-        merged[index] = {
-          ...existing, ...seed,
-          stage: existing.stage,
-          appliedAt: existing.appliedAt,
-          followUp: existing.followUp,
-          expectedSalaryInr: existing.expectedSalaryInr?.trim() ? existing.expectedSalaryInr : seed.expectedSalaryInr
-        };
-      } else merged.push(seed);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw) as unknown;
+      if (!Array.isArray(parsed)) return [];
+      return parsed.filter((job): job is Job =>
+        !!job && typeof job.id === 'string' &&
+        typeof job.company === 'string' && typeof job.role === 'string'
+      );
+    } catch {
+      return [];
     }
-    const unique = new Map<string, Job>();
-    for (const job of merged) {
-      const key = [job.company, job.role].map(v => v.trim().toLowerCase()).join('|');
-      const previous = unique.get(key);
-      if (!previous) unique.set(key, job);
-      else unique.set(key, {
-        ...previous,
-        expectedSalaryInr: previous.expectedSalaryInr?.trim() ? previous.expectedSalaryInr : job.expectedSalaryInr
-      });
-    }
-    return [...unique.values()];
   });
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');

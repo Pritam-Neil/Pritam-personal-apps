@@ -412,6 +412,32 @@ jobs:
               if (!imageUrl || !imageUrl.endsWith('/assets/profile-portrait.jpg')) throw new Error('Unexpected social preview image URL: ' + selector);
               if (!fs.existsSync(path.resolve('site/assets/profile-portrait.jpg'))) throw new Error('Social preview image asset is missing');
             }
+            // Keep social previews and canonical URLs consistent across every editorial page.
+            for (const [file, canonical, title] of [
+              ['site/index.html', 'https://pritam-neil.github.io/Pritam-personal-apps/', 'Pritam Bhattacharjee'],
+              ['site/experience/index.html', 'https://pritam-neil.github.io/Pritam-personal-apps/experience/', 'Product work — Pritam Bhattacharjee'],
+              ['site/about/index.html', 'https://pritam-neil.github.io/Pritam-personal-apps/about/', 'Life outside work — Pritam Bhattacharjee']
+            ]) {
+              await page.goto('file://' + path.resolve(file));
+              if (!(await page.title()).includes(title)) throw new Error('Unexpected page title: ' + file);
+              for (const selector of ['meta[name="description"]','meta[property="og:title"]','meta[property="og:description"]','meta[name="twitter:card"]','meta[name="twitter:title"]','meta[name="twitter:description"]','meta[property="og:image"]','meta[name="twitter:image"]','link[rel="canonical"]']) {
+                if (await page.locator(selector).count() !== 1) throw new Error('Missing or duplicated page metadata in ' + file + ': ' + selector);
+                const value = await page.locator(selector).getAttribute('content') || await page.locator(selector).getAttribute('href');
+                if (!value || !value.trim()) throw new Error('Empty page metadata in ' + file + ': ' + selector);
+              }
+              if (await page.locator('link[rel="canonical"]').getAttribute('href') !== canonical) throw new Error('Canonical URL mismatch: ' + file);
+              for (const selector of ['meta[property="og:image"]','meta[name="twitter:image"]']) {
+                const imageUrl = await page.locator(selector).getAttribute('content');
+                if (!imageUrl || !imageUrl.endsWith('/assets/profile-portrait.jpg')) throw new Error('Unexpected social preview image URL in ' + file + ': ' + selector);
+              }
+              const duplicateIds = await page.locator('[id]').evaluateAll(nodes => {
+                const ids = nodes.map(node => node.id);
+                return ids.filter((id, index) => ids.indexOf(id) !== index);
+              });
+              if (duplicateIds.length) throw new Error('Duplicate IDs on ' + file + ': ' + duplicateIds.join(', '));
+            }
+            if (!fs.existsSync(path.resolve('site/assets/profile-portrait.jpg'))) throw new Error('Shared social preview image asset is missing');
+            await page.goto('file://' + path.resolve('site/index.html'));
             if (await page.locator('.hero h1').innerText() !== 'Hi, I’m Pritam. I build products at the intersection of AI, people, and possibility.') throw new Error('Homepage hero copy does not match the user-selected Option 6 positioning');
             if (await page.locator('.hero h1 .highlight').innerText() !== 'possibility.') throw new Error('Green emphasis must remain on the user-selected word possibility');
             const motionStyles = await page.locator('style').first().innerText();

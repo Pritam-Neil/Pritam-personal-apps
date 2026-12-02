@@ -413,10 +413,10 @@
     "salary": "₹32–56 LPA estimated by third-party listing; not employer-confirmed",
     "workMode": "Remote",
     "fit": 86,
-    "nextStep": "Priority A2 — apply if compensation band can stretch; tailor platform CV to APIs, data contracts, AI model services, agentic workflows and platform adoption.",
+    "nextStep": "Official listing is live and remote India, but explicitly requires regular overlap with US business hours. This conflicts with the user's work-life-balance constraint. Technical scope also expects 3+ years owning data/ML/cloud platform products and strong cloud/data-contract/MLOps depth not yet substantiated. Deprioritise unless schedule and depth expectations are clarified.",
     "followUp": "",
     "appliedAt": "",
-    "notes": "The saved Ashby URL was incorrect: it resolves to Senior Product Manager-CX, not this role. The matching UtilityAI Pro Platform vacancy is currently indexed on Indeed as a Bidgely Senior Product Manager role, India remote with regular US-hours overlap. Owns the shared utility data foundation, ingestion/canonical data model, model services, platform APIs and data contracts for downstream applications and agents. Strong platform/data/AI fit; domain gap in energy utilities and smart-meter data. Apply only after confirming the official Bidgely application route with the recruiter; Indeed is the currently verified listing, not an employer-hosted URL.",
+    "notes": "Current Senior Product Manager – UtilityAI Pro Platform listing is live, India remote, reports to Director of Product, with regular US-business-hours overlap. Strong overlap with enterprise SaaS, AI and platform strategy, but hard requirements include 3+ years owning data/ML/cloud platform product, cloud-native/containerized/distributed systems, data contracts, cloud ecosystems (Azure/AWS/GCP), data quality/lineage and MLOps. These specifics are not fully evidenced in current CV. The regular US-hours overlap is a significant WLB concern given user's preference to avoid recurring night work. Salary not disclosed. No application submitted.",
     "id": "bidgely-senior-product-manager-utilityai-pro-platform-21"
   },
   {

@@ -1,4 +1,3 @@
-import curatedData from '../opportunities.json';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { Activity, ArrowUpRight, BriefcaseBusiness, CalendarClock, Check, ChevronDown, CirclePlus, Download, Filter, Search, Target, Trash2, X } from 'lucide-react';
 

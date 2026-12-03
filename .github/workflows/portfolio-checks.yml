@@ -207,10 +207,34 @@ jobs:
               await checkKeyboardAndMotion('Checkmate');
 
               await open('games/index.html');
-              if (await page.locator('.game').count() !== 5) throw new Error('Playroom should list five games');
+              if (await page.locator('.game').count() !== 11) throw new Error('Playroom should list eleven games');
               await checkMobile('Playroom');
+
+              await open('games/arcade/index.html');
+              if (!(await page.title()).includes('Playroom Arcade')) throw new Error('Playroom Arcade title missing');
+              const arcadeGames = [
+                ['scrabble','Word Scrabble'],['snake','Snake'],['pinball','Pinball'],
+                ['invaders','Space Invaders'],['breaker','Brick Breaker'],['candy','Candy Crush']
+              ];
+              for (const [id,title] of arcadeGames) {
+                await page.locator('.gamepick[data-game="' + id + '"]').click();
+                if (await page.locator('#gameTitle').innerText() !== title) throw new Error('Arcade game did not load: ' + title);
+                if (await page.locator('#gameMount').locator('canvas, .scrabble').count() === 0) throw new Error(title + ' game surface is missing');
+                if (id === 'scrabble') {
+                  await page.locator('.tile').first().click();
+                  if (await page.locator('[data-slot].selected').count() !== 1) throw new Error('Word Scrabble tile selection failed');
+                }
+                if (id === 'snake') await page.keyboard.press('ArrowUp');
+                if (id === 'pinball' || id === 'invaders' || id === 'breaker') await page.keyboard.press('Space');
+                if (id === 'candy') {
+                  await page.locator('[data-y="0"][data-x="0"]').click();
+                  await page.locator('[data-y="0"][data-x="1"]').click();
+                  if (await page.locator('.scrabble [data-y]').count() !== 64) throw new Error('Candy Crush board should contain 64 sweets');
+                }
+              }
+              await checkMobile('Playroom Arcade');
               if (errors.length) throw new Error(errors.join('\\n'));
-              console.log('All five games and Playroom browser smoke tests passed.');
+              console.log('All eleven Playroom games and six new Arcade browser smoke tests passed.');
             } finally {
               await browser.close();
             }

@@ -159,7 +159,16 @@ jobs:
               await submitWord('CORD', 1);
               await submitWord('CARD', 2);
               await submitWord('WARD', 3);
-              await submitWord('WARM', 4, 'Beautifully done');
+              await submitWord('WARM', 4, 'Level complete');
+              if (!(await page.locator('#winOverlay').evaluate(el => el.classList.contains('show')))) throw new Error('Wordcraft must show a prominent level-complete modal');
+              if (!(await page.locator('#winTitle').innerText()).includes('Beautifully done')) throw new Error('Wordcraft achievement title missing');
+              if (await page.locator('#winMoves').innerText() !== '4') throw new Error('Wordcraft modal move count incorrect');
+              if (!(await page.locator('#winRating').innerText()).includes('PAR')) throw new Error('Wordcraft modal achievement missing');
+              await page.locator('#reviewPath').click();
+              if (await page.locator('#winOverlay').evaluate(el => el.classList.contains('show'))) throw new Error('Review My Path should close the modal');
+              await page.locator('#winOverlay').evaluate(el => el.classList.add('show'));
+              await page.locator('#playAgain').click();
+              if (await page.locator('#moves').innerText() !== '0') throw new Error('Play Again should reset Wordcraft');
               if (!(await page.locator('#result').innerText()).includes('Solved in 4 moves')) throw new Error('Wordcraft completion summary is incorrect');
               if (await page.locator('#slots .filled').count() !== 3) throw new Error('Wordcraft should show only the three intermediate words after solving');
               await page.locator('#reset').click();

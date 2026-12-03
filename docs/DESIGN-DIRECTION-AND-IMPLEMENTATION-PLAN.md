@@ -98,7 +98,7 @@ The homepage must feel like a visual introduction and navigation hub, not a comp
 
 1. **Hero** — one strong positioning statement, a short supporting line, two clear actions and a compact proof strip. Keep the abstract system visual as the visual anchor.
 2. **Selected work** — three high-impact featured project cards (Enterprise platforms, AI products, Platform foundations). Each card gets one strong visual, a concise outcome-led sentence and a clear path to its case study.
-3. **Career snapshot** — a compact visual timeline or progression strip showing Economics → Entrepreneurship → Product / Enterprise → AI. Include only a few milestone labels; link to the full Experience page for the detailed story. Integrate leadership proof into this section rather than creating a separate leadership section.
+3. **Career snapshot** — the single career timeline on the homepage, showing Economics → Entrepreneurship → Product / Enterprise → AI. Include only a few milestone labels and concise context. This is the one place for the career timeline; do not repeat it in the case-study showcase or individual case-study pages. Integrate leadership proof into this section rather than creating a separate leadership section.
 4. **Beyond work / builds** — a compact visual strip featuring selected personal builds and a single route to Playroom and Life Outside Work. Keep this optional/short if the strongest assets are not ready.
 
 **Footer:** contact, CV and professional links. The footer is navigation, not another content section.
@@ -106,7 +106,7 @@ The homepage must feel like a visual introduction and navigation hub, not a comp
 **Content limits and editorial rules**
 - [ ] Avoid separate homepage sections for leadership, product principles, skills/tool lists, long career history and detailed biography.
 - [ ] Move detailed leadership examples and team structure to Experience / relevant case studies.
-- [ ] Move detailed career milestones and employment history to the Experience page and CV.
+- [ ] Keep the homepage as the single home for the visual career timeline; detailed role descriptions and employment history belong in the CV / Experience content without recreating a second timeline.
 - [ ] Move product principles and methodology into case studies where demonstrated by real decisions.
 - [ ] Keep homepage copy concise: headline, one supporting paragraph, short card descriptions and minimal labels.
 - [ ] Prefer visual proof (product imagery, diagrams, selected outcomes) over explanatory paragraphs.
@@ -140,7 +140,9 @@ The homepage must feel like a visual introduction and navigation hub, not a comp
 - [ ] Make the full card or a clearly indicated action navigable and keyboard accessible.
 
 ### 5.4 Career evolution
-- [ ] Create an interactive but readable timeline for the Experience page; use only a compact career snapshot on the homepage.
+- [ ] Create one compact, interactive career timeline on the homepage only.
+- [ ] Do not add a career timeline to the Selected Work / case-studies section or repeat it on individual case-study pages.
+- [ ] Keep case studies focused on the lifecycle of each product/project, not the user's overall career chronology.
 - [ ] Show the progression from Economics to entrepreneurship to technology/product leadership.
 - [ ] Include Sharent, QCI/STINCT, IRCTC and Skill India work, Epiphany Labs / StickMe Notes and Stackbox, with dates and claims checked against the CV.
 - [ ] Explain transitions and learning, not just employer names.
@@ -205,7 +207,7 @@ Every substantial case study should use a consistent narrative while allowing pr
 - [ ] Hero system visual: subtle connected-node or workflow animation.
 - [ ] Project cards: restrained image/visual reveal on hover and focus.
 - [ ] Metrics: optional count-up, only when it does not impair comprehension.
-- [ ] Career timeline: progressive reveal with a static fallback.
+- [ ] Homepage career timeline: progressive reveal with a static fallback; do not repeat this interaction in case studies.
 - [ ] Case-study chapter navigation: sticky on desktop, compact accessible navigation on mobile.
 - [ ] Diagrams: optional user-controlled exploration/highlighting.
 - [ ] Theme change: smooth transition without excessive flashing.
@@ -317,7 +319,8 @@ The redesign is not complete until:
 | Date | Update |
 |---|---|
 | 2026-12-03 | Approved Precision × Flux; teal/mint replaces lime; light and dark modes; bold visual direction. Plan created before implementation. |
-| 2026-12-03 | Approved initial visual direction. Requested a leaner homepage: four primary sections (Hero, Selected Work, Career Snapshot, Beyond Work/Builds), with detailed leadership, timeline and product principles moved to deeper pages. |
+| 2026-12-03 | Approved initial visual direction. Requested a leaner homepage: four primary sections (Hero, Selected Work, Career Snapshot, Beyond Work/Builds), with detailed leadership and product principles moved to deeper pages. |
+| 2026-12-03 | Clarified that the career timeline belongs only in the homepage Career Snapshot; do not duplicate it in the Selected Work/case-study section or individual case-study pages. |
 
 ## 15. Decision log
 
@@ -330,5 +333,6 @@ The redesign is not complete until:
 | Theme modes | Approved — light and dark toggle |
 | Visual intensity | Approved — bold |
 | Homepage content density | Approved — lean, visual-first, fewer sections |
-| Homepage structure | Proposed — Hero, Selected Work, Career Snapshot, Beyond Work/Builds, Footer |
+| Homepage structure | Proposed — Hero, Selected Work, Career Snapshot (single career timeline), Beyond Work/Builds, Footer |
+| Career timeline placement | Approved — homepage only; no duplicate in case studies |
 | Implementation | Pending refined homepage and case-study mockup review |

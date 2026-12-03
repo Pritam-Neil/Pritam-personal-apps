@@ -2,7 +2,7 @@
 
 **Project:** Pritam Bhattacharjee — personal portfolio  
 **Repository:** `Pritam-Neil/Pritam-personal-apps`  
-**Status:** Design direction approved; implementation not started  
+**Status:** Design direction and first interactive mockups approved for review; implementation not started  
 **Last updated:** 2026-12-03
 
 > This document is the source of truth for the portfolio redesign. Update the checkboxes and decision log as work progresses. Do not mark a task complete until it has been implemented and verified.
@@ -24,8 +24,8 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 - [x] Review and approve the initial Precision × Flux visual direction and homepage/case-study concept.
 - [x] Request a lighter, less text-heavy homepage with fewer, stronger sections.
 - [x] Refine the homepage information architecture to four sections: Hero, Selected Work, Career Snapshot and Beyond Work / Builds.
-- [ ] Produce a detailed visual mockup for the four-section homepage and the chapter-based case-study template.
-- [ ] Approve the refined homepage and detailed case-study mockups before changing the live site.
+- [x] Produce a detailed interactive visual mockup for the four-section homepage and chapter-based case-study template (`site/design-preview/index.html`).
+- [ ] Obtain user approval or requested revisions to the refined homepage and detailed case-study mockups before changing the live site.
 - [ ] Implement only after the design review checkpoint.
 
 ## 2. Brand and visual system
@@ -81,7 +81,7 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 
 ## 4. Site-wide information architecture
 
-- [ ] Homepage — concise hero, selected work, one career snapshot, compact builds strip and footer navigation.
+- [x] Homepage design prototype — concise hero, selected work, one career snapshot, compact builds strip and footer navigation. Live homepage implementation remains pending approval.
 - [ ] Experience / Case studies — detailed product stories with consistent chapter structure.
 - [ ] AI product stories — Prism AI, Sentinel and other verified AI work, with production status clearly stated.
 - [ ] CV hub — tailored CV paths and downloadable files, with consistent visual identity and print-friendly layouts.
@@ -344,3 +344,10 @@ The redesign is not complete until:
 - [x] Confirmed the current homepage still uses the previous lime/acid-green palette and the existing pages do not yet share the approved Precision × Flux system.
 - [x] Corrected the remaining homepage information-architecture and Phase 2 wording so the single career snapshot and compact builds strip are explicit; no separate leadership section is planned.
 - [ ] Prepare reviewable homepage and case-study mockups before live-site implementation.
+
+
+### 2026-12-03 — First interactive design prototype
+- Created `site/design-preview/index.html` with switchable homepage and YMS case-study views, light/dark theme toggle, responsive layouts and illustrative product/system visuals.
+- The preview is separate from the live homepage. No live portfolio page has been changed.
+- The YMS case-study content is explicitly a narrative/layout prototype; production screenshots, detailed capabilities, dates, ownership and impact evidence remain to be verified.
+- Next checkpoint: user review of the preview. Do not implement the live redesign until approved.

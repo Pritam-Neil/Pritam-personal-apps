@@ -91,6 +91,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test all games in Chromium
         run: |
+          sed -n '/<script>/,/<\/script>/p' games/arcade/index.html | sed '1d;$d' > /tmp/arcade.js
+          node --check /tmp/arcade.js
           node <<'NODE'
           const { chromium } = require('playwright');
           const path = require('node:path');

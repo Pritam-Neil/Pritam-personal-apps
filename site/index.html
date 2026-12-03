@@ -21,6 +21,7 @@
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
     :root{color-scheme:light;--paper:#f4f2ec;--ink:#17211d;--muted:#66716b;--line:#d8d9d0;--acid:#c8f169;--acid-dark:#a8d84a;--orange:#ef754d;--card:#fffefa;--dark:#17231f;--navy:#244f7b;--blue-soft:#e6edf4;--max:1160px;font-family:'DM Sans',Arial,sans-serif}
+    .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:12px 16px;border-radius:3px;font:700 11px "DM Mono",monospace}.skip-link:focus{top:12px}
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}.shell{width:min(var(--max),calc(100% - 64px));margin:auto}
     .mono,.eyebrow,.nav a,.meta,.tag,.metric-label,.index,.status,.footnote{font-family:'DM Mono',monospace}
     .nav-wrap{position:sticky;top:0;z-index:20;background:rgba(244,242,236,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(23,33,29,.1)}
@@ -216,15 +217,16 @@ main>.shell.section>.section-head{margin-bottom:34px}
 </style>
 </head>
 <body>
-  <div class="nav-wrap"><div class="shell nav">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="nav-wrap" id="top"><div class="shell nav">
     <a class="brand" href="#top" aria-label="Pritam Bhattacharjee home"><span class="brand-mark">PB</span><span>Pritam Bhattacharjee</span></a>
-    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+    <nav class="nav-links" id="navLinks" aria-label="Page navigation">
       <a href="#journey">JOURNEY</a><a href="#work">IMPACT</a><a href="#leadership">LEADERSHIP</a><a href="#builds">BUILDS</a><a href="#about">ABOUT</a><a href="./about/">LIFE OUTSIDE WORK ↗</a><a href="./experience/">CASE STUDIES ↗</a>
     </nav>
     <a class="nav-cv" href="./cv/">CV <span aria-hidden="true">↗</span></a>
     <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu +</button>
   </div></div>
-  <main id="top">
+  <main id="main-content">
     <section class="shell hero">
       <div>
         <h1 class="hero-heading">Hi, I’m Pritam. I build products at the intersection of AI, people, and <span class="highlight">possibility.</span></h1>

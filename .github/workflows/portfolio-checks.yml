@@ -167,11 +167,11 @@ jobs:
               if (!(await page.locator('#winRating').innerText()).includes('PAR')) throw new Error('Wordcraft modal achievement missing');
               await page.locator('#reviewPath').click();
               if (await page.locator('#winOverlay').evaluate(el => el.classList.contains('show'))) throw new Error('Review My Path should close the modal');
+              if (!(await page.locator('#result').innerText()).includes('Solved in 4 moves')) throw new Error('Wordcraft completion summary is incorrect');
+              if (await page.locator('#slots .filled').count() !== 3) throw new Error('Wordcraft should show only the three intermediate words after solving');
               await page.locator('#winOverlay').evaluate(el => el.classList.add('show'));
               await page.locator('#playAgain').click();
               if (await page.locator('#moves').innerText() !== '0') throw new Error('Play Again should reset Wordcraft');
-              if (!(await page.locator('#result').innerText()).includes('Solved in 4 moves')) throw new Error('Wordcraft completion summary is incorrect');
-              if (await page.locator('#slots .filled').count() !== 3) throw new Error('Wordcraft should show only the three intermediate words after solving');
               await page.locator('#reset').click();
               for (const [word, moves] of [['CORD',1],['CARD',2],['WARD',3],['HARD',4],['HARM',5]]) await submitWord(word, moves, moves === 5 ? 'fifth move' : 'Good move');
               if (!(await page.locator('#message').innerText()).includes('fifth move') || !(await page.locator('#guess').isDisabled())) throw new Error('Wordcraft did not enforce its five-move limit');

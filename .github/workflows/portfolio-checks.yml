@@ -161,7 +161,8 @@ jobs:
               await submitWord('WARD', 3);
               await submitWord('WARM', 4, 'Level complete');
               if (!(await page.locator('#winOverlay').evaluate(el => el.classList.contains('show')))) throw new Error('Wordcraft must show a prominent level-complete modal');
-              if (!(await page.locator('#winOverlay').innerText()).includes('LEVEL COMPLETE')) throw new Error('Wordcraft achievement heading missing');
+              if (!(await page.locator('#winOverlay .win-kicker').textContent()).includes('LEVEL COMPLETE')) throw new Error('Wordcraft achievement heading missing');
+              if (await page.locator('#winOverlay').evaluate(el => getComputedStyle(el).visibility) !== 'visible') throw new Error('Wordcraft achievement modal is not visibly displayed');
               if (await page.locator('#winMoves').innerText() !== '4') throw new Error('Wordcraft modal move count incorrect');
               if (!(await page.locator('#winRating').innerText()).includes('PAR')) throw new Error('Wordcraft modal achievement missing');
               await page.locator('#reviewPath').click();

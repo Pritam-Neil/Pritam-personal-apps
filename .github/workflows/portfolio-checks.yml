@@ -219,7 +219,7 @@ jobs:
               for (const [id,title] of arcadeGames) {
                 await page.locator('.gamepick[data-game="' + id + '"]').click();
                 if (await page.locator('#gameTitle').innerText() !== title) throw new Error('Arcade game did not load: ' + title);
-                if (await page.locator('#gameMount').locator('canvas, .scrabble').count() === 0) throw new Error(title + ' game surface is missing');
+                if (await page.locator('#gameMount').locator('canvas, .scrabble').count() === 0) throw new Error(title + ' game surface is missing; runtime errors: ' + errors.join(' | '));
                 if (id === 'scrabble') {
                   await page.locator('.tile').first().click();
                   if (await page.locator('[data-slot].selected').count() !== 1) throw new Error('Word Scrabble tile selection failed');

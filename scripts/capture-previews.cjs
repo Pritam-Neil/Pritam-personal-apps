@@ -21,7 +21,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     page.setDefaultTimeout(15000);
     const apps = [
       ['agentlab','AgentLab'],['careeros','CareerOS'],['ridepack','Ridepack'],
-      ['jarvis','JARVIS'],['wealthpilot','WealthPilot'],['games/pattern','Pattern'],['games/arcade','Playroom Arcade']
+      ['jarvis','JARVIS'],['wealthpilot','WealthPilot'],['games/pattern','Pattern']
     ];
     for (const [route,name] of apps) {
       const response = await page.goto('http://127.0.0.1:4173/'+route+'/', { waitUntil: 'networkidle' });

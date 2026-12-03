@@ -21,7 +21,10 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 - [x] Use Flux teal as the primary signature accent in both themes.
 - [x] Remove lime/acid-green accents completely from the portfolio identity.
 - [x] Keep the portfolio's content and claims accurate; distinguish production work, prototypes and concepts.
-- [ ] Review detailed homepage and case-study mockups before changing the live site.
+- [x] Review and approve the initial Precision × Flux visual direction and homepage/case-study concept.
+- [x] Request a lighter, less text-heavy homepage with fewer, stronger sections.
+- [ ] Refine the homepage information architecture and visual mockup to reflect the reduced section count.
+- [ ] Approve the refined homepage and detailed case-study mockups before changing the live site.
 - [ ] Implement only after the design review checkpoint.
 
 ## 2. Brand and visual system
@@ -87,6 +90,32 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 
 ## 5. Homepage plan
 
+### 5.0 Homepage simplification — approved direction
+
+The homepage must feel like a visual introduction and navigation hub, not a compressed CV or a long-form biography. Reduce the number of standalone sections and move supporting detail into the relevant case studies, Experience page, CV and Life Outside Work page.
+
+**Target structure: four primary content sections plus the header/footer:**
+
+1. **Hero** — one strong positioning statement, a short supporting line, two clear actions and a compact proof strip. Keep the abstract system visual as the visual anchor.
+2. **Selected work** — three high-impact featured project cards (Enterprise platforms, AI products, Platform foundations). Each card gets one strong visual, a concise outcome-led sentence and a clear path to its case study.
+3. **Career snapshot** — a compact visual timeline or progression strip showing Economics → Entrepreneurship → Product / Enterprise → AI. Include only a few milestone labels; link to the full Experience page for the detailed story. Integrate leadership proof into this section rather than creating a separate leadership section.
+4. **Beyond work / builds** — a compact visual strip featuring selected personal builds and a single route to Playroom and Life Outside Work. Keep this optional/short if the strongest assets are not ready.
+
+**Footer:** contact, CV and professional links. The footer is navigation, not another content section.
+
+**Content limits and editorial rules**
+- [ ] Avoid separate homepage sections for leadership, product principles, skills/tool lists, long career history and detailed biography.
+- [ ] Move detailed leadership examples and team structure to Experience / relevant case studies.
+- [ ] Move detailed career milestones and employment history to the Experience page and CV.
+- [ ] Move product principles and methodology into case studies where demonstrated by real decisions.
+- [ ] Keep homepage copy concise: headline, one supporting paragraph, short card descriptions and minimal labels.
+- [ ] Prefer visual proof (product imagery, diagrams, selected outcomes) over explanatory paragraphs.
+- [ ] Avoid repeating the same metrics in multiple sections.
+- [ ] Use progressive disclosure: visitors can click through for detail rather than seeing every detail on the homepage.
+- [ ] Keep the page visually rich through composition, imagery and whitespace, not by adding more sections.
+
+**Homepage success test:** a first-time visitor should understand who Pritam is, what kind of products he builds, the scale/context of his work and where to explore more within the first screen and one short scroll.
+
 ### 5.1 Header and navigation
 - [ ] Create a clean responsive header with name/wordmark.
 - [ ] Keep primary navigation concise: Work, Experience, Life Outside Work (and other destinations where appropriate).
@@ -111,14 +140,14 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 - [ ] Make the full card or a clearly indicated action navigable and keyboard accessible.
 
 ### 5.4 Career evolution
-- [ ] Create an interactive but readable timeline.
+- [ ] Create an interactive but readable timeline for the Experience page; use only a compact career snapshot on the homepage.
 - [ ] Show the progression from Economics to entrepreneurship to technology/product leadership.
 - [ ] Include Sharent, QCI/STINCT, IRCTC and Skill India work, Epiphany Labs / StickMe Notes and Stackbox, with dates and claims checked against the CV.
 - [ ] Explain transitions and learning, not just employer names.
 - [ ] Provide a useful static fallback when motion or JavaScript is unavailable.
 
 ### 5.5 Leadership and product craft
-- [ ] Explain leadership of a 17-person team (5 APMs and 12 QAs) accurately.
+- [ ] Explain leadership of a 17-person team (5 APMs and 12 QAs) accurately on the Experience page / relevant case study; show only a concise proof point on the homepage.
 - [ ] Highlight mentoring and growing QAs into APM roles where appropriate.
 - [ ] Show product operating principles and examples of cross-functional execution.
 - [ ] Avoid unsupported claims about revenue, savings or business impact.
@@ -288,6 +317,7 @@ The redesign is not complete until:
 | Date | Update |
 |---|---|
 | 2026-12-03 | Approved Precision × Flux; teal/mint replaces lime; light and dark modes; bold visual direction. Plan created before implementation. |
+| 2026-12-03 | Approved initial visual direction. Requested a leaner homepage: four primary sections (Hero, Selected Work, Career Snapshot, Beyond Work/Builds), with detailed leadership, timeline and product principles moved to deeper pages. |
 
 ## 15. Decision log
 
@@ -299,4 +329,6 @@ The redesign is not complete until:
 | Lime / acid green | Rejected — do not use |
 | Theme modes | Approved — light and dark toggle |
 | Visual intensity | Approved — bold |
-| Implementation | Pending detailed mockup review |
+| Homepage content density | Approved — lean, visual-first, fewer sections |
+| Homepage structure | Proposed — Hero, Selected Work, Career Snapshot, Beyond Work/Builds, Footer |
+| Implementation | Pending refined homepage and case-study mockup review |

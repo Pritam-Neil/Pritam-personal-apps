@@ -463,6 +463,14 @@ body{background:#f0efe8;background-image:radial-gradient(#1728200b .7px,transpar
 @media(max-width:650px){.case-index{grid-template-columns:1fr}.index-card{min-height:190px}.index-card h2{font-size:22px}}
 
  .top-nav{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}.skip-link{position:absolute;z-index:1000;left:16px;top:-60px;padding:10px 14px;background:#172820;color:#fff;font:600 12px sans-serif}.skip-link:focus{top:12px}
+
+/* Contrast correction for dark case-study index cards. */
+.index-card:not(:nth-child(3)) h2{color:#f4f2ec}
+.index-card:not(:nth-child(3)) .preview-impact{color:#c8ef83}
+.index-card:not(:nth-child(3)) .preview-link{color:#c8ef83;border-color:#ffffff35}
+.index-card:not(:nth-child(3)):hover .preview-link{color:#ffffff}
+.index-card:nth-child(3) h2{color:#17211d}
+.index-card:nth-child(3) .preview-impact,.index-card:nth-child(3) .preview-link{color:#35452d;border-color:#17282045}
 </style></head>
 <body><a class="skip-link" href="#main-content">Skip to content</a><div class="wrap">
 <header class="top"><nav class="top-nav" aria-label="Page navigation"><a class="brand" href="../"><i>PB.</i>Pritam Bhattacharjee</a><a class="back" href="../">← Back to portfolio</a></nav></header>

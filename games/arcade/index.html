@@ -39,7 +39,7 @@ function initPinball(){
  function key(k){
   if(k==='ArrowLeft'||k==='a')fl|=1;
   if(k==='ArrowRight'||k==='d')fl|=2;
-  if(k===' '&&!launched&&!dead){launched=true;ball.x=260;ball.y=360;ball.vx=(Math.random()-.5)*1.4;ball.vy=-9.2}
+  if(k===' '&&!launched&&!dead){launched=true;ball.x=Math.random()<.5?205:315;ball.y=360;ball.vx=(Math.random()-.5)*1.0;ball.vy=-9.2}
  }
  function keyup(k){if(k==='ArrowLeft'||k==='a')fl&=~1;if(k==='ArrowRight'||k==='d')fl&=~2}
  function paint(){
@@ -71,9 +71,9 @@ function initPinball(){
    }else if(d>b.r+18)bumperCooldown.delete(i);
   });
   // Flippers only hit the ball while held, with a small forgiveness zone.
-  if(ball.y>344&&ball.y<395){
-   if((fl&1)&&ball.x>155&&ball.x<255&&ball.vy>0){ball.vy=-Math.max(7,Math.abs(ball.vy)+2.2);ball.vx-=1.5;ball.y=340}
-   if((fl&2)&&ball.x>265&&ball.x<365&&ball.vy>0){ball.vy=-Math.max(7,Math.abs(ball.vy)+2.2);ball.vx+=1.5;ball.y=340}
+  if(ball.y>338&&ball.y<398&&ball.vy>0){
+   if((fl&1)&&ball.x>145&&ball.x<265){ball.vy=-Math.max(8,Math.abs(ball.vy)+3);ball.vx-=1.8;ball.y=336}
+   if((fl&2)&&ball.x>255&&ball.x<375){ball.vy=-Math.max(8,Math.abs(ball.vy)+3);ball.vx+=1.8;ball.y=336}
   }
   if(ball.y>410){dead=true;gameOver('Ball drained');}
  }

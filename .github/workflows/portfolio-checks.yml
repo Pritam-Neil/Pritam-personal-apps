@@ -219,7 +219,9 @@ jobs:
               await checkKeyboardAndMotion('Checkmate');
 
               await open('games/index.html');
-              if (await page.locator('.game').count() !== 11) throw new Error('Playroom should list eleven games');
+              if (await page.locator('.game').count() !== 5) throw new Error('Playroom should list five standalone games, with the arcade featured separately');
+              if (await page.locator('.game.scrabble, .game.snake, .game.pinball, .game.invaders, .game.breaker, .game.candy').count() !== 0) throw new Error('Arcade games must not be duplicated in the standalone Playroom grid');
+              if (await page.locator('.featured a[href="./arcade/"]').count() !== 1) throw new Error('Dedicated Arcade feature link is missing');
               await checkMobile('Playroom');
 
               await open('games/arcade/index.html');
@@ -634,6 +636,15 @@ jobs:
             if (!(await riderPhoto.getAttribute('alt')).includes('motorcycle')) throw new Error('Rider photograph needs descriptive alt text');
             if (!(await page.locator('.road').innerText()).includes('Two wheels')) throw new Error('Rider chapter narrative is missing');
             if (!(await page.locator('.sound').innerText()).includes('GUITAR') || !(await page.locator('.sound').innerText()).includes('DANCING')) throw new Error('Music and movement chapter is incomplete');
+            const explorerCards = page.locator('.explore-card');
+            if (await explorerCards.count() !== 2) throw new Error('Explorer section should contain two editorial cards');
+            const explorerColors = await explorerCards.evaluateAll(cards => cards.map(card => ({
+              heading: getComputedStyle(card.querySelector('h3')).color,
+              paragraph: getComputedStyle(card.querySelector('p')).color,
+              background: getComputedStyle(card).backgroundColor
+            })));
+            if (explorerColors[0].heading !== 'rgb(244, 242, 236)' || explorerColors[0].paragraph !== 'rgb(210, 221, 211)') throw new Error('Dark Explorer card text contrast regressed');
+            if (explorerColors[1].heading !== 'rgb(23, 33, 29)' || explorerColors[1].paragraph !== 'rgb(77, 92, 84)') throw new Error('Light Explorer card text contrast regressed');
             await page.setViewportSize({ width: 390, height: 844 });
             if (await page.locator('body').evaluate(el => el.scrollWidth > window.innerWidth + 1)) throw new Error('Life Outside Work mobile layout overflows');
             await page.setViewportSize({ width: 1440, height: 900 });

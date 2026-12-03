@@ -2,7 +2,7 @@
 
 **Project:** Pritam Bhattacharjee — personal portfolio  
 **Repository:** `Pritam-Neil/Pritam-personal-apps`  
-**Status:** Design direction and first interactive mockups approved for review; implementation not started  
+**Status:** User redirected scope to a focused live-homepage refinement; implementation committed, verification pending  
 **Last updated:** 2026-12-03
 
 > This document is the source of truth for the portfolio redesign. Update the checkboxes and decision log as work progresses. Do not mark a task complete until it has been implemented and verified.
@@ -25,8 +25,11 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 - [x] Request a lighter, less text-heavy homepage with fewer, stronger sections.
 - [x] Refine the homepage information architecture to four sections: Hero, Selected Work, Career Snapshot and Beyond Work / Builds.
 - [x] Produce a detailed interactive visual mockup for the four-section homepage and chapter-based case-study template (`site/design-preview/index.html`).
-- [ ] Obtain user approval or requested revisions to the refined homepage and detailed case-study mockups before changing the live site.
-- [ ] Implement only after the design review checkpoint.
+- [x] User rejected the separate redesign mockup and requested a focused refinement of the existing live portfolio.
+- [x] Remove the “EARLIER CAREER · ENTREPRENEURSHIP ·” block from the homepage.
+- [x] Remove the Product philosophy section from the homepage.
+- [x] Replace lime/acid-green homepage accents with teal while retaining the existing layout and visual personality.
+- [ ] Verify live homepage rendering and responsive behaviour after deployment.
 
 ## 2. Brand and visual system
 
@@ -351,3 +354,11 @@ The redesign is not complete until:
 - The preview is separate from the live homepage. No live portfolio page has been changed.
 - The YMS case-study content is explicitly a narrative/layout prototype; production screenshots, detailed capabilities, dates, ownership and impact evidence remain to be verified.
 - Next checkpoint: user review of the preview. Do not implement the live redesign until approved.
+
+
+### 2026-12-04 — User-directed homepage refinement
+- User preferred refining the existing live portfolio rather than adopting the new standalone redesign concept.
+- Removed the “EARLIER CAREER · ENTREPRENEURSHIP ·” content block and Product philosophy section from the homepage.
+- Replaced lime/acid-green accent colours with teal in the homepage palette and accent treatments; retained the existing warm-paper layout, typography, imagery and section structure.
+- Live homepage change committed in `site/index.html` as `2accef5559ce43d2c5fb0542d3cfb988bdfd681c`.
+- Deployment and browser verification pending. The design-preview page remains a separate review artefact and is not the live homepage.

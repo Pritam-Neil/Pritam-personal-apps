@@ -23,7 +23,8 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 - [x] Keep the portfolio's content and claims accurate; distinguish production work, prototypes and concepts.
 - [x] Review and approve the initial Precision × Flux visual direction and homepage/case-study concept.
 - [x] Request a lighter, less text-heavy homepage with fewer, stronger sections.
-- [ ] Refine the homepage information architecture and visual mockup to reflect the reduced section count.
+- [x] Refine the homepage information architecture to four sections: Hero, Selected Work, Career Snapshot and Beyond Work / Builds.
+- [ ] Produce a detailed visual mockup for the four-section homepage and the chapter-based case-study template.
 - [ ] Approve the refined homepage and detailed case-study mockups before changing the live site.
 - [ ] Implement only after the design review checkpoint.
 
@@ -80,7 +81,7 @@ Combine the clarity, structure and restraint of **Precision** with the expressiv
 
 ## 4. Site-wide information architecture
 
-- [ ] Homepage — personal positioning, selected work, career evolution, leadership, builds and contact.
+- [ ] Homepage — concise hero, selected work, one career snapshot, compact builds strip and footer navigation.
 - [ ] Experience / Case studies — detailed product stories with consistent chapter structure.
 - [ ] AI product stories — Prism AI, Sentinel and other verified AI work, with production status clearly stated.
 - [ ] CV hub — tailored CV paths and downloadable files, with consistent visual identity and print-friendly layouts.
@@ -246,7 +247,7 @@ Every substantial case study should use a consistent narrative while allowing pr
 - [ ] Produce detailed homepage and case-study visual mockups.
 - [ ] Review and approve the visual mockups before implementation.
 
-**Gate:** no live-site redesign until the user approves the detailed mockups.
+**Gate:** no live-site redesign until the user approves the detailed mockups. A standalone preview/mockup may be prepared for review; it must not replace or alter the live homepage.
 
 ### Phase 1 — Audit and foundation
 - [ ] Audit existing HTML/CSS/JS, routes, assets and shared patterns.
@@ -259,8 +260,8 @@ Every substantial case study should use a consistent narrative while allowing pr
 - [ ] Implement responsive header and theme toggle.
 - [ ] Implement hero and visual system artwork.
 - [ ] Implement selected work showcase.
-- [ ] Implement career evolution timeline.
-- [ ] Implement leadership, builds and footer sections.
+- [ ] Implement the single compact career snapshot on the homepage only.
+- [ ] Implement the compact Beyond Work / Builds strip and footer navigation; do not add a standalone leadership section.
 - [ ] Validate content accuracy and links.
 
 ### Phase 3 — Case-study system
@@ -336,3 +337,10 @@ The redesign is not complete until:
 | Homepage structure | Proposed — Hero, Selected Work, Career Snapshot (single career timeline), Beyond Work/Builds, Footer |
 | Career timeline placement | Approved — homepage only; no duplicate in case studies |
 | Implementation | Pending refined homepage and case-study mockup review |
+
+
+### 2026-12-03 — Work started
+- [x] Re-audited the current homepage, Experience page, Life Outside Work page and repository structure in the approved repository only.
+- [x] Confirmed the current homepage still uses the previous lime/acid-green palette and the existing pages do not yet share the approved Precision × Flux system.
+- [x] Corrected the remaining homepage information-architecture and Phase 2 wording so the single career snapshot and compact builds strip are explicit; no separate leadership section is planned.
+- [ ] Prepare reviewable homepage and case-study mockups before live-site implementation.

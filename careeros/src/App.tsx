@@ -41,14 +41,29 @@ function App() {
     return [];
   });
   useEffect(() => {
-    if (jobs.length > 0) return;
     fetch('./opportunities.json')
       .then(response => { if (!response.ok) throw new Error('Could not load CareerOS database'); return response.json(); })
       .then((data: unknown) => {
         const records = Array.isArray(data) ? data : data && typeof data === 'object' && 'opportunities' in data && Array.isArray(data.opportunities) ? data.opportunities : [];
-        setJobs(records.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string'));
+        const published = records.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string');
+        setJobs(local => {
+          const key = (job: Job) => [job.company, job.role].map(value => value.trim().toLowerCase()).join('|');
+          const localByKey = new Map(local.map(job => [key(job), job]));
+          const merged = published.map(remote => {
+            const saved = localByKey.get(key(remote));
+            if (!saved) return remote;
+            localByKey.delete(key(remote));
+            return {
+              ...remote,
+              ...saved,
+              id: remote.id,
+              stage: saved.stage && saved.stage !== 'Saved' ? saved.stage : remote.stage || saved.stage,
+            };
+          });
+          return [...merged, ...localByKey.values()];
+        });
       })
-      .catch(() => { /* Keep locally saved records; otherwise show the empty state. */ });
+      .catch(() => { /* Keep locally saved records if the published database is unavailable. */ });
   }, []);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');

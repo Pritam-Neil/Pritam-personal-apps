@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-04",
   "opportunities": [
     {
       "id": "seed-gevernova-ai",
@@ -351,7 +351,7 @@
       "datePosted": "25 Nov 2026",
       "visaSponsorship": "Yes — the official posting explicitly offers a relocation package with visa support for candidates who need it.",
       "stage": "Saved",
-      "salary": "Not disclosed",
+      "salary": "Not disclosed by employer; indicative estimate €86k–€115k gross/year.",
       "workMode": "Hybrid",
       "fit": 54,
       "recommendedCv": "AI Product CV",
@@ -360,7 +360,7 @@
       "followUp": "",
       "appliedAt": "",
       "notes": "Visa support is explicit in the employer's own vacancy. However, this is a domain stretch: N26 asks for 5+ years in product and at least 2+ years focused on investment products or wealth management, plus investment-partner/regulatory experience. Your personal investing interest is not a substitute for professional domain experience. Salary is undisclosed; confirm whether the role meets the relevant German visa salary criteria.",
-      "expectedSalaryInr": "Not disclosed"
+      "expectedSalaryInr": "€86k–€115k gross/year (market estimate for Germany Senior Product roles; Glassdoor N26 Berlin Senior PM median ~€84.5k; not employer-confirmed)."
     },
     {
       "id": "visa-datasnipper-alwin-gpm-2026",
@@ -371,7 +371,7 @@
       "datePosted": "1 Dec 2026",
       "visaSponsorship": "Conditional — DataSnipper B.V. is listed on the Dutch IND recognised-sponsor register, so it can sponsor eligible permits; this vacancy does not state that it will. Confirm role-specific sponsorship and salary with the recruiter.",
       "stage": "Saved",
-      "salary": "Not disclosed",
+      "salary": "Not disclosed by employer; Glassdoor company Product Manager proxy €63k–€88k/year.",
       "workMode": "Hybrid — 3+ days onsite",
       "fit": 85,
       "recommendedCv": "AI Product CV",
@@ -380,7 +380,7 @@
       "followUp": "",
       "appliedAt": "",
       "notes": "Excellent scope match: owns the agentic runtime, integrations, document intelligence, agent-builder strategy and a team of PMs. The role requires 10+ years, AI/agentic products in production, PM-team leadership and hands-on technical depth. Your 10 years, production AI work and leadership of 5 APMs align well. Gaps: hiring/retaining PMs, architecture-level depth and audit/accounting domain. Dutch IND sponsor status is employer-level evidence, not a promise for this role. Salary is not disclosed; for applicants aged 30+, verify the current highly-skilled-migrant salary threshold (reported as €5,942 gross/month for 2026).",
-      "expectedSalaryInr": "Not disclosed"
+      "expectedSalaryInr": "€63k–€88k gross/year (Glassdoor DataSnipper Product Manager proxy, 2 reported salaries; Group Product Manager premium not verified—confirm with recruiter)."
     },
     {
       "id": "visa-lseg-ai-core-platform-2026",
@@ -391,7 +391,7 @@
       "datePosted": "1 Dec 2026",
       "visaSponsorship": "Conditional — LSEG is a licensed UK Skilled Worker sponsor and has a substantial sponsorship history; this specific vacancy does not promise sponsorship. Confirm role-level support and salary with the recruiter.",
       "stage": "Saved",
-      "salary": "Not disclosed",
+      "salary": "Not disclosed by employer; Glassdoor estimate £76k–£110k/year.",
       "workMode": "Full-time — London",
       "fit": 84,
       "recommendedCv": "Platform CV",
@@ -400,7 +400,7 @@
       "followUp": "",
       "appliedAt": "",
       "notes": "Very strong platform match: AI Gateway, MCP SDK, IAM, orchestration, reusable APIs, enterprise adoption and Responsible AI governance. The employer is on the UK Home Office Skilled Worker register; public Home Office data cited by sponsor research shows 127 certificates in 2025. Vacancy does not itself mention sponsorship. Degree wording is Computer Science/Engineering/Information Systems or equivalent experience; your Economics bachelor's means you should clarify whether your technical product/platform experience satisfies the equivalent-experience route. Financial-market data domain is a gap.",
-      "expectedSalaryInr": "Not disclosed"
+      "expectedSalaryInr": "£76k–£110k gross/year (Glassdoor estimate for this exact London posting; Indeed LSEG Senior Product Manager London average ~£96.7k)."
     },
     {
       "id": "visa-intercom-staff-ai-pm-dublin-2026",
@@ -411,7 +411,7 @@
       "datePosted": "Not disclosed — live on 2 Dec 2026",
       "visaSponsorship": "Conditional — the employer's application form says Fin sponsors immigration for some roles and encourages applicants needing sponsorship to apply. Intercom R&D Unlimited Company also has Irish employment-permit history; this does not guarantee sponsorship for this vacancy.",
       "stage": "Saved",
-      "salary": "Not disclosed",
+      "salary": "Not disclosed by employer; Glassdoor estimates vary by location: Dublin €90k–€100k; London £121k–£138k.",
       "workMode": "Hybrid — 3 days onsite",
       "fit": 89,
       "recommendedCv": "AI Product CV",
@@ -420,7 +420,7 @@
       "followUp": "",
       "appliedAt": "",
       "notes": "One of the closest role matches in this search. Owns core AI platform/agent areas, works with ML scientists and researchers, takes AI from exploration to production, defines evaluations and success metrics, and drives adoption. Strong overlap with Prism AI, agentic workflows, RAG/orchestration and enterprise product leadership. Employer's sponsorship statement is general, not a job-specific guarantee. The Irish permit record is for Intercom R&D Unlimited Company; confirm the legal employing entity and permit route. Three office days per week may affect WLB.",
-      "expectedSalaryInr": "Not disclosed"
+      "expectedSalaryInr": "Dublin: €90k–€100k gross/year (Glassdoor estimate for Staff AI Product Manager). London alternative: £121k–£138k/year (Glassdoor estimate for same title)."
     },
     {
       "id": "visa-intercom-senior-customer-agent-london-2026",
@@ -431,7 +431,7 @@
       "datePosted": "Not disclosed — live on 2 Dec 2026",
       "visaSponsorship": "Conditional — the employer's application form says Fin sponsors immigration for some roles. Intercom Software UK Limited is on the UK Skilled Worker sponsor register; this advert does not confirm sponsorship for this vacancy.",
       "stage": "Saved",
-      "salary": "Not disclosed",
+      "salary": "Not disclosed by employer; Glassdoor London Senior Product Manager proxy £121k–£139k/year.",
       "workMode": "Hybrid — 3 days onsite",
       "fit": 81,
       "recommendedCv": "AI Product CV",
@@ -440,7 +440,7 @@
       "followUp": "",
       "appliedAt": "",
       "notes": "Owns a significant product area in AI-powered customer engagement; asks for AI/LLM fluency, APIs, SaaS infrastructure, customer problem framing, roadmaps and measurable outcomes. Your enterprise AI and workflow background transfers well. Less direct experience in messaging/customer-support products. Employer confirms it sponsors some roles, and its UK legal entity has a Skilled Worker licence, but the vacancy-specific decision is not guaranteed. Three days in office.",
-      "expectedSalaryInr": "Not disclosed"
+      "expectedSalaryInr": "£121k–£139k gross/year (Glassdoor estimate for Intercom Senior Product Manager roles in London; role-specific Customer Agent band not published)."
     },
     {
       "id": "visa-intercom-staff-customer-agent-2026",
@@ -451,7 +451,7 @@
       "datePosted": "27 Nov 2026",
       "visaSponsorship": "Conditional — Fin says it sponsors immigration for some roles. Intercom has Irish employment-permit history and a UK Skilled Worker sponsor licence; the job does not specify which locations/requisitions will be sponsored. No German sponsorship evidence confirmed.",
       "stage": "Saved",
-      "salary": "Not disclosed",
+      "salary": "Not disclosed by employer; location-based Glassdoor/market proxies: London £121k–£138k; Dublin €90k–€100k; Berlin approx. €121k–€145k.",
       "workMode": "Hybrid — 3 days onsite",
       "fit": 84,
       "recommendedCv": "AI Product CV",
@@ -460,7 +460,7 @@
       "followUp": "",
       "appliedAt": "",
       "notes": "Staff-level AI customer-agent product role, currently open across Berlin, Dublin and London. Responsibilities include product-area ownership, roadmap, customer discovery, AI/LLM trade-offs, APIs/SaaS and measurable outcomes. Strong overlap with production AI and enterprise workflows. The employer's general sponsorship statement is not a promise for this role; public sponsor evidence applies to Irish and UK legal entities, not automatically to the German location. Three office days per week.",
-      "expectedSalaryInr": "Not disclosed"
+      "expectedSalaryInr": "Indicative location benchmarks: London £121k–£138k/year (Glassdoor Staff AI PM estimate); Dublin €90k–€100k/year (Glassdoor Staff AI PM estimate); Berlin €121k–€145k/year (third-party estimate). Confirm exact location band with recruiter."
     },
     {
       "id": "visa-9fin-platform-dx-london-2026",
@@ -471,7 +471,7 @@
       "datePosted": "Live on 2 Dec 2026; original posting date not consistently reported",
       "visaSponsorship": "Conditional — 9fin Limited is on the UK Home Office Skilled Worker sponsor register; the vacancy itself does not mention visas or relocation. Ask the recruiter whether this role will receive a Certificate of Sponsorship.",
       "stage": "Saved",
-      "salary": "Not disclosed",
+      "salary": "Not disclosed by employer; Glassdoor estimate £90k–£100k/year.",
       "workMode": "Hybrid — office Tuesdays and Wednesdays from Jan 2027",
       "fit": 78,
       "recommendedCv": "Platform CV",
@@ -480,7 +480,7 @@
       "followUp": "",
       "appliedAt": "",
       "notes": "Owns product strategy across Developer Experience and Cloud Infrastructure, including internal user research, quarterly planning, platform adoption and impact metrics. Good B2B SaaS/platform fit and the role explicitly values AI interest. Gaps: deep developer-workflow/cloud-infrastructure experience and software/platform engineering background are listed as advantages. 9fin is a licensed UK sponsor, but the vacancy has no sponsorship commitment. Office attendance is two days weekly from Jan 2027.",
-      "expectedSalaryInr": "Not disclosed"
+      "expectedSalaryInr": "£90k–£100k gross/year (Glassdoor estimate for 9fin Senior Product Manager, London)."
     }
   ]
 }

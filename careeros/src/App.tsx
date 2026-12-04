@@ -32,20 +32,23 @@ function parseCsv(source: string): string[][] {
 }
 
 function App() {
-  const [jobs, setJobs] = useState<Job[]>([]);
+  const [jobs, setJobs] = useState<Job[]>(() => {
+    try {
+      const raw = localStorage.getItem('careeros-jobs');
+      const parsed = raw ? JSON.parse(raw) as unknown : [];
+      if (Array.isArray(parsed)) return parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string');
+    } catch { /* Fall back to the published opportunity list. */ }
+    return [];
+  });
   useEffect(() => {
-    fetch('data/opportunities.json')
+    if (jobs.length > 0) return;
+    fetch('./opportunities.json')
       .then(response => { if (!response.ok) throw new Error('Could not load CareerOS database'); return response.json(); })
       .then((data: unknown) => {
-        if (Array.isArray(data)) setJobs(data.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string'));
+        const records = Array.isArray(data) ? data : data && typeof data === 'object' && 'opportunities' in data && Array.isArray(data.opportunities) ? data.opportunities : [];
+        setJobs(records.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string'));
       })
-      .catch(() => {
-        try {
-          const raw = localStorage.getItem('careeros-jobs');
-          const parsed = raw ? JSON.parse(raw) as unknown : [];
-          if (Array.isArray(parsed)) setJobs(parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string'));
-        } catch { /* Keep the workspace empty if neither source is available. */ }
-      });
+      .catch(() => { /* Keep locally saved records; otherwise show the empty state. */ });
   }, []);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');

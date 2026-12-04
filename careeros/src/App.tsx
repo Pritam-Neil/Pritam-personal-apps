@@ -37,6 +37,11 @@ function App() {
   useEffect(() => {
     let cancelled = false;
     const isJob = (job: any): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string';
+    const normaliseJobs = (records: any[]): Job[] => records.filter(isJob).map(job => {
+      const rawFit = Number(job.fit);
+      const fit = Number.isFinite(rawFit) ? Math.max(0, Math.min(100, rawFit)) : 70;
+      return { ...job, fit };
+    });
     const load = async () => {
       let initial: Job[] = [];
       let hasCachedData = false;
@@ -44,7 +49,7 @@ function App() {
         const cached = localStorage.getItem('careeros-opportunities-v1');
         if (cached) {
           const parsed: unknown = JSON.parse(cached);
-          if (Array.isArray(parsed)) { initial = parsed.filter(isJob); hasCachedData = true; }
+          if (Array.isArray(parsed)) { initial = normaliseJobs(parsed); hasCachedData = true; }
         }
       } catch {
         localStorage.removeItem('careeros-opportunities-v1');
@@ -55,7 +60,7 @@ function App() {
           if (!response.ok) throw new Error('Could not load CareerOS database');
           const data: unknown = await response.json();
           const records = Array.isArray(data) ? data : data && typeof data === 'object' && 'opportunities' in data && Array.isArray(data.opportunities) ? data.opportunities : [];
-          initial = records.filter(isJob);
+          initial = normaliseJobs(records);
         } catch {
           if (!cancelled) setNotice('Could not load the published opportunities file. Refresh and try again.');
         }
@@ -68,7 +73,7 @@ function App() {
           const response = await fetch('./discoveries-2026-12-04.json?refresh=' + Date.now(), { cache: 'no-store' });
           if (response.ok) {
             const data = await response.json();
-            const discoveries = Array.isArray(data?.opportunities) ? data.opportunities.filter(isJob) : [];
+            const discoveries = Array.isArray(data?.opportunities) ? normaliseJobs(data.opportunities) : [];
             const known = new Set(initial.map(job => job.id));
             const additions = discoveries.filter((job: Job) => !known.has(job.id));
             if (additions.length) {
@@ -114,7 +119,10 @@ function App() {
   const activeJobs = jobs.filter(j => !['Rejected', 'Withdrawn'].includes(j.stage));
   const followUps = jobs.filter(j => j.followUp && j.followUp <= new Date().toISOString().slice(0, 10) && !['Rejected', 'Withdrawn', 'Offer'].includes(j.stage));
   const conversion = jobs.filter(j => ['Recruiter screen', 'Interview', 'Offer'].includes(j.stage)).length;
-  const averageFit = jobs.length ? Math.round(jobs.reduce((n, j) => n + j.fit, 0) / jobs.length) : 0;
+  const averageFit = jobs.length ? Math.round(jobs.reduce((sum, job) => {
+    const score = Number(job.fit);
+    return sum + (Number.isFinite(score) ? Math.max(0, Math.min(100, score)) : 70);
+  }, 0) / jobs.length) : 0;
 
   function openNew() { setEditing(null); setDraft(empty); setShowForm(true); }
   function openEdit(job: Job) { setEditing(job); const { id, ...rest } = job; setDraft(rest); setShowForm(true); }

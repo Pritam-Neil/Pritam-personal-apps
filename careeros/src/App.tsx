@@ -34,10 +34,21 @@ function parseCsv(source: string): string[][] {
 function App() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
-  const [githubToken, setGithubToken] = useState('');
-  const [dirty, setDirty] = useState(false);
-  const [saving, setSaving] = useState(false);
   useEffect(() => {
+    try {
+      const cached = localStorage.getItem('careeros-opportunities-v1');
+      if (cached) {
+        const parsed: unknown = JSON.parse(cached);
+        if (Array.isArray(parsed)) {
+          const valid = parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string');
+          setJobs(valid);
+          setLoading(false);
+          return;
+        }
+      }
+    } catch {
+      localStorage.removeItem('careeros-opportunities-v1');
+    }
     fetch('./opportunities.json?refresh=' + Date.now(), { cache: 'no-store' })
       .then(response => { if (!response.ok) throw new Error('Could not load CareerOS database'); return response.json(); })
       .then((data: unknown) => {
@@ -48,6 +59,7 @@ function App() {
       .catch(() => setNotice('Could not load the published opportunities file. Refresh and try again.'))
       .finally(() => setLoading(false));
   }, []);
+
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');
   const [showForm, setShowForm] = useState(false);
@@ -56,33 +68,15 @@ function App() {
   const [active, setActive] = useState('Overview');
   const [notice, setNotice] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!loading) {
+      try { localStorage.setItem('careeros-opportunities-v1', JSON.stringify(jobs)); }
+      catch { setNotice('Browser storage is full or unavailable. Export a CSV backup before continuing.'); }
+    }
+  }, [jobs, loading]);
+
   function updateJobs(updater: (current: Job[]) => Job[]) {
     setJobs(updater);
-    setDirty(true);
-  }
-
-  async function saveToGitHub() {
-    if (!githubToken.trim()) { setNotice('Enter a GitHub fine-grained token to save changes.'); return; }
-    setSaving(true);
-    setNotice('');
-    const api = 'https://api.github.com/repos/Pritam-Neil/Pritam-personal-apps/contents/careeros/public/opportunities.json';
-    const headers = { Authorization: 'Bearer ' + githubToken.trim(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
-    try {
-      const current = await fetch(api, { headers, cache: 'no-store' });
-      if (!current.ok) throw new Error(current.status === 401 || current.status === 403 ? 'GitHub rejected the token. Check that it has Contents: Read and write access to this repository.' : 'Could not read the GitHub file (HTTP ' + current.status + ').');
-      const file = await current.json() as { sha: string };
-      const content = JSON.stringify({ version: 2, updatedAt: new Date().toISOString().slice(0, 10), opportunities: jobs }, null, 2);
-      const encoded = btoa(unescape(encodeURIComponent(content)));
-      const saved = await fetch(api, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Update CareerOS opportunities', content: encoded, sha: file.sha, branch: 'main' }) });
-      if (!saved.ok) {
-        const detail = await saved.json().catch(() => ({}));
-        throw new Error(saved.status === 409 || saved.status === 422 ? 'The GitHub file changed since it was loaded. Reload CareerOS before saving to avoid overwriting newer data.' : (detail.message || 'GitHub save failed (HTTP ' + saved.status + ').'));
-      }
-      setDirty(false);
-      setNotice('Saved to GitHub. The live site will update after Pages redeploys.');
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : 'Could not save to GitHub.');
-    } finally { setSaving(false); }
   }
 
 
@@ -160,15 +154,10 @@ function App() {
       <a className="brand" href="../" aria-label="Back to portfolio"><div className="brand-mark">C</div><div><b>CareerOS</b><small>CAREER COMMAND CENTRE</small></div></a>
       <div className="workspace-label">WORKSPACE</div>
       {nav.map(item => <button key={item} className={'nav-item ' + (active === item ? 'selected' : '')} onClick={() => { setActive(item); setFilter(item === 'Follow-ups' ? 'All stages' : 'All stages'); }}><span className="nav-dot" />{item}{item === 'Follow-ups' && followUps.length > 0 && <em>{followUps.length}</em>}</button>)}
-      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PUBLIC REPO WORKSPACE</div><p>The published GitHub file is the single source of truth. Enter a short-lived GitHub token to publish edits.</p></div>
+      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PUBLIC REPO WORKSPACE</div><p>Your changes are saved automatically in this browser. They stay on this device.</p></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><span className="eyebrow">PUBLIC CAREER DATABASE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><div className="header-actions"><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></div></header>
-      <section className="sync-bar">
-        <div className="sync-copy"><b>{loading ? 'Loading master list…' : dirty ? 'Unsaved changes' : 'Connected to GitHub master list'}</b><span>{dirty ? 'Your edits are in this session until you publish them.' : 'Latest published opportunities · no browser-side persistence'}</span></div>
-        <input type="password" autoComplete="off" value={githubToken} onChange={e => setGithubToken(e.target.value)} placeholder="GitHub fine-grained token (session only)" aria-label="GitHub token"/>
-        <button className="primary" onClick={saveToGitHub} disabled={!dirty || saving || loading}>{saving ? 'Saving…' : 'Save to GitHub'}</button>
-      </section>
+      <header className="topbar"><div><span className="eyebrow">PERSONAL CAREER DATABASE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><div className="header-actions"><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></div></header>
       {notice && <div className="toast"><Check size={16}/>{notice}</div>}{loading && <div className="loading-state">Loading opportunities from GitHub…</div>}
       <section className="metrics">
         <Metric icon={<BriefcaseBusiness/>} label="Active opportunities" value={String(activeJobs.length)} detail="Excludes closed roles"/>
@@ -195,7 +184,7 @@ function App() {
           </tr>)}
           {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length === 0 && <tr><td colSpan={10}><div className="empty"><div className="empty-icon"><BriefcaseBusiness/></div><b>No opportunities found</b><span>Add a role or adjust your search and filters.</span><button className="primary small" onClick={openNew}>Add your first role</button></div></td></tr>}
         </tbody></table></div>}
-        <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Master list: GitHub · Save changes to publish</span></div>
+        <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Auto-saved in this browser</span></div>
       </section>
       <footer>CAREEROS <span>·</span> BUILD YOUR NEXT CHAPTER WITH INTENTION</footer>
     </main>

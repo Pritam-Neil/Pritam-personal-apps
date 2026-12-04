@@ -32,38 +32,21 @@ function parseCsv(source: string): string[][] {
 }
 
 function App() {
-  const [jobs, setJobs] = useState<Job[]>(() => {
-    try {
-      const raw = localStorage.getItem('careeros-jobs');
-      const parsed = raw ? JSON.parse(raw) as unknown : [];
-      if (Array.isArray(parsed)) return parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string');
-    } catch { /* Fall back to the published opportunity list. */ }
-    return [];
-  });
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [githubToken, setGithubToken] = useState('');
+  const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
   useEffect(() => {
-    fetch('./opportunities.json')
+    fetch('./opportunities.json?refresh=' + Date.now(), { cache: 'no-store' })
       .then(response => { if (!response.ok) throw new Error('Could not load CareerOS database'); return response.json(); })
       .then((data: unknown) => {
         const records = Array.isArray(data) ? data : data && typeof data === 'object' && 'opportunities' in data && Array.isArray(data.opportunities) ? data.opportunities : [];
         const published = records.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string');
-        setJobs(local => {
-          const key = (job: Job) => [job.company, job.role].map(value => value.trim().toLowerCase()).join('|');
-          const localByKey = new Map(local.map(job => [key(job), job]));
-          const merged = published.map(remote => {
-            const saved = localByKey.get(key(remote));
-            if (!saved) return remote;
-            localByKey.delete(key(remote));
-            return {
-              ...remote,
-              ...saved,
-              id: remote.id,
-              stage: saved.stage && saved.stage !== 'Saved' ? saved.stage : remote.stage || saved.stage,
-            };
-          });
-          return [...merged, ...localByKey.values()];
-        });
+        setJobs(published);
       })
-      .catch(() => { /* Keep locally saved records if the published database is unavailable. */ });
+      .catch(() => setNotice('Could not load the published opportunities file. Refresh and try again.'))
+      .finally(() => setLoading(false));
   }, []);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('All stages');
@@ -73,7 +56,34 @@ function App() {
   const [active, setActive] = useState('Overview');
   const [notice, setNotice] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
-  useEffect(() => { localStorage.setItem('careeros-jobs', JSON.stringify(jobs)); }, [jobs]);
+  function updateJobs(updater: (current: Job[]) => Job[]) {
+    setJobs(updater);
+    setDirty(true);
+  }
+
+  async function saveToGitHub() {
+    if (!githubToken.trim()) { setNotice('Enter a GitHub fine-grained token to save changes.'); return; }
+    setSaving(true);
+    setNotice('');
+    const api = 'https://api.github.com/repos/Pritam-Neil/Pritam-personal-apps/contents/careeros/public/opportunities.json';
+    const headers = { Authorization: 'Bearer ' + githubToken.trim(), Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    try {
+      const current = await fetch(api, { headers, cache: 'no-store' });
+      if (!current.ok) throw new Error(current.status === 401 || current.status === 403 ? 'GitHub rejected the token. Check that it has Contents: Read and write access to this repository.' : 'Could not read the GitHub file (HTTP ' + current.status + ').');
+      const file = await current.json() as { sha: string };
+      const content = JSON.stringify(jobs, null, 2);
+      const encoded = btoa(unescape(encodeURIComponent(content)));
+      const saved = await fetch(api, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Update CareerOS opportunities', content: encoded, sha: file.sha, branch: 'main' }) });
+      if (!saved.ok) {
+        const detail = await saved.json().catch(() => ({}));
+        throw new Error(saved.status === 409 || saved.status === 422 ? 'The GitHub file changed since it was loaded. Reload CareerOS before saving to avoid overwriting newer data.' : (detail.message || 'GitHub save failed (HTTP ' + saved.status + ').'));
+      }
+      setDirty(false);
+      setNotice('Saved to GitHub. The live site will update after Pages redeploys.');
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Could not save to GitHub.');
+    } finally { setSaving(false); }
+  }
 
 
   const visible = useMemo(() => jobs.filter(j => {
@@ -91,12 +101,12 @@ function App() {
   function save(e: FormEvent) {
     e.preventDefault();
     if (!draft.company.trim() || !draft.role.trim()) return;
-    if (editing) setJobs(old => old.map(j => j.id === editing.id ? { ...draft, id: editing.id } : j));
-    else setJobs(old => [{ ...draft, id: crypto.randomUUID() }, ...old]);
+    if (editing) updateJobs(old => old.map(j => j.id === editing.id ? { ...draft, id: editing.id } : j));
+    else updateJobs(old => [{ ...draft, id: crypto.randomUUID() }, ...old]);
     setShowForm(false); setNotice(editing ? 'Application updated' : 'Role added to your pipeline');
     window.setTimeout(() => setNotice(''), 2600);
   }
-  function remove(id: string) { if (confirm('Delete this role from CareerOS?')) setJobs(old => old.filter(j => j.id !== id)); }
+  function remove(id: string) { if (confirm('Delete this role from CareerOS?')) updateJobs(old => old.filter(j => j.id !== id)); }
 
   async function importCsv(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]; if (!file) return;
@@ -129,7 +139,7 @@ function App() {
       });
       if (!unique.length) setNotice('No new roles imported — all rows already exist.');
       else {
-        setJobs(old => [...unique, ...old]);
+        updateJobs(old => [...unique, ...old]);
         setNotice('Imported ' + unique.length + ' role(s)' + (imported.length > unique.length ? '; skipped ' + (imported.length - unique.length) + ' duplicate(s).' : '.'));
       }
     } catch (error) {
@@ -150,11 +160,16 @@ function App() {
       <a className="brand" href="../" aria-label="Back to portfolio"><div className="brand-mark">C</div><div><b>CareerOS</b><small>CAREER COMMAND CENTRE</small></div></a>
       <div className="workspace-label">WORKSPACE</div>
       {nav.map(item => <button key={item} className={'nav-item ' + (active === item ? 'selected' : '')} onClick={() => { setActive(item); setFilter(item === 'Follow-ups' ? 'All stages' : 'All stages'); }}><span className="nav-dot" />{item}{item === 'Follow-ups' && followUps.length > 0 && <em>{followUps.length}</em>}</button>)}
-      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PUBLIC REPO WORKSPACE</div><p>The master opportunity list lives in this public GitHub repository. Changes made in this browser are local until synced to the repo.</p></div>
+      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PUBLIC REPO WORKSPACE</div><p>The published GitHub file is the single source of truth. Enter a short-lived GitHub token to publish edits.</p></div>
     </aside>
     <main className="main">
-      <header className="topbar"><div><span className="eyebrow">PUBLIC CAREER DATABASE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></header>
-      {notice && <div className="toast"><Check size={16}/>{notice}</div>}
+      <header className="topbar"><div><span className="eyebrow">PUBLIC CAREER DATABASE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><div className="header-actions"><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></div></header>
+      <section className="sync-bar">
+        <div className="sync-copy"><b>{loading ? 'Loading master list…' : dirty ? 'Unsaved changes' : 'Connected to GitHub master list'}</b><span>{dirty ? 'Your edits are in this session until you publish them.' : 'Latest published opportunities · no browser-side persistence'}</span></div>
+        <input type="password" autoComplete="off" value={githubToken} onChange={e => setGithubToken(e.target.value)} placeholder="GitHub fine-grained token (session only)" aria-label="GitHub token"/>
+        <button className="primary" onClick={saveToGitHub} disabled={!dirty || saving || loading}>{saving ? 'Saving…' : 'Save to GitHub'}</button>
+      </section>
+      {notice && <div className="toast"><Check size={16}/>{notice}</div>}{loading && <div className="loading-state">Loading opportunities from GitHub…</div>}
       <section className="metrics">
         <Metric icon={<BriefcaseBusiness/>} label="Active opportunities" value={String(activeJobs.length)} detail="Excludes closed roles"/>
         <Metric icon={<CalendarClock/>} label="Follow-ups due" value={String(followUps.length)} detail="Needs your attention" accent={followUps.length > 0}/>
@@ -165,14 +180,14 @@ function App() {
       <section className="panel">
         <div className="panel-head"><div><h2>{active === 'Follow-ups' ? 'Needs your attention' : 'Your opportunities'}</h2><p>{active === 'Follow-ups' ? 'Roles with a follow-up date today or earlier.' : 'Keep every application and next step in one place.'}</p></div><div className="data-actions"><input ref={fileInput} className="file-input" type="file" accept=".csv,text/csv" aria-label="Import CareerOS CSV" onChange={importCsv}/><button className="ghost" onClick={() => fileInput.current?.click()}>Import CSV</button><button className="ghost" onClick={exportCsv}><Download size={15}/> Export CSV</button></div></div>
         <div className="toolbar"><div className="search"><Search size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search company, role or location…"/></div><div className="filter-wrap"><Filter size={15}/><select value={filter} onChange={e => setFilter(e.target.value)}><option>All stages</option>{stages.map(s => <option key={s}>{s}</option>)}</select><ChevronDown size={14}/></div></div>
-        {active === 'Pipeline' ? <div className="pipeline-board">{stages.map(stage => <section className="pipeline-column" key={stage}><header><b>{stage}</b><span>{visible.filter(job => job.stage === stage).length}</span></header>{visible.filter(job => job.stage === stage).map(job => <article className="pipeline-card" key={job.id}><button className="pipeline-card-title" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><div className="pipeline-card-meta"><span>{job.location || 'Location not set'}</span><b>{job.fit}% fit</b></div>{job.nextStep && <p>{job.nextStep}</p>}<select aria-label={'Move ' + job.company + ' to another stage'} value={job.stage} onChange={e => setJobs(old => old.map(item => item.id === job.id ? { ...item, stage: e.target.value as Stage } : item))}>{stages.map(option => <option key={option}>{option}</option>)}</select></article>)}{visible.filter(job => job.stage === stage).length === 0 && <p className="pipeline-empty">No roles here yet</p>}</section>)}</div> : <div className="table-wrap"><table><thead><tr><th>COMPANY / ROLE</th><th>POSTED</th><th className="visa-cell">VISA SPONSORSHIP</th><th>RECOMMENDED CV</th><th className="salary-cell">EXPECTED SALARY (INR)</th><th>STAGE</th><th>ROLE FIT</th><th className="next-action-cell">NEXT ACTION</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody>
+        {active === 'Pipeline' ? <div className="pipeline-board">{stages.map(stage => <section className="pipeline-column" key={stage}><header><b>{stage}</b><span>{visible.filter(job => job.stage === stage).length}</span></header>{visible.filter(job => job.stage === stage).map(job => <article className="pipeline-card" key={job.id}><button className="pipeline-card-title" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><div className="pipeline-card-meta"><span>{job.location || 'Location not set'}</span><b>{job.fit}% fit</b></div>{job.nextStep && <p>{job.nextStep}</p>}<select aria-label={'Move ' + job.company + ' to another stage'} value={job.stage} onChange={e => updateJobs(old => old.map(item => item.id === job.id ? { ...item, stage: e.target.value as Stage } : item))}>{stages.map(option => <option key={option}>{option}</option>)}</select></article>)}{visible.filter(job => job.stage === stage).length === 0 && <p className="pipeline-empty">No roles here yet</p>}</section>)}</div> : <div className="table-wrap"><table><thead><tr><th>COMPANY / ROLE</th><th>POSTED</th><th className="visa-cell">VISA SPONSORSHIP</th><th>RECOMMENDED CV</th><th className="salary-cell">EXPECTED SALARY (INR)</th><th>STAGE</th><th>ROLE FIT</th><th className="next-action-cell">NEXT ACTION</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody>
           {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).map(job => <tr key={job.id}>
             <td><button className="role-link" onClick={() => openEdit(job)}>{job.company}<small>{job.role}</small></button><span className="location">{job.location || 'Location not set'}</span>{(job.url.startsWith('https://') || job.url.startsWith('http://')) && <a className="job-link" href={job.url} target="_blank" rel="noopener noreferrer">Open job post <ArrowUpRight size={11}/></a>}</td>
             <td>{job.datePosted || 'Not disclosed'}</td>
             <td className="visa-cell">{job.visaSponsorship || 'Not stated — verify'}</td>
             <td>{job.cvUrl ? <a className="job-link" href={job.cvUrl} target="_blank" rel="noopener noreferrer">{job.recommendedCv || 'Open CV'} <ArrowUpRight size={11}/></a> : job.recommendedCv || 'Not selected'}</td>
             <td className="salary-cell">{job.expectedSalaryInr || 'Set expectation'}</td>
-            <td><select className={'stage-select stage-' + job.stage.toLowerCase().replace(/ /g, '-')} value={job.stage} onChange={e => setJobs(old => old.map(j => j.id === job.id ? { ...j, stage: e.target.value as Stage } : j))}>{stages.map(s => <option key={s}>{s}</option>)}</select></td>
+            <td><select className={'stage-select stage-' + job.stage.toLowerCase().replace(/ /g, '-')} value={job.stage} onChange={e => updateJobs(old => old.map(j => j.id === job.id ? { ...j, stage: e.target.value as Stage } : j))}>{stages.map(s => <option key={s}>{s}</option>)}</select></td>
             <td><div className="fit"><span className="fit-track"><i style={{ width: job.fit + '%' }}/></span><b>{job.fit}%</b></div></td>
             <td className="next-action-cell">{job.nextStep || 'Add a next action'}</td>
             <td className={'date-cell ' + (job.followUp && job.followUp <= new Date().toISOString().slice(0, 10) && !['Rejected', 'Withdrawn', 'Offer'].includes(job.stage) ? 'overdue' : '')}>{job.followUp || '—'}{job.followUp && job.followUp <= new Date().toISOString().slice(0, 10) && !['Rejected', 'Withdrawn', 'Offer'].includes(job.stage) && <small className="due-label">Due</small>}</td>
@@ -180,7 +195,7 @@ function App() {
           </tr>)}
           {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length === 0 && <tr><td colSpan={10}><div className="empty"><div className="empty-icon"><BriefcaseBusiness/></div><b>No opportunities found</b><span>Add a role or adjust your search and filters.</span><button className="primary small" onClick={openNew}>Add your first role</button></div></td></tr>}
         </tbody></table></div>}
-        <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Master list: GitHub · Local edits sync separately</span></div>
+        <div className="panel-foot"><span>Showing {visible.filter(j => active !== 'Follow-ups' || followUps.some(f => f.id === j.id)).length} of {jobs.length} opportunities</span><span><span className="live-dot"/> Master list: GitHub · Save changes to publish</span></div>
       </section>
       <footer>CAREEROS <span>·</span> BUILD YOUR NEXT CHAPTER WITH INTENTION</footer>
     </main>

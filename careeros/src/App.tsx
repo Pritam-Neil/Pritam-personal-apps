@@ -39,16 +39,17 @@ function App() {
     const isJob = (job: any): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string';
     const load = async () => {
       let initial: Job[] = [];
+      let hasCachedData = false;
       try {
         const cached = localStorage.getItem('careeros-opportunities-v1');
         if (cached) {
           const parsed: unknown = JSON.parse(cached);
-          if (Array.isArray(parsed)) initial = parsed.filter(isJob);
+          if (Array.isArray(parsed)) { initial = parsed.filter(isJob); hasCachedData = true; }
         }
       } catch {
         localStorage.removeItem('careeros-opportunities-v1');
       }
-      if (!initial.length) {
+      if (!hasCachedData) {
         try {
           const response = await fetch('./opportunities.json?refresh=' + Date.now(), { cache: 'no-store' });
           if (!response.ok) throw new Error('Could not load CareerOS database');
@@ -179,7 +180,7 @@ function App() {
       <a className="brand" href="../" aria-label="Back to portfolio"><div className="brand-mark">C</div><div><b>CareerOS</b><small>CAREER COMMAND CENTRE</small></div></a>
       <div className="workspace-label">WORKSPACE</div>
       {nav.map(item => <button key={item} className={'nav-item ' + (active === item ? 'selected' : '')} onClick={() => { setActive(item); setFilter(item === 'Follow-ups' ? 'All stages' : 'All stages'); }}><span className="nav-dot" />{item}{item === 'Follow-ups' && followUps.length > 0 && <em>{followUps.length}</em>}</button>)}
-      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PUBLIC REPO WORKSPACE</div><p>Your changes are saved automatically in this browser. They stay on this device.</p></div>
+      <div className="sidebar-bottom"><div className="privacy"><span className="live-dot" />PERSONAL BROWSER WORKSPACE</div><p>Your changes are saved automatically in this browser. They stay on this device.</p></div>
     </aside>
     <main className="main">
       <header className="topbar"><div><span className="eyebrow">PERSONAL CAREER DATABASE / 2026</span><h1>{active === 'Overview' ? 'Your next move starts here.' : active === 'Pipeline' ? 'Application pipeline' : 'Follow-up queue'}</h1><p className="subhead">A clear view of your opportunities, momentum and next actions.</p></div><div className="header-actions"><button className="primary" onClick={openNew}><CirclePlus size={17}/> Add opportunity</button></div></header>

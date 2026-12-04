@@ -71,7 +71,7 @@ function App() {
       const current = await fetch(api, { headers, cache: 'no-store' });
       if (!current.ok) throw new Error(current.status === 401 || current.status === 403 ? 'GitHub rejected the token. Check that it has Contents: Read and write access to this repository.' : 'Could not read the GitHub file (HTTP ' + current.status + ').');
       const file = await current.json() as { sha: string };
-      const content = JSON.stringify(jobs, null, 2);
+      const content = JSON.stringify({ version: 2, updatedAt: new Date().toISOString().slice(0, 10), opportunities: jobs }, null, 2);
       const encoded = btoa(unescape(encodeURIComponent(content)));
       const saved = await fetch(api, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ message: 'Update CareerOS opportunities', content: encoded, sha: file.sha, branch: 'main' }) });
       if (!saved.ok) {

@@ -94,13 +94,3 @@ th.next-action-cell,td.next-action-cell{min-width:160px;max-width:230px}
 
 .visa-cell{white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.45;vertical-align:top;min-width:150px;max-width:230px}
 
-
-/* GitHub-backed persistence controls */
-.sync-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:13px 15px;background:#fff;border:1px solid #e4e0ef;border-radius:12px;box-shadow:0 8px 28px #39305c08}
-.sync-copy{display:flex;flex:1 1 220px;flex-direction:column;gap:4px;min-width:180px}
-.sync-copy b{font-size:12px;color:#393451}
-.sync-copy span{font-size:10px;color:#817c96;line-height:1.4}
-.sync-bar input{flex:1 1 230px;min-width:180px;max-width:340px;padding:10px 11px;border:1px solid #e2deed;border-radius:8px;background:#faf9fd;color:#38334f;font-size:11px}
-.sync-bar .primary{white-space:nowrap}
-.loading-state{margin:0 0 14px;padding:12px 14px;border:1px solid #e4e0ef;border-radius:9px;background:#fff;color:#6f6985;font-size:12px}
-@media(max-width:680px){.sync-bar{align-items:stretch}.sync-bar input{max-width:none;flex-basis:100%}.sync-bar .primary{width:100%;justify-content:center}}

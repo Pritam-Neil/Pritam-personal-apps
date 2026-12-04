@@ -35,29 +35,54 @@ function App() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    try {
-      const cached = localStorage.getItem('careeros-opportunities-v1');
-      if (cached) {
-        const parsed: unknown = JSON.parse(cached);
-        if (Array.isArray(parsed)) {
-          const valid = parsed.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string');
-          setJobs(valid);
-          setLoading(false);
-          return;
+    let cancelled = false;
+    const isJob = (job: any): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string';
+    const load = async () => {
+      let initial: Job[] = [];
+      try {
+        const cached = localStorage.getItem('careeros-opportunities-v1');
+        if (cached) {
+          const parsed: unknown = JSON.parse(cached);
+          if (Array.isArray(parsed)) initial = parsed.filter(isJob);
+        }
+      } catch {
+        localStorage.removeItem('careeros-opportunities-v1');
+      }
+      if (!initial.length) {
+        try {
+          const response = await fetch('./opportunities.json?refresh=' + Date.now(), { cache: 'no-store' });
+          if (!response.ok) throw new Error('Could not load CareerOS database');
+          const data: unknown = await response.json();
+          const records = Array.isArray(data) ? data : data && typeof data === 'object' && 'opportunities' in data && Array.isArray(data.opportunities) ? data.opportunities : [];
+          initial = records.filter(isJob);
+        } catch {
+          if (!cancelled) setNotice('Could not load the published opportunities file. Refresh and try again.');
         }
       }
-    } catch {
-      localStorage.removeItem('careeros-opportunities-v1');
-    }
-    fetch('./opportunities.json?refresh=' + Date.now(), { cache: 'no-store' })
-      .then(response => { if (!response.ok) throw new Error('Could not load CareerOS database'); return response.json(); })
-      .then((data: unknown) => {
-        const records = Array.isArray(data) ? data : data && typeof data === 'object' && 'opportunities' in data && Array.isArray(data.opportunities) ? data.opportunities : [];
-        const published = records.filter((job): job is Job => !!job && typeof job.id === 'string' && typeof job.company === 'string' && typeof job.role === 'string');
-        setJobs(published);
-      })
-      .catch(() => setNotice('Could not load the published opportunities file. Refresh and try again.'))
-      .finally(() => setLoading(false));
+      if (cancelled) return;
+      setJobs(initial);
+      try {
+        const importKey = 'careeros-discovery-import-2026-12-04';
+        if (localStorage.getItem(importKey) !== 'done') {
+          const response = await fetch('./discoveries-2026-12-04.json?refresh=' + Date.now(), { cache: 'no-store' });
+          if (response.ok) {
+            const data = await response.json();
+            const discoveries = Array.isArray(data?.opportunities) ? data.opportunities.filter(isJob) : [];
+            const known = new Set(initial.map(job => job.id));
+            const additions = discoveries.filter((job: Job) => !known.has(job.id));
+            if (additions.length) {
+              initial = [...initial, ...additions];
+              if (!cancelled) setJobs(initial);
+            }
+            localStorage.setItem(importKey, 'done');
+          }
+        }
+      } catch {
+        // Keep the existing browser cache intact if the discovery feed is unavailable.
+      }
+    };
+    load().finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
   }, []);
 
   const [query, setQuery] = useState('');
